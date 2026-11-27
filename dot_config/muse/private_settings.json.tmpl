@@ -35,24 +35,6 @@
       },
       "mode": "optional"
     }
-    {{- end }}{{ with index . "portfolio_arena_api_key" }},
-    "portfolio_arena": {
-      "type": "streamable-http",
-      "url": "https://arena.kaufmann.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer {{ . }}"
-      },
-      "mode": "optional"
-    }
-    {{- end }}{{ with index . "executive_arena_api_key" }},
-    "executive_arena": {
-      "type": "streamable-http",
-      "url": "https://executives.kaufmann.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer {{ . }}"
-      },
-      "mode": "optional"
-    }
     {{- end }}
   }
 }

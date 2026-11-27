@@ -35,22 +35,6 @@
         "MASSIVE_API_KEY": "{{ . }}"
       }
     }
-    {{- end }}{{ with index . "portfolio_arena_api_key" }},
-    "portfolio_arena": {
-      "type": "remote",
-      "url": "https://arena.kaufmann.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer {{ . }}"
-      }
-    }
-    {{- end }}{{ with index . "executive_arena_api_key" }},
-    "executive_arena": {
-      "type": "remote",
-      "url": "https://executives.kaufmann.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer {{ . }}"
-      }
-    }
     {{- end }}
   },
   "tools": {

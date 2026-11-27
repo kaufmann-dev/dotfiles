@@ -26,20 +26,6 @@
         "MASSIVE_API_KEY": "{{ . }}"
       }
     }
-    {{- end }}{{ with index . "portfolio_arena_api_key" }},
-    "portfolio_arena": {
-      "httpUrl": "https://arena.kaufmann.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer {{ . }}"
-      }
-    }
-    {{- end }}{{ with index . "executive_arena_api_key" }},
-    "executive_arena": {
-      "httpUrl": "https://executives.kaufmann.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer {{ . }}"
-      }
-    }
     {{- end }}
   }
 }
