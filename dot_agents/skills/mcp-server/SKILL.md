@@ -46,19 +46,25 @@ These are examples, not runtime dependencies. Implement the behavior in the targ
 - The application is the OAuth 2.1 authorization server for MCP clients; Pocket ID authenticates
   the human through OIDC. Do not accept upstream identity-provider tokens or browser session
   cookies as MCP access tokens.
-- Use Authorization Code with PKCE S256, audience-bound signed access tokens lasting 15 minutes,
-  and rotating refresh tokens. Support `offline_access` for MCP clients independently of the
+- Use Authorization Code with PKCE S256, audience-bound access tokens lasting 15 minutes, and
+  rotating refresh tokens. Support `offline_access` for MCP clients independently of the
   browser session and the application's upstream OIDC scopes.
-- Publish protected-resource metadata (RFC 9728), authorization-server metadata (RFC 8414), and
-  the signing keys through the library. Route origin-root `/.well-known/*` requests correctly
-  even when the auth handler lives under `/api/auth`.
+- Use the access-token format the auth library issues natively (Better Auth with `jwt()` issues
+  signed JWTs). When the library leaves token issuance to the application, as the Python MCP SDK
+  does, issue opaque high-entropy random tokens, store only their hashes with the user, client,
+  scopes, resource, and expiry, and verify them by database lookup. Do not add JWT signing, key
+  storage, or JWKS only to satisfy a token format.
+- Publish protected-resource metadata (RFC 9728), authorization-server metadata (RFC 8414), and,
+  when access tokens are signed, the signing keys (JWKS) through the library. Route origin-root
+  `/.well-known/*` requests correctly even when the auth handler lives under `/api/auth`.
 - Support Client ID Metadata Documents and Dynamic Client Registration so users do not have to
   pre-register each assistant or enter a client secret. Use the library's metadata fetcher and
   redirect validation rather than custom URL fetching or relaxed redirect checks.
 - For CLI registrations that omit `application_type`, infer `native` only when the non-empty
   redirect list consists entirely of HTTP loopback URLs (`localhost`, `127.0.0.1`, or `[::1]`).
   Preserve explicit types and leave mixed, non-loopback, or malformed lists to normal validation.
-- Verify token signature, issuer, audience, expiry, and required scopes before dispatching tools.
+- Verify the token (signature and issuer for JWTs, or hashed lookup for opaque tokens), audience
+  or resource, expiry, revocation state, and required scopes before dispatching tools.
   Missing or invalid tokens receive HTTP 401 with a `WWW-Authenticate` challenge pointing to
   protected-resource metadata. Insufficient tool scopes receive HTTP 403 with an
   `insufficient_scope` challenge. Advertise the app's tool scopes and `offline_access` so clients
@@ -67,7 +73,7 @@ These are examples, not runtime dependencies. Implement the behavior in the targ
   them to HTML login. Consent and connected-app management still require the browser session.
 - For the stateless POST-only endpoint used here, return 405 with `Allow: POST` for GET and
   DELETE. Leave protocol negotiation and JSON-RPC handling to the SDK.
-- Persist the library's OAuth clients, consents, tokens, and signing keys using project database
+- Persist the library's OAuth clients, consents, tokens, and any signing keys using project database
   conventions. Run migrations before initializing auth when initialization seeds tables or
   discovers Pocket ID; keep builds independent of live services and runtime secrets.
 - Allow legitimate cross-origin OAuth token form posts through the framework boundary while
@@ -182,15 +188,18 @@ user and selected client, never revoke another user's consent or delete a shared
 registration. Revoke transactionally: remove consent, revoke refresh tokens, remove stored access
 tokens, and delete resource grants when present. Require authorization again for future access.
 
-Describe revocation honestly. Deleting a stored token does not invalidate an already-issued
-stateless JWT. With scope-only authorization, explain that refresh stops immediately and existing
-access expires within 15 minutes. With live resource-grant checks, removing the grants prevents
-resource access on subsequent requests even while the JWT remains cryptographically valid.
+Describe revocation honestly for the token format in use. Opaque database-backed tokens stop
+working on the next request once revoked; say so. Deleting a stored token does not invalidate an
+already-issued stateless JWT. With JWTs and scope-only authorization, explain that refresh stops
+immediately and existing access expires within 15 minutes. With live resource-grant checks,
+removing the grants prevents resource access on subsequent requests even while the JWT remains
+cryptographically valid.
 
 ## Verify
 
 Run the smallest reliable project checks and focused authorization tests. Verify discovery and
-the unauthenticated challenge, token audience and expiry rejection, scope enforcement, consent
+the unauthenticated challenge, token audience and expiry rejection, rejection of revoked or
+unknown opaque tokens when used, scope enforcement, consent
 accept/deny, user/client isolation, permission changes, and refresh-token revocation. Include
 loopback registration cases when adding the inference hook. For resource grants, cover direct
 and bulk access to denied resources and any content limits.
