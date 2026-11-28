@@ -189,12 +189,13 @@ credentials. The MCP config files are chezmoi templates that read the following 
 
 Without a required server credential, the corresponding MCP server is omitted.
 
-`~/.claude.json` and `~/.codex/config.toml` are merged rather than overwritten: chezmoi replaces
-the servers and settings it manages and keeps everything else, so servers added with
-`claude mcp add -s user …` or `codex mcp add …` (and Codex's project trust entries) survive
-`chezmoi apply`. A server removed from these templates is therefore not deleted from those files;
-remove it with `claude mcp remove -s user <name>` or `codex mcp remove <name>`. The other tools'
-config files are fully generated.
+`~/.claude.json`, `~/.codex/config.toml`, and `~/.config/muse/settings.json` are merged rather
+than overwritten: chezmoi replaces the servers and settings it manages and keeps everything else,
+so servers added with `claude mcp add -s user …`, `codex mcp add …`, or in Muse (and Codex's
+project trust entries) survive `chezmoi apply`. A server removed from these templates is therefore
+not deleted from those files; remove it with `claude mcp remove -s user <name>`,
+`codex mcp remove <name>`, or from Muse's settings. The other tools' config files are fully
+generated.
 
 The Massive entry is generated only when `massive_api_key` is configured. Machines using it also
 need [Astral UV](https://docs.astral.sh/uv/) and the `mcp_massive` binary on `PATH`:
@@ -204,7 +205,7 @@ uv tool install "mcp_massive @ git+https://github.com/massive-com/mcp_massive@v0
 ```
 
 Muse Code reads the same servers from `~/.config/muse/settings.json` (managed here as
-`dot_config/muse/private_settings.json.tmpl`). Remote servers use `"type": "streamable-http"`
+`.chezmoitemplates/muse-settings.json`). Remote servers use `"type": "streamable-http"`
 with `url`/`headers`, local servers use `"type": "stdio"` with `command`/`args`/`env`, every
 entry carries `"mode": "optional"` so a failing server cannot block startup, and the file
 carries `"schema_version": 1`. Never add a `mcp_servers` (snake_case) key next to `mcpServers`:

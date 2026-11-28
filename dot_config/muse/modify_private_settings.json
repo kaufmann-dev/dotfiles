@@ -1,0 +1,18 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Managed settings and MCP servers replace same-named entries; servers added another way are kept. */ -}}
+{{- $config := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $config = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $servers := get $config "mcpServers" | default dict -}}
+{{- range $key, $value := includeTemplate "muse-settings.json" . | fromJson -}}
+{{-   if eq $key "mcpServers" -}}
+{{-     range $name, $server := $value -}}
+{{-       $_ := set $servers $name $server -}}
+{{-     end -}}
+{{-   else -}}
+{{-     $_ := set $config $key $value -}}
+{{-   end -}}
+{{- end -}}
+{{- $_ := set $config "mcpServers" $servers -}}
+{{- toPrettyJson $config }}
