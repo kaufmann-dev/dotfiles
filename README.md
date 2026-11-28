@@ -52,7 +52,7 @@ chezmoi init --apply https://github.com/kaufmann-dev/dotfiles.git
 
 For a local checkout, run `chezmoi init --source-path . --apply` instead.
 
-**Optional**: authenticate Context7 or enable the GitHub, Massive, Portfolio Arena, and Executive Arena MCP servers
+**Optional**: authenticate Context7 or enable the GitHub and Massive MCP servers
 by copying the example data file, adding your credentials, and applying again:
 
 ```bash
@@ -92,7 +92,7 @@ To remove the auto-update wrapper:
 `dot_config/shell/agent-aliases.sh` (→ `~/.config/shell/agent-aliases.sh`) defines
 unrestricted launchers: `muse` runs with `--yolo`, while `agy` and `claude` run with
 `--dangerously-skip-permissions`. Codex needs no wrapper because
-`dot_codex/private_config.toml.tmpl` already sets `approval_policy = "never"`.
+`.chezmoitemplates/codex-config.toml` already sets `approval_policy = "never"`.
 On Linux and macOS, chezmoi adds the source line to existing `~/.bashrc` and
 `~/.zshrc` files without replacing their other settings. Fish loads the managed
 `~/.config/fish/conf.d/agent-aliases.fish` automatically. The source line is:
@@ -188,6 +188,13 @@ credentials. The MCP config files are chezmoi templates that read the following 
 - `massive_api_key` — a [Massive.com API key](https://massive.com/?utm_campaign=mcp&utm_medium=referral&utm_source=github).
 
 Without a required server credential, the corresponding MCP server is omitted.
+
+`~/.claude.json` and `~/.codex/config.toml` are merged rather than overwritten: chezmoi replaces
+the servers and settings it manages and keeps everything else, so servers added with
+`claude mcp add -s user …` or `codex mcp add …` (and Codex's project trust entries) survive
+`chezmoi apply`. A server removed from these templates is therefore not deleted from those files;
+remove it with `claude mcp remove -s user <name>` or `codex mcp remove <name>`. The other tools'
+config files are fully generated.
 
 The Massive entry is generated only when `massive_api_key` is configured. Machines using it also
 need [Astral UV](https://docs.astral.sh/uv/) and the `mcp_massive` binary on `PATH`:
