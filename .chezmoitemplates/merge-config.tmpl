@@ -1,0 +1,28 @@
+{{- /* Merge a managed config into the current file. Managed top-level keys replace the current
+       ones, except the server map named by .key, which is merged per server, so servers and
+       settings added outside chezmoi survive. Params: current (file text), managed (dict),
+       key (server map name), format ("json" default or "toml"). */ -}}
+{{- $config := dict -}}
+{{- if trim .current -}}
+{{-   if eq (get . "format" | default "json") "toml" -}}
+{{-     $config = fromToml .current -}}
+{{-   else -}}
+{{-     $config = fromJson .current -}}
+{{-   end -}}
+{{- end -}}
+{{- $servers := get $config .key | default dict -}}
+{{- range $name, $value := .managed -}}
+{{-   if eq $name $.key -}}
+{{-     range $server, $definition := $value -}}
+{{-       $_ := set $servers $server $definition -}}
+{{-     end -}}
+{{-   else -}}
+{{-     $_ := set $config $name $value -}}
+{{-   end -}}
+{{- end -}}
+{{- $_ := set $config .key $servers -}}
+{{- if eq (get . "format" | default "json") "toml" -}}
+{{-   toToml $config -}}
+{{- else -}}
+{{-   toPrettyJson $config -}}
+{{- end -}}

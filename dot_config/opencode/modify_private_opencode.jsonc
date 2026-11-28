@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{ includeTemplate "merge-config.tmpl" (dict "current" .chezmoi.stdin "managed" (includeTemplate "opencode.jsonc" . | fromJson) "key" "mcp") }}

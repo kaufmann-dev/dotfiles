@@ -1,0 +1,2 @@
+{{- /* chezmoi:modify-template */ -}}
+{{ includeTemplate "merge-config.tmpl" (dict "current" .chezmoi.stdin "managed" (includeTemplate "antigravity-mcp-config.json" . | fromJson) "key" "mcpServers") }}

@@ -1,21 +1,4 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Managed settings and MCP servers replace same-named entries; everything else Codex or the
-       user wrote (other MCP servers, project trust, …) is kept. */ -}}
-{{- $config := dict -}}
-{{- if trim .chezmoi.stdin -}}
-{{-   $config = fromToml .chezmoi.stdin -}}
-{{- end -}}
-{{- $servers := get $config "mcp_servers" | default dict -}}
-{{- range $key, $value := includeTemplate "codex-config.toml" . | fromToml -}}
-{{-   if eq $key "mcp_servers" -}}
-{{-     range $name, $server := $value -}}
-{{-       $_ := set $servers $name $server -}}
-{{-     end -}}
-{{-   else -}}
-{{-     $_ := set $config $key $value -}}
-{{-   end -}}
-{{- end -}}
-{{- $_ := set $config "mcp_servers" $servers -}}
 #:schema https://developers.openai.com/codex/config-schema.json
 
-{{ toToml $config }}
+{{ includeTemplate "merge-config.tmpl" (dict "current" .chezmoi.stdin "managed" (includeTemplate "codex-config.toml" . | fromToml) "key" "mcp_servers" "format" "toml") }}

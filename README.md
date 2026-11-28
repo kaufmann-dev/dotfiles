@@ -189,13 +189,16 @@ credentials. The MCP config files are chezmoi templates that read the following 
 
 Without a required server credential, the corresponding MCP server is omitted.
 
-`~/.claude.json`, `~/.codex/config.toml`, and `~/.config/muse/settings.json` are merged rather
-than overwritten: chezmoi replaces the servers and settings it manages and keeps everything else,
-so servers added with `claude mcp add -s user …`, `codex mcp add …`, or in Muse (and Codex's
-project trust entries) survive `chezmoi apply`. A server removed from these templates is therefore
-not deleted from those files; remove it with `claude mcp remove -s user <name>`,
-`codex mcp remove <name>`, or from Muse's settings. The other tools' config files are fully
-generated.
+Every agent config file is merged rather than overwritten, through the shared
+`.chezmoitemplates/merge-config.tmpl` helper: chezmoi replaces the servers and settings it manages
+and keeps everything else, so servers added with `claude mcp add -s user …`, `codex mcp add …`, or
+in OpenCode, Antigravity, or Muse (and settings those tools write themselves) survive
+`chezmoi apply`. A server removed from these templates is therefore not deleted from the files;
+remove it with `claude mcp remove -s user <name>`, `codex mcp remove <name>`, or in the tool's
+settings. Each tool's managed content lives in `.chezmoitemplates/` (`claude-mcp-servers.json`,
+`codex-config.toml`, `opencode.jsonc`, `antigravity-cli-settings.json`,
+`antigravity-mcp-config.json`, `muse-settings.json`). OpenCode's config must stay plain JSON
+without comments, because the merge parses it.
 
 The Massive entry is generated only when `massive_api_key` is configured. Machines using it also
 need [Astral UV](https://docs.astral.sh/uv/) and the `mcp_massive` binary on `PATH`:

@@ -1,12 +1,2 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Managed MCP servers replace same-named entries; servers added another way are kept. */ -}}
-{{- $config := dict -}}
-{{- if trim .chezmoi.stdin -}}
-{{-   $config = fromJson .chezmoi.stdin -}}
-{{- end -}}
-{{- $servers := get $config "mcpServers" | default dict -}}
-{{- range $name, $server := includeTemplate "claude-mcp-servers.json" . | fromJson -}}
-{{-   $_ := set $servers $name $server -}}
-{{- end -}}
-{{- $_ := set $config "mcpServers" $servers -}}
-{{- toPrettyJson $config }}
+{{ includeTemplate "merge-config.tmpl" (dict "current" .chezmoi.stdin "managed" (dict "mcpServers" (includeTemplate "claude-mcp-servers.json" . | fromJson)) "key" "mcpServers") }}
