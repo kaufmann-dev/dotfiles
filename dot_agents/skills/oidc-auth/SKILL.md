@@ -59,26 +59,25 @@ the validated return destination as `callbackURL`; no generic OAuth client plugi
 `/api/auth/callback/<providerId>`. `authClient.signOut({ callbackURL })` performs
 provider logout through the discovered `end_session_endpoint`.
 
-## Authentication Setup Handoff
+## README Handoff
 
-Create or update `## Authentication Setup` in the target project's `README.md`. If no README
-exists, create a minimal one using the established project name. Keep the section extremely
-concise and include only:
+Record the sign-in settings in the `## Coolify Deployment` section of the target project's
+`README.md`, which holds sign-in settings, environment variables, and Coolify settings together. If
+the section is missing, create it; if no README exists, create a minimal one using the established
+project name. Never create a separate section for authentication or environment variables, and merge
+an existing one into this section. Use table rows, keep it extremely concise, and include only:
 
-- A project-specific one- or two-sentence explanation of the authentication flow.
 - `Public Client: On|Off`, derived from whether the application can securely store client credentials.
 - `Callback URL: ...`, meaning the OIDC redirect URI for handling login authentication responses
 - `Logout Callback URL: ...`, meaning the RP logout callback (do not mention the RP-initiated logout request URL)
-- Every authentication environment variable, including whether it is required. If the README
-  already has a section for environment variables, update that
-  section and reference it here instead of duplicating variables.
+- Every authentication environment variable, including whether it is required, in the section's
+  variable table.
 
 For both callback URLs, include only the path after the domain.
 
-Update an existing Authentication Setup section in place; never create duplicate sections or
-duplicate environment-variable documentation.
+Update existing rows in place and keep the section's other rows.
 
 ## Final Response
 
 Report the chosen auth and session design, any preserved and removed behavior, verification
-results, manual steps, and where the Authentication Setup was recorded. Never print secret values.
+results, manual steps, and where the sign-in settings were recorded. Never print secret values.

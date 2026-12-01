@@ -52,8 +52,8 @@ Complete this before the following steps, which add managed sections to the READ
 
 ## 5. Add Authentication
 
-Only when the application needs login, run `oidc-auth`. It creates the login screen and adds the
-`Authentication Setup` README section.
+Only when the application needs login, run `oidc-auth`. It creates the login screen and records
+the sign-in settings in the `Coolify Deployment` README section.
 
 ## 6. Add Compliance Links
 
@@ -62,7 +62,7 @@ placement accounts for the login screen.
 
 ## 7. Configure Deployment
 
-Run `coolify` to add any required `railpack.json` and the `Coolify Deployment` README section.
+Run `coolify` to add any required `railpack.json` and complete the `Coolify Deployment` README section.
 
 ## 8. Write AGENTS.md
 

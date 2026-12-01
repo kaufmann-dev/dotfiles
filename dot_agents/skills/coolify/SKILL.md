@@ -83,7 +83,8 @@ Complete this gate before editing any project file:
 ## 3. Manage the README "Coolify Deployment" Section
 
 - Use the heading `## Coolify Deployment`. The section spans from that heading to the next heading of the same or higher level.
-- **Idempotent.** If a Coolify deployment section already exists (case-insensitive match on a "Coolify" heading), replace exactly that section. Otherwise append a new one. Never duplicate.
+- **Idempotent.** If a Coolify deployment section already exists (case-insensitive match on a "Coolify" heading), update it in place and keep its sign-in rows. Otherwise append a new one. Never duplicate.
+- **One section.** It holds sign-in settings, environment variables, and Coolify settings together, as tables. Merge separate authentication or environment-variable sections into it and update links to them.
 - If no `README.md` exists, create a minimal one containing this section.
 - Include only the rows that apply — not every project is static or has deploy commands:
   - **Build Pack** — Railpack.
@@ -91,7 +92,7 @@ Complete this gate before editing any project file:
   - **Site type** — Dynamic for a server; Static or SPA only when a static build is detected, with **Publish Directory** set to the detected output dir (e.g. `/dist`). Coolify serves static output through Nginx on port `80`.
   - **Ports Exposes** — the port the server listens on (dynamic sites only).
   - **Pre-Deployment Command / Post-Deployment Command** — only when detected (e.g. `php artisan migrate --force` as post-deploy). Note they run via `sh -c`. Omit if none apply.
-  - **Environment Variables** — two lists:
+  - **Environment Variables** — one table with a Required column:
     - **Required** — referenced with no code default, plus expected secrets (`DATABASE_URL`, `APP_KEY`, `SECRET_KEY`, API keys). One line each with a short purpose. Never supply a value for a secret. Mark variables the build reads as needing **Available during build**.
     - **Optional** — has a code default or fallback. One line each with its default.
 - Keep it short and scannable — it is a transcribe-into-Coolify checklist, not documentation.
@@ -101,7 +102,7 @@ Complete this gate before editing any project file:
 - Re-read every active runtime declaration and confirm their accepted ranges overlap. Confirm the native manifest is Railpack's runtime source and `railpack.json` does not duplicate it through `packages` or a runtime-version variable.
 - If the `railpack` CLI is available, run `railpack plan --out <scratch>/railpack-plan.json <base-dir>` and `railpack info --format json --out <scratch>/railpack-info.json <base-dir>` with output outside the repo. Inspect the resolved runtime and package-manager versions, commands, and packages for accidental replacement. Trust these resolved values over generic Coolify warnings.
 - Re-read `railpack.json`: valid JSON, `$schema` present, no restated detected values, `"..."` kept wherever generated entries should remain, no Coolify-UI-only fields leaked in.
-- Re-read the README section: every variable and command traces back to repo evidence, no invented capabilities, and re-running the skill would replace the section rather than duplicate it.
+- Re-read the README section: every variable and command traces back to repo evidence, no invented capabilities, and re-running the skill would update the section rather than duplicate it or drop its sign-in rows.
 - Run the project's relevant package-manager, check, test, and build commands sequentially, one command at a time. Treat any runtime-version or engine warning as failed verification even when the command exits successfully; resolve repository declaration conflicts and repeat until no such warnings remain.
 - Run any available formatter on the touched files. If a Markdown table formatter is available in the environment, run it on the README tables.
 - Classify deployment failures before changing configuration:
