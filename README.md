@@ -156,7 +156,7 @@ Skills marked No require explicit invocation with `$skill-name`.
 | `md-table-formatter`   | Format Markdown tables after any table is created or modified.                                 | Yes         |
 | `medsurface`           | Convert medical volumes, fuse scans, and extract surface meshes.                               | Yes         |
 | `oidc-auth`            | Add OpenID Connect authentication, replacing any local authentication.                         | No          |
-| `readme-md`            | Create and fix repository READMEs for the project's audience and purpose.                      | Yes         |
+| `readme-md`            | Create and fix short, scannable READMEs; move technical detail to AGENTS.md or cut it.         | Yes         |
 | `scaffold-web`         | Create a new web app with UI defaults, OIDC auth, compliance links, Coolify, and docs.         | No          |
 | `synthetic-student`    | Simulate student quiz attempts as an HTML report with a play-along timer and key corrections.  | No          |
 | `ui-cleanup`           | Clean up duplicated and inconsistent frontend UI when explicitly requested.                    | No          |

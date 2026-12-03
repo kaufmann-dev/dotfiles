@@ -1,105 +1,94 @@
 ---
 name: readme-md
-description: Create, fix, or update README.md from repository evidence, tailored to the project's primary audience and project type. Use when writing a README or repairing its content, commands, links, or structure.
+description: Create, fix, or update a short, scannable README.md from repository evidence, tailored to the project's primary audience and project type, moving technical detail to AGENTS.md or cutting it. Use when writing a README or repairing its content, commands, links, or structure.
 ---
 
 # README.md
 
-Create or repair a useful entry point for the people most likely to encounter the repository.
-Optimize for their first successful task, not for compliance with a conventional README template.
+Write a short, simple README that gets the primary reader to their first successful task.
+Readers skim, so cut every line that does not help them.
 
 ## 1. Gather Evidence
 
-- Use the requested path, otherwise `README.md` at the repository root. Read it when it exists.
-- Match the scope of the request: fix the relevant content for a targeted repair; restructure
-  the document only when requested or needed to make the intended reading path work.
-- Inspect package manifests, lockfiles, task runners, build files, `.env.example`, CI, and
-  representative source files.
-- Inspect nearby documentation, examples, screenshots, and contribution or license files.
-- Prefer executable configuration and code over prose when sources disagree.
-- Derive names, claims, prerequisites, commands, and examples from evidence. Never invent
+- Use the requested path, otherwise `README.md` at the repository root; read it if it exists.
+- Match the request's scope: fix only the relevant content for a targeted repair; restructure
+  only when asked or when the reading path does not work.
+- Inspect manifests, lockfiles, task runners, build files, `.env.example`, CI, existing docs,
+  and representative source files.
+- Prefer executable configuration and code over prose when they disagree. Never invent
   capabilities, commands, compatibility promises, or setup requirements.
-- Preserve accurate project-specific content and managed sections, such as authentication and
-  deployment handoffs. Update stale information in place and avoid duplicate sections.
 
-## 2. Identify Audience and Purpose
+## 2. Identify the Reader
 
-Before choosing sections, determine:
+Infer these from evidence; ask only when the audience is materially ambiguous:
 
-1. **Primary audience**: the reader whose success matters most, such as prospective users,
-   adopters, application operators, contributors, or repository maintainers.
-2. **Project type**: for example CLI, library/SDK, end-user application, service/API,
-   infrastructure/configuration repository, template, or internal tool.
-3. **First successful task**: the smallest meaningful outcome the primary reader should reach,
-   such as evaluating the project, running a command, importing a library, starting a service,
-   deploying infrastructure, or making a verified change.
+- **Primary audience**: users, adopters, operators, contributors, or maintainers. Serve one;
+  add others only where their needs materially differ.
+- **Project type**: CLI, library/SDK, application, service/API, infrastructure, template, etc.
+- **First successful task**: the smallest meaningful outcome for that reader.
 
-Infer these from repository evidence. If multiple audiences exist, prioritize one and include
-secondary audiences only where their needs materially differ. Ask the user only when the primary
-audience is materially ambiguous and cannot be inferred.
+## 3. Structure
 
-## 3. Design the Reading Path
-
-- Lead with the project name, a concrete description, and the information needed to decide
-  whether the project is relevant.
-- Put the primary audience's first successful task immediately after the introduction, preceded
-  only by prerequisites or safety boundaries needed to complete it correctly. Prefer a minimal
-  working example over a long feature list or exhaustive setup guide.
-- Order later sections by the reader's likely next questions. Use descriptive, project-specific
-  headings where they improve navigation.
-- When creating or restructuring the README, place a compact navbar directly after the title:
-  a single line of links to the main sections and key external docs, separated by ` · `.
-  Use anchor links for README sections and
-  reference-style links for other docs; wrap long lines. For example:
+- Start with the title, then, when creating or restructuring, a one-line navbar of links
+  separated by ` · ` instead of a contents list: anchors for README sections, reference-style
+  links for other docs. Wrap long lines.
 
   ```markdown
-  [<Section A>](#<section-a>) · [<Section B>](#<section-b>) · [<Section C>](#<section-c>) ·
-  [<Doc A>][<doc-a>] · [<Doc B>][<doc-b>]
+  [<Section A>](#<section-a>) · [<Section B>](#<section-b>) · [<Doc A>][<doc-a>]
 
   [<doc-a>]: <path-or-url>
-  [<doc-b>]: <path-or-url>
   ```
 
-- Do not add a separate contents list; when restructuring, replace it with the navbar.
-- When editing section headings or destinations, update affected navbar links and anchors.
-- Keep secondary-audience material later in the document or link to existing dedicated docs.
-- Omit sections that do not help an identified reader complete a real task.
+- Follow with one or two sentences on what the project is and who it is for.
+- Put the first successful task next, preceded only by required prerequisites or safety
+  boundaries.
+- Order the remaining sections by the reader's next questions. Omit any section that does not
+  help a real task.
 
-Use these project-type priorities as guidance, not as a fixed template:
+| Project type          | Show early                                          | Then                                         |
+| --------------------- | --------------------------------------------------- | -------------------------------------------- |
+| CLI                   | A representative command and its output             | Installation, common workflows, command list |
+| Library/SDK           | Installation and a minimal import example           | Core concepts, recipes, API doc links        |
+| Application           | What it does and how to try or run it               | Screenshots only when they aid evaluation    |
+| Service/API           | How to start or reach it and one successful request | Configuration, authentication, operations    |
+| Infrastructure/config | Scope, environment assumptions, safety boundaries   | Apply/deploy, verification, rollback         |
+| Template/starter      | Intended users and how to instantiate it            | Included decisions, what to customize        |
+| Maintainer-focused    | Purpose and setup                                   | Development loop and verification            |
 
-- **CLI**: show a representative command and output early; then installation, common workflows,
-  and command reference.
-- **Library/SDK**: show installation plus a minimal import/example early; then core concepts,
-  common recipes, and API documentation links.
-- **Application**: explain what the application does and how to try or run it; use screenshots
-  only when they materially aid evaluation.
-- **Service/API**: show how to start or access it and make one successful request; then
-  configuration, authentication, operations, and API documentation.
-- **Infrastructure/configuration repository**: state scope, environment assumptions, and safety
-  boundaries before apply/deploy commands; then verification and rollback.
-- **Contributor- or maintainer-focused repository**: explain repository purpose briefly, then
-  setup, architecture orientation, development loop, and verification.
-- **Template/starter**: explain intended users, included decisions, how to instantiate it, and
-  what must be customized.
+## 4. Write
 
-## 4. Create or Fix Precisely
+- Keep it short and plain. Prefer tables for lookups and comparisons (commands, options,
+  environment variables, settings) and bullets for lists and steps. Use prose only for the
+  opening description and brief context, never more than three sentences per paragraph.
+- Use the repository's actual package manager and commands. Keep examples minimal, runnable,
+  and current.
+- Mark configuration as required or optional. Split platform instructions only when the
+  commands differ.
+- Link existing docs instead of duplicating them.
+- Do not add badges, marketing claims, placeholder sections, exhaustive file trees, or
+  contributing, support, security, or license sections without evidence.
+- If a Markdown table formatter is available in the agent environment, run it on every table.
 
-- Use the actual package manager and commands found in the repository.
-- Make code examples minimal, runnable, and consistent with the current interfaces.
-- Separate platform-specific instructions only when the commands genuinely differ.
-- Explain configuration only when options exist; distinguish required settings from optional ones.
-- Link existing detailed documentation instead of duplicating it.
-- Include contributing, support, security, or license information only when evidence exists and
-  the information helps the intended reader.
-- Use tables only when they improve comparison or lookup. If a Markdown table formatter is
-  available in the agent environment, run it on any tables.
-- Do not add placeholder sections, generic badges, marketing claims, or exhaustive file trees.
+## 5. Move or Cut Technical Detail
 
-## 5. Verify
+The README explains how to use the project, not how its code works. Keep only what its reader
+needs to install, run, configure, deploy, or verify the project. For everything else, such as
+architecture, module layout, code conventions, generated files, and internal tooling:
 
-- Re-read the README from the primary audience's perspective and confirm the first successful task
-  is obvious and achievable.
-- Verify every command, path, link, prerequisite, and factual claim against repository evidence.
-- Run cheap, non-destructive commands or examples when practical.
-- Remove conventional sections that do not serve the chosen audience or project type.
-- Save the README and report the path, meaningful changes, and verification performed.
+- Move it to `AGENTS.md` (or the repository's existing agent instructions file) with the
+  `agents-md` skill when it changes how an agent should work in the repository.
+- Delete it otherwise.
+
+Preserve managed sections owned by other skills, such as `Coolify Deployment` with its sign-in
+settings, and other accurate project-specific content. Update stale details in place without
+duplicating sections.
+
+## 6. Verify
+
+- Re-read as the primary reader: the first task is obvious and achievable, and nothing is longer
+  than it needs to be.
+- Verify every command, path, link, and claim against evidence. Run cheap, non-destructive
+  commands when practical.
+- Update navbar links and anchors for any changed headings.
+- Report the path, meaningful changes, what moved to agent instructions or was cut, and the
+  verification performed.
