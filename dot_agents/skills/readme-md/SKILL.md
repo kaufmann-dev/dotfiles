@@ -65,6 +65,8 @@ Infer these from evidence; ask only when the audience is materially ambiguous:
 - Mark configuration as required or optional. Split platform instructions only when the
   commands differ.
 - Link existing docs instead of duplicating them.
+- Never name the domain or URL where the project is hosted, unless the project is public and
+  its site serves other people, not just the owner.
 - Do not add badges, marketing claims, placeholder sections, exhaustive file trees, or
   contributing, support, security, or license sections without evidence.
 - If a Markdown table formatter is available in the agent environment, run it on every table.
