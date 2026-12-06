@@ -42,17 +42,18 @@ Apply these defaults only within the scope defined above:
 
 6. **Support the product's relevant viewport range** — use mobile-first construction when it fits the product, but preserve desktop-primary density and workflows for dashboards, editors, admin tools, and similar interfaces. Make those interfaces degrade gracefully on smaller screens without restructuring them solely to satisfy a mobile-first pattern.
 7. **Choose an explicit overflow behavior when content can exceed its bounds** — wrap, truncate, scroll, paginate, or use an overflow menu according to the content and workflow. Do not add pagination or virtualization without evidence that the expected data scale requires it.
+8. **Size full-height layouts to the visible viewport** — use `dvh` or `svh`, not `vh`, for app shells and other elements that must fit the screen, at every breakpoint. Mobile and tablet browsers resolve `100vh` to the height with their toolbars hidden, which pushes the bottom of the layout under the browser chrome; tablets get desktop breakpoints, so a fix scoped to a narrow-width media query misses them.
 
 ## States & data
 
-8. **Implement states that can actually occur** — cover the reachable default, interaction, disabled, loading, error, and success states relevant to the component's lifecycle. Do not invent state or supporting logic merely to complete a checklist. Make asynchronous feedback timely and errors specific, human-readable, and recoverable.
-9. **Handle realistic cardinality** — verify zero, one, typical, and plausible high-volume content according to product constraints. Do not treat all collections as unbounded.
-10. **Use an empty state when absence could be confusing** — explain empty data-backed views and offer a next step when one exists. Allow a region to remain visually quiet when its emptiness is already clear or intentional.
+9. **Implement states that can actually occur** — cover the reachable default, interaction, disabled, loading, error, and success states relevant to the component's lifecycle. Do not invent state or supporting logic merely to complete a checklist. Make asynchronous feedback timely and errors specific, human-readable, and recoverable.
+10. **Handle realistic cardinality** — verify zero, one, typical, and plausible high-volume content according to product constraints. Do not treat all collections as unbounded.
+11. **Use an empty state when absence could be confusing** — explain empty data-backed views and offer a next step when one exists. Allow a region to remain visually quiet when its emptiness is already clear or intentional.
 
 ## Hierarchy & consistency
 
-11. **Reflect the workflow's actual hierarchy** — emphasize a primary action only when the screen genuinely has one. Keep peer actions visually equal when the workflow does not establish a single dominant choice.
-12. **Reuse established patterns before creating new ones** — use shared components and tokens for repeated or system-level decisions. Allow justified component-local values; do not expand or refactor the design system unless the task benefits from it.
-13. **Apply progressive disclosure selectively** — move genuinely infrequent or cognitively expensive options behind a secondary layer only when that improves the common workflow. Keep important and frequent functionality visible and preserve discoverability.
+12. **Reflect the workflow's actual hierarchy** — emphasize a primary action only when the screen genuinely has one. Keep peer actions visually equal when the workflow does not establish a single dominant choice.
+13. **Reuse established patterns before creating new ones** — use shared components and tokens for repeated or system-level decisions. Allow justified component-local values; do not expand or refactor the design system unless the task benefits from it.
+14. **Apply progressive disclosure selectively** — move genuinely infrequent or cognitively expensive options behind a secondary layer only when that improves the common workflow. Keep important and frequent functionality visible and preserve discoverability.
 
 When reviewing, report only relevant failures. For each one, identify the element, provide concrete evidence of the problem, and recommend the smallest effective fix. Distinguish objective accessibility defects from contextual design preferences. In an established project, do not report departures from the personal visual defaults as failures unless the user asks for an evaluation against those defaults.
