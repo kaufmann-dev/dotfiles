@@ -1,6 +1,6 @@
 ---
 name: medsurface
-description: Use the medsurface CLI to inspect medical image volumes, strictly convert volume storage formats, extract surface meshes from intensity volumes or labelmaps, remove stair-step ripples from extracted surfaces, fuse matching scans or masks into editable binary or label-preserving labelmaps, round-trip labelmaps through editable Minecraft Java worlds, and validate or repair meshes. Use when the user asks to process supported DICOM, NIfTI, NRRD, or MetaImage data with medsurface.
+description: Use the medsurface CLI to inspect medical image volumes, strictly convert volume storage formats, extract surface meshes from intensity volumes or labelmaps, remove stair-step ripples from extracted surfaces, fuse matching scans or masks into editable binary or label-preserving labelmaps, round-trip labelmaps through editable Minecraft Java worlds, and validate or repair meshes. Use when the user asks to process supported DICOM series or multi-frame DICOM files (such as CBCT exports), NIfTI, NRRD, or MetaImage data with medsurface.
 ---
 
 # medsurface
@@ -19,6 +19,15 @@ structurally valid mesh can still be anatomically wrong.
 `INPUT` may be a supported image file or a directory tree containing DICOM,
 NIfTI (`.nii`, `.nii.gz`), NRRD (`.nrrd`, `.nhdr`), or MetaImage (`.mha`,
 `.mhd`) volumes.
+
+A multi-frame DICOM file that holds a whole volume, such as a CBCT export, is
+one volume. Supported types are Enhanced and Legacy Converted Enhanced CT, MR,
+and PET, plus X-Ray 3D Angiographic and Craniofacial objects. `list` marks other
+multi-frame objects as unusable and gives the reason, such as secondary captures
+or cine loops. It does the same for files whose frames lack plane geometry,
+disagree in orientation, spacing, or rescale, are out of position order, or
+drift sideways. Never work around such a rejection, for example by splitting
+the frames into a classic series.
 
 Inspect every directory or potentially multi-volume input immediately before
 processing it:
