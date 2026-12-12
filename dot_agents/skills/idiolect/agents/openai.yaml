@@ -1,0 +1,7 @@
+interface:
+  display_name: "Idiolect"
+  short_description: "Compile writing samples into a personal voice skill"
+  default_prompt: "Use $idiolect to analyze the writing samples in this folder and compile a personal writing-voice skill."
+
+policy:
+  allow_implicit_invocation: false

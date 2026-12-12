@@ -1,3 +1,7 @@
 # Local chezmoi data
 /dot_config/chezmoi/chezmoi.toml
 /.config/chezmoi/chezmoi.toml
+
+# Python bytecode
+__pycache__/
+*.pyc

@@ -140,6 +140,7 @@ Skills marked No require explicit invocation with `$skill-name`.
 | `favicon-theming`      | Make favicons and standalone SVG icons adapt to light and dark mode.                           | Yes         |
 | `harness-guides`       | Add project-scoped MCP servers and subagents across agent harnesses.                           | No          |
 | `humanizer`            | Rewrite English and German so it does not read as AI-written, preserving substance and voice.  | No          |
+| `idiolect`             | Compile personal writing samples into an evidence-based writing-voice skill.                   | No          |
 | `mcp-server`           | Build remote MCP servers with OAuth and connected apps, or with a pasted service token.        | Yes         |
 | `md-table-formatter`   | Format Markdown tables after any table is created or modified.                                 | Yes         |
 | `medsurface`           | Convert medical volumes, fuse scans, and extract surface meshes.                               | Yes         |
