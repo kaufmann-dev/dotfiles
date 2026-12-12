@@ -1,2 +1,10 @@
 {{- /* chezmoi:modify-template */ -}}
-{{ includeTemplate "merge-config.tmpl" (dict "current" .chezmoi.stdin "managed" (includeTemplate "antigravity-cli-settings.json" . | fromJson) "key" "mcpServers") }}
+{{- $config := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $config = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $_ := set $config "agentMode" "accept-edits" -}}
+{{- $_ := set $config "toolPermission" "always-proceed" -}}
+{{- $_ := set $config "allowNonWorkspaceAccess" true -}}
+{{- $_ := unset $config "mcpServers" -}}
+{{- toPrettyJson $config }}

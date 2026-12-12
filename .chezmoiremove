@@ -14,6 +14,8 @@
 .config/shell/agent-aliases.sh
 .config/fish/conf.d/agent-aliases.fish
 .config/powershell/agent-aliases.ps1
+.gemini/antigravity/skills
+.gemini/config/skills
 {{ range glob (joinPath .chezmoi.sourceDir "archive" "skills" "*") -}}
 .agents/skills/{{ osBase . }}
 {{ end -}}

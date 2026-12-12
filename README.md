@@ -91,7 +91,7 @@ To remove the auto-update wrapper:
 Every supported agent tool is configured natively for unrestricted execution without shell wrappers:
 
 - **Codex** (`.chezmoitemplates/codex-config.toml`): `approval_policy = "never"` and `default_permissions = ":danger-full-access"`.
-- **Antigravity CLI** (`.chezmoitemplates/antigravity-cli-settings.json`): `toolPermission = "always-proceed"`, `agentMode = "accept-edits"`, and `allowNonWorkspaceAccess = true`.
+- **Antigravity CLI** (`dot_gemini/antigravity-cli/modify_private_settings.json`): `toolPermission = "always-proceed"`, `agentMode = "accept-edits"`, and `allowNonWorkspaceAccess = true`.
 - **Claude Code** (`dot_claude/modify_settings.json`): `permissions.defaultMode = "bypassPermissions"` and `skipDangerousModePermissionPrompt = true`.
 - **OpenCode** (`.chezmoitemplates/opencode.jsonc`): `permissions` catch-all rule allowing `*` actions on `*` resources.
 
@@ -184,9 +184,8 @@ in OpenCode or Antigravity (and settings those tools write themselves) survive
 `chezmoi apply`. A server removed from these templates is therefore not deleted from the files;
 remove it with `claude mcp remove -s user <name>`, `codex mcp remove <name>`, or in the tool's
 settings. Each tool's managed content lives in `.chezmoitemplates/` (`claude-mcp-servers.json`,
-`codex-config.toml`, `opencode.jsonc`, `antigravity-cli-settings.json`,
-`antigravity-mcp-config.json`). OpenCode's config must stay plain JSON
-without comments, because the merge parses it.
+`codex-config.toml`, `opencode.jsonc`, `antigravity-mcp-config.json`). OpenCode's config must stay
+plain JSON without comments, because the merge parses it.
 
 The Massive entry is generated only when `massive_api_key` is configured. Machines using it also
 need [Astral UV](https://docs.astral.sh/uv/) and the `mcp_massive` binary on `PATH`:
