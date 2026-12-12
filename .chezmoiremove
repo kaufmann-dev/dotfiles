@@ -11,6 +11,9 @@
 .agents/skills/create-datatable
 .agents/skills/autofixer-yolo
 .agents/skills/humanizer-german
+.config/shell/agent-aliases.sh
+.config/fish/conf.d/agent-aliases.fish
+.config/powershell/agent-aliases.ps1
 {{ range glob (joinPath .chezmoi.sourceDir "archive" "skills" "*") -}}
 .agents/skills/{{ osBase . }}
 {{ end -}}

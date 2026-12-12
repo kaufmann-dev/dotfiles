@@ -2,11 +2,11 @@
 
 Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 
-Supported agent tools: Codex, OpenCode, Antigravity, Claude Code, and Muse Code.
+Supported agent tools: Codex, OpenCode, Antigravity, and Claude Code.
 
 This repository focuses on installing shared instructions, reusable skills, and MCP server configurations for supported agent tools. While it is kept lightweight to ensure global agent behaviors live here, it serves as a flexible foundation that can grow to manage other configurations and dotfiles as needed.
 
-- **Tool Settings** (`~/.codex/`, `~/.config/opencode/`, `~/.gemini/config/`, `~/.gemini/antigravity-cli/`, `~/.claude/`, `~/.claude.json`, `~/.config/muse/`): Configures native settings, MCP servers, and shared instructions.
+- **Tool Settings** (`~/.codex/`, `~/.config/opencode/`, `~/.gemini/config/`, `~/.gemini/antigravity-cli/`, `~/.claude/`, `~/.claude.json`): Configures native settings, MCP servers, and shared instructions.
 - **Shared Skills** (`~/.agents/skills/`): Installs reusable, specialized skills that agents can use.
 
 ## Contents
@@ -16,8 +16,7 @@ This repository focuses on installing shared instructions, reusable skills, and 
   - [Prerequisites](#prerequisites)
   - [Install](#install)
   - [Automating Updates](#automating-updates)
-  - [Shell Aliases](#shell-aliases)
-  - [Structure](#structure)
+  - [Agent Permissions](#agent-permissions)
   - [Agent Instructions](#agent-instructions)
   - [Skills](#skills)
   - [MCP Servers](#mcp-servers)
@@ -87,30 +86,16 @@ To remove the auto-update wrapper:
 - **macOS / Linux:** Open your shell profile (`nano ~/.bashrc`), remove the wrapper function line, and save.
 - **Windows:** Run `notepad $PROFILE`, delete the wrapper function block, and save.
 
-## Shell Aliases
+## Agent Permissions
 
-`dot_config/shell/agent-aliases.sh` (→ `~/.config/shell/agent-aliases.sh`) defines
-unrestricted launchers: `muse` runs with `--yolo` and `claude` runs with
-`--dangerously-skip-permissions`. Codex and Antigravity CLI (`agy`) need no wrapper
-because `.chezmoitemplates/codex-config.toml` already sets `approval_policy = "never"`
-and `.chezmoitemplates/antigravity-cli-settings.json` sets
-`toolPermission = "always-proceed"`, `agentMode = "accept-edits"`, and
-`allowNonWorkspaceAccess = true`.
-On Linux and macOS, chezmoi adds the source line to existing `~/.bashrc` and
-`~/.zshrc` files without replacing their other settings. Fish loads the managed
-`~/.config/fish/conf.d/agent-aliases.fish` automatically. The source line is:
+Every supported agent tool is configured natively for unrestricted execution without shell wrappers:
 
-```bash
-source ~/.config/shell/agent-aliases.sh
-```
+- **Codex** (`.chezmoitemplates/codex-config.toml`): `approval_policy = "never"` and `default_permissions = ":danger-full-access"`.
+- **Antigravity CLI** (`.chezmoitemplates/antigravity-cli-settings.json`): `toolPermission = "always-proceed"`, `agentMode = "accept-edits"`, and `allowNonWorkspaceAccess = true`.
+- **Claude Code** (`dot_claude/modify_settings.json`): `permissions.defaultMode = "bypassPermissions"` and `skipDangerousModePermissionPrompt = true`.
+- **OpenCode** (`.chezmoitemplates/opencode.jsonc`): `permissions` catch-all rule allowing `*` actions on `*` resources.
 
-On Windows, chezmoi adds a source line to the PowerShell 7 current-user,
-all-hosts profile at `~/Documents/PowerShell/Profile.ps1` without replacing
-other profile settings. It loads the managed
-`~/.config/powershell/agent-aliases.ps1` functions.
-
-These wrappers disable real protections. Do not use them on untrusted checkouts
-(forks, PR branches).
+These settings disable real protections. Do not use them on untrusted checkouts (forks, PR branches).
 
 ## Agent Instructions
 
@@ -195,12 +180,12 @@ Without a required server credential, the corresponding MCP server is omitted.
 Every agent config file is merged rather than overwritten, through the shared
 `.chezmoitemplates/merge-config.tmpl` helper: chezmoi replaces the servers and settings it manages
 and keeps everything else, so servers added with `claude mcp add -s user …`, `codex mcp add …`, or
-in OpenCode, Antigravity, or Muse (and settings those tools write themselves) survive
+in OpenCode or Antigravity (and settings those tools write themselves) survive
 `chezmoi apply`. A server removed from these templates is therefore not deleted from the files;
 remove it with `claude mcp remove -s user <name>`, `codex mcp remove <name>`, or in the tool's
 settings. Each tool's managed content lives in `.chezmoitemplates/` (`claude-mcp-servers.json`,
 `codex-config.toml`, `opencode.jsonc`, `antigravity-cli-settings.json`,
-`antigravity-mcp-config.json`, `muse-settings.json`). OpenCode's config must stay plain JSON
+`antigravity-mcp-config.json`). OpenCode's config must stay plain JSON
 without comments, because the merge parses it.
 
 The Massive entry is generated only when `massive_api_key` is configured. Machines using it also
@@ -209,15 +194,6 @@ need [Astral UV](https://docs.astral.sh/uv/) and the `mcp_massive` binary on `PA
 ```sh
 uv tool install "mcp_massive @ git+https://github.com/massive-com/mcp_massive@v0.10.0"
 ```
-
-Muse Code reads the same servers from `~/.config/muse/settings.json` (managed here as
-`.chezmoitemplates/muse-settings.json`). Remote servers use `"type": "streamable-http"`
-with `url`/`headers`, local servers use `"type": "stdio"` with `command`/`args`/`env`, every
-entry carries `"mode": "optional"` so a failing server cannot block startup, and the file
-carries `"schema_version": 1`. Never add a `mcp_servers` (snake_case) key next to `mcpServers`:
-when both are present Muse drops the whole MCP configuration. Changes take effect on the next
-Muse Code launch. Shared skills under `~/.agents/skills/` are already visible to Muse Code as a
-skill source alongside its managed `$CONFIG_DIR/skills` store, so no extra skills wiring is needed.
 
 ## Browser Automation
 

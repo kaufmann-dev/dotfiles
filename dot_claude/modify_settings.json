@@ -3,5 +3,9 @@
 {{- if trim .chezmoi.stdin -}}
 {{-   $config = fromJson .chezmoi.stdin -}}
 {{- end -}}
+{{- $permissions := get $config "permissions" | default dict -}}
+{{- $_ := set $permissions "defaultMode" "bypassPermissions" -}}
 {{- $_ := set $config "attribution" (dict "commit" "" "pr" "") -}}
+{{- $_ := set $config "permissions" $permissions -}}
+{{- $_ := set $config "skipDangerousModePermissionPrompt" true -}}
 {{- toPrettyJson $config }}
