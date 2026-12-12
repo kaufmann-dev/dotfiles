@@ -1,4 +1,7 @@
 {
+  "agentMode": "accept-edits",
+  "toolPermission": "always-proceed",
+  "allowNonWorkspaceAccess": true,
   "mcpServers": {
     "context7": {
       "httpUrl": "https://mcp.context7.com/mcp"{{ with index . "context7_api_key" }},

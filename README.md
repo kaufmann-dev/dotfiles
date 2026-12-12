@@ -90,9 +90,12 @@ To remove the auto-update wrapper:
 ## Shell Aliases
 
 `dot_config/shell/agent-aliases.sh` (→ `~/.config/shell/agent-aliases.sh`) defines
-unrestricted launchers: `muse` runs with `--yolo`, while `agy` and `claude` run with
-`--dangerously-skip-permissions`. Codex needs no wrapper because
-`.chezmoitemplates/codex-config.toml` already sets `approval_policy = "never"`.
+unrestricted launchers: `muse` runs with `--yolo` and `claude` runs with
+`--dangerously-skip-permissions`. Codex and Antigravity CLI (`agy`) need no wrapper
+because `.chezmoitemplates/codex-config.toml` already sets `approval_policy = "never"`
+and `.chezmoitemplates/antigravity-cli-settings.json` sets
+`toolPermission = "always-proceed"`, `agentMode = "accept-edits"`, and
+`allowNonWorkspaceAccess = true`.
 On Linux and macOS, chezmoi adds the source line to existing `~/.bashrc` and
 `~/.zshrc` files without replacing their other settings. Fish loads the managed
 `~/.config/fish/conf.d/agent-aliases.fish` automatically. The source line is:

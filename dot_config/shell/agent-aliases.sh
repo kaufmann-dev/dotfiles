@@ -5,8 +5,11 @@
 #
 #   source ~/.config/shell/agent-aliases.sh
 #
-# Codex needs no wrapper: dot_codex/private_config.toml.tmpl already sets
-# approval_policy = "never" with full-access default permissions.
+# Codex and Antigravity CLI (agy) need no wrapper:
+# .chezmoitemplates/codex-config.toml sets approval_policy = "never" with
+# full-access default permissions, and .chezmoitemplates/antigravity-cli-settings.json
+# sets toolPermission = "always-proceed", agentMode = "accept-edits", and
+# allowNonWorkspaceAccess = true.
 #
 # These wrappers disable real protections. Do not use them on untrusted
 # checkouts (forks, PR branches): agent instructions and skills there are
@@ -14,10 +17,6 @@
 
 muse() {
   command muse --yolo "$@"
-}
-
-agy() {
-  command agy --dangerously-skip-permissions "$@"
 }
 
 claude() {
