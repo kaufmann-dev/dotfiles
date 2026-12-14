@@ -12,12 +12,12 @@ characters inside cells are preserved, and tables inside fenced code blocks are
 left unchanged.
 
 ```bash
-python {skill_path}/format-table.py file.md
+python3 {skill_path}/format-table.py file.md
 ```
 
 Pipe mode:
 ```bash
-cat file.md | python {skill_path}/format-table.py
+cat file.md | python3 {skill_path}/format-table.py
 ```
 
 The formatter prints Markdown to stdout; for tracked files, inspect the output

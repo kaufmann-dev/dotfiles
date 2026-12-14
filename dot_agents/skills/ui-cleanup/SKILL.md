@@ -57,9 +57,8 @@ For large codebases, work in small batches and verify after each meaningful batc
 ## Verification
 
 - Run the relevant formatter, linter, typecheck, unit tests, component tests, or build command available in the repo.
-- For rendered UI changes in a runnable app, start the dev server and inspect affected screens with browser automation at desktop and mobile widths. Capture screenshots when useful for comparison.
+- For rendered UI changes in a runnable app, inspect affected screens with browser automation at desktop and mobile widths when visual verification is genuinely needed (reusing an existing dev server if one is already running). Capture screenshots when useful for comparison.
 - Review the diff for behavior changes, new dependencies, broad rewrites, unused code, and accidental design decisions.
-- If root documentation files exist, update them when the cleanup changes setup, public usage, tooling, conventions, or visual design decisions.
 - In the final response, report the main audit themes, the consolidation work completed, verification performed, and any known residual risk.
 
 ## Stop And Ask Before

@@ -76,6 +76,13 @@ Do not run end-to-end tests by default. Run them only when:
 - the change is high-risk and cannot be verified by any cheaper check above, or
 - the check cannot be done more cheaply by asking the user to verify it themselves.
 
+## Debugging
+
+- Confirm the root cause before changing code; do not ship a fix you cannot explain.
+- For runtime, async, reactivity, event-ordering, or data-loss bugs, reproduce and observe the running system first, and inspect the datastore directly to distinguish save failures from display failures.
+- Verify external APIs and data shapes against real responses (curl, logs, raw payloads) rather than existing code assumptions; do not trust passing tests whose mocks or fixtures encode the same assumption as the broken code.
+- If two fixes fail, stop patching and restart from reproduction.
+
 ## Commits
 
 When working in a Git repository, after completing requested file changes, automatically create one commit on the current branch unless the user explicitly says not to:
@@ -115,7 +122,7 @@ Do not create documentation unless explicitly asked.
 
 After changing project files:
 
-- Check existing Markdown documentation with `git ls-files -- '*.md' ':!docs/bugs/**' ':!.*/**' ':!**/.*/**'`.
+- Check existing Markdown documentation with `git ls-files -- '*.md' ':!.*/**' ':!**/.*/**'`.
 - Use the listed filenames to judge whether the changes just made could affect any existing documentation.
 - Do not read every Markdown file automatically. First judge from the filenames and the nature of the change.
 - If a Markdown file may describe the changed setup, behavior, architecture, tooling, workflow, conventions, constraints, or visual design, read that file and update it in the same task.

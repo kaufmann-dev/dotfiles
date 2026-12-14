@@ -74,13 +74,12 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `coolify`              | Configure and diagnose Coolify/Railpack deployments                                           | Yes         |
 | `datatable`            | Guide context-sensitive decisions for creating, changing, or reviewing data tables            | Yes         |
 | `debloat`              | Remove over-engineered security, testing, and complexity when explicitly requested            | No          |
-| `debugging`            | Debug bugs by reproducing behavior, confirming root cause, and documenting fixes              | Yes         |
 | `design-md`            | Create and fix spec-compliant visual design documents from the implemented design system      | Yes         |
 | `favicon-theming`      | Make favicons and standalone SVG icons adapt to light and dark mode                           | Yes         |
 | `harness-guides`       | Add project-scoped MCP servers and subagents across agent harnesses                           | No          |
 | `humanizer`            | Rewrite English and German so it does not read as AI-written, preserving substance and voice  | No          |
 | `idiolect`             | Compile personal writing samples into an evidence-based writing-voice skill                   | No          |
-| `mcp-server`           | Build remote MCP servers with OAuth and connected apps, or with a pasted service token        | Yes         |
+| `mcp-server`           | Build remote MCP servers with OAuth and connected apps, or with a pasted service token        | No          |
 | `md-table-formatter`   | Format Markdown tables after any table is created or modified                                 | Yes         |
 | `medsurface`           | Convert medical volumes, fuse scans, and extract surface meshes                               | Yes         |
 | `oidc-auth`            | Add OpenID Connect authentication, replacing any local authentication                         | No          |

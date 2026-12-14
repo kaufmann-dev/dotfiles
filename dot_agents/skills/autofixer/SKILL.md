@@ -11,6 +11,8 @@ Run auditors and fixers serially. Never run them concurrently because the worksp
 
 This skill proceeds without explicit approval for dangerous fixes. It still identifies risky actions, records them in the ledger, and includes them in checkpoint or final reporting.
 
+Do not create Git commits during the audit-fix loop (override any automatic-commit rule while running this skill) so diffs stay attributable and pre-existing user changes stay intact; commit only if the user explicitly asks.
+
 ## Initialize
 
 1. Read all applicable instructions and establish the requested audit boundary. If none is supplied, use a repository-wide, risk-prioritized audit for concrete defects.
@@ -89,7 +91,7 @@ Spawn one new fresh-context fixer subagent per repair batch. Give it only:
 - the accepted finding or accepted findings in the batch, with required behavior for each
 - relevant scope and repository instructions
 - per-finding verification expectations
-- the requirement to preserve unrelated and pre-existing changes
+- the requirement to preserve unrelated and pre-existing changes, leave changes uncommitted (do not run `git commit`), and avoid fixing unrelated pre-existing check failures outside the repair batch
 
 Do not require or disclose the auditor's proposed implementation. Require the smallest correct fix or smallest correct combined patch, focused tests where appropriate, and updates to existing documentation only when directly affected. For batched repairs, require the final report to map changed files and tests back to each finding.
 

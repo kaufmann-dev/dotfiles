@@ -2,9 +2,9 @@
 """Portable markdown table formatter. No dependencies beyond stdlib.
 
 Usage:
-    python format-table.py < input.md > output.md
-    python format-table.py file.md
-    echo "|a|b|" | python format-table.py
+    python3 format-table.py < input.md > output.md
+    python3 format-table.py file.md
+    echo "|a|b|" | python3 format-table.py
 """
 
 import re

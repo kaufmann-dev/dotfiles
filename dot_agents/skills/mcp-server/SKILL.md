@@ -1,6 +1,6 @@
 ---
 name: mcp-server
-description: Design and implement an application's remote MCP server with OAuth, browser-based consent, client connection instructions, and connected-app management, or a gateway to a service whose users already have their own tokens. Use when adding or changing an app's MCP server or its connection UI, not when configuring an agent to consume an existing server.
+description: Design and implement an application's remote MCP server with OAuth, browser-based consent, client connection instructions, and connected-app management, or a gateway to a service whose users already have their own tokens. Use only when the user explicitly invokes this skill.
 ---
 
 # MCP Server
@@ -245,5 +245,6 @@ third-party app or change production grants merely to test the implementation.
 With a pasted token, verify instead that missing and malformed tokens get HTTP 401, a rejected token
 returns the renewal steps, two tokens never share cached data, and no token reaches results or logs.
 
-Report the endpoint, chosen permission model, connection/management UI location, verification,
-and any required deployment or identity-provider settings. Never print secret values.
+Use the `readme-md` skill to update `README.md` when new deployment or environment-variable settings
+apply. Report the endpoint, chosen permission model, connection/management UI location,
+verification, and any required deployment or identity-provider settings. Never print secret values.

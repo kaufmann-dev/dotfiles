@@ -31,15 +31,14 @@ Locations:
 
 - Codex: `.codex/config.toml`
 - OpenCode: `opencode.json` in the project root; use `opencode.jsonc` only if it already exists.
-- Antigravity: `.gemini/settings.json`
+- Antigravity: `.agents/plugins/<plugin-name>/mcp_config.json` with a sibling `plugin.json` manifest (project-scoped MCP servers in Antigravity are loaded through workspace plugins).
 - Claude Code: `.mcp.json`
 
 Schema notes:
 
 - Codex: `[mcp_servers.<name>]` TOML tables with `url` or `command`/`args`.
 - OpenCode: `mcp.<name>` with `type: "remote"` plus `url`, or `type: "local"` plus a `command` array.
-- Antigravity: `mcpServers.<name>` with `httpUrl` for remote servers, or `command`/`args` for local
-  servers.
+- Antigravity: `mcpServers.<name>` with `url` for remote Streamable HTTP servers (legacy `serverUrl` is also accepted), or `command`/`args` (and optional `env`) for local stdio servers.
 - Claude Code: `mcpServers.<name>` with `type: "http"` plus `url`, or `type: "stdio"` plus
   `command`/`args`.
 
@@ -65,13 +64,19 @@ OpenCode `opencode.json`:
 }
 ```
 
-Antigravity `.gemini/settings.json`:
+Antigravity `.agents/plugins/<plugin-name>/plugin.json` and `.agents/plugins/<plugin-name>/mcp_config.json`:
+
+```json
+{
+  "name": "<plugin-name>"
+}
+```
 
 ```json
 {
   "mcpServers": {
     "context7": {
-      "httpUrl": "https://mcp.context7.com/mcp"
+      "url": "https://mcp.context7.com/mcp"
     }
   }
 }
@@ -101,7 +106,7 @@ Locations:
 
 - Codex: `.codex/agents/<agent-name>.toml`
 - OpenCode: `.opencode/agents/<agent-name>.md`
-- Antigravity: `.gemini/agents/<agent-name>.md`
+- Antigravity: `.agents/agents/<agent-name>.md` (or `.agents/agents/<agent-name>/agent.md`)
 - Claude Code: `.claude/agents/<agent-name>.md`
 
 Schema notes:
@@ -110,9 +115,10 @@ Schema notes:
 - OpenCode uses Markdown in `.opencode/agents/` with YAML frontmatter. Common fields include
   `description`, `mode: subagent`, `model`, `temperature`, and `maxSteps`. Omit `model` to use the
   invoking agent's model.
-- Antigravity uses Markdown in `.gemini/agents/` with YAML frontmatter. Common fields include
-  `name`, `description`, `kind: local`, `model`, `temperature`, and `max_turns`. Prefer not to pin
-  tool allowlists unless the exact tool names are known for the target version.
+- Antigravity uses Markdown in `.agents/agents/` with YAML frontmatter. Common fields include
+  `name`, `description`, `model`, and `tools`. Omit `model` to inherit the invoking agent's model,
+  and omit `tools` to inherit every tool; pin a list only when the exact tool names are known for
+  the target version.
 - Claude Code uses Markdown in `.claude/agents/` with YAML frontmatter. Common fields include
   `name`, `description`, `tools`, and `model`. Omit `tools` to inherit every tool; pin a list only
   when the exact tool names are known for the installed version.
@@ -147,16 +153,12 @@ You are a Svelte 5 expert responsible for writing, editing, and validating Svelt
 Use the Svelte MCP server as the source of truth. Fetch current documentation before changing Svelte code, then validate changed Svelte code with the Svelte autofixer.
 ```
 
-Antigravity `.gemini/agents/svelte-file-editor.md`:
+Antigravity `.agents/agents/svelte-file-editor.md`:
 
 ```md
 ---
 name: svelte-file-editor
 description: Specialized Svelte 5 code editor. Use proactively when creating, editing, or reviewing Svelte files.
-kind: local
-model: inherit
-temperature: 1
-max_turns: 30
 ---
 
 You are a Svelte 5 expert responsible for writing, editing, and validating Svelte components and modules.
