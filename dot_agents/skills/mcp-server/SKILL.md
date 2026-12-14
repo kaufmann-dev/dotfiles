@@ -32,8 +32,9 @@ stateless transport and tool rules still apply. `moodle-mcp` is the reference
   URLs, logs, or results, and caches are keyed by its hash so users never share entries.
 - When the service rejects the token, return an `isError` result with the steps to renew it.
 - Use the `readme-md` skill to document in `README.md` how to get and renew the token, the URL and
-  header for any client, and the steps for Claude, Claude Code, and Codex (`codex mcp add
-  <server-name> --url <mcp-url> --bearer-token-env-var <ENV_VAR>`).
+  header for any client, and the steps for Claude Code, Codex (`codex mcp add <server-name> --url
+  <mcp-url> --bearer-token-env-var <ENV_VAR>`), and Antigravity CLI (`agy mcp add --header
+  "Authorization: Bearer <token>" <server-name> <mcp-url>`).
 
 Never replace sign-in with one user's token stored on the server: anyone with the URL could then
 read that user's data.
@@ -178,11 +179,8 @@ Use this information hierarchy:
 2. The full deployed MCP URL in a monospace copy field.
 3. **Claude Code** with a copyable command, followed by “Then run `/mcp` and choose Authenticate.”
 4. **Codex** with a copyable command, followed by the separate login command.
-5. **Claude (web and desktop)** with the settings path for adding a custom connector and pasting
-   the MCP URL.
-6. **ChatGPT** with the path for adding a custom MCP server using the MCP URL and OAuth
-   authentication, and a note that OpenAI documents this only for Business and Enterprise/Edu
-   workspaces on the web.
+5. **Antigravity CLI (`agy`)** with a copyable command, followed by “Then run `/mcp`, select the
+   server, and choose Authenticate.”
 
 Generate commands from the same canonical URL and a stable, project-specific server name:
 
@@ -190,13 +188,12 @@ Generate commands from the same canonical URL and a stable, project-specific ser
 claude mcp add -s user --transport http <server-name> <mcp-url>
 codex mcp add <server-name> --url <mcp-url>
 codex mcp login <server-name>
+agy mcp add <server-name> <mcp-url>
 ```
 
-As of December 2026 the paths are “Customize → Connectors → Add → Add custom connector” for Claude
-and “Plugins → + → Add custom MCP server” for ChatGPT, where Developer mode is no longer needed. The
-reference UIs may still show older ones. Verify client commands and settings labels against current
-official documentation when implementing; retain the separate client instructions and OAuth guidance
-if labels change. Do not replace these with a generic “configure your client” link.
+Verify client commands against current official documentation when implementing; retain the
+separate client instructions and OAuth guidance if flags change. Do not replace these with a
+generic “configure your client” link.
 
 Each URL and add command needs an accessible copy button and copied feedback. Keep long commands
 selectable and horizontally scrollable inside their fields without widening the page. Explain
@@ -237,7 +234,7 @@ accept/deny, user/client isolation, permission changes, and refresh-token revoca
 loopback registration cases when adding the inference hook. For resource grants, cover direct
 and bulk access to denied resources and any content limits.
 
-Confirm that the displayed URL and commands agree with the configured resource, all four client
+Confirm that the displayed URL and commands agree with the configured resource, all three client
 instructions are present, and connected-app access/date/revoke controls reflect persisted state.
 Use a browser check only when needed to verify interaction or layout; do not authorize a real
 third-party app or change production grants merely to test the implementation.
