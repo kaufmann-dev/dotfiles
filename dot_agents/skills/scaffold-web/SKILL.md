@@ -44,25 +44,24 @@ Before changing files, collect the following from the request, asking once for a
   back to a working page, never exposes stack traces or internal details, and is served with the
   matching HTTP status code.
 
-## 4. Write the README
+## 4. Add Authentication
 
-Run `readme-md` to create or update `README.md` for the application, replacing generator or
-template-only content while retaining accurate project-specific material.
-Complete this before the following steps, which add managed sections to the README.
+Only when the application needs login, run `oidc-auth` to add OIDC sign-in and the login screen.
 
-## 5. Add Authentication
-
-Only when the application needs login, run `oidc-auth`. It creates the login screen and records
-the sign-in settings in the `Coolify Deployment` README section.
-
-## 6. Add Compliance Links
+## 5. Add Compliance Links
 
 Run `compliance-links` with the domain from step 1. Run it after authentication so link
 placement accounts for the login screen.
 
-## 7. Configure Deployment
+## 6. Configure Deployment
 
-Run `coolify` to add any required `railpack.json` and complete the `Coolify Deployment` README section.
+Run `coolify` to add any required `railpack.json` and determine the Coolify UI deployment settings.
+
+## 7. Write the README
+
+Run `readme-md` to create or update `README.md` for the finished application, replacing generator or
+template-only content while including the `Coolify Deployment` section with any OIDC sign-in and
+Coolify UI settings from steps 4 and 6.
 
 ## 8. Write AGENTS.md
 
@@ -73,9 +72,6 @@ or update it in place, keeping instructions that remain accurate.
 
 - Run the project's type check, lint, and build, and fix any failures.
 - Confirm an unknown route renders the not-found page with a 404 status.
-- Confirm the README has no duplicate sections and every documented command works.
-- Update the README navbar so it links every top-level section, including those added by
-  `oidc-auth` and `coolify`.
 - Report the stack and why it was chosen, whether authentication was added, the compliance
   domain, the verification results, and every manual step an administrator must apply, such as
   OIDC client and Coolify settings. Never print secret values.

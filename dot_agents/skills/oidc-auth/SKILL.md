@@ -61,23 +61,11 @@ provider logout through the discovered `end_session_endpoint`.
 
 ## README Handoff
 
-Record the sign-in settings in the `## Coolify Deployment` section of the target project's
-`README.md`, which holds sign-in settings, environment variables, and Coolify settings together. If
-the section is missing, create it; if no README exists, create a minimal one using the established
-project name. Never create a separate section for authentication or environment variables, and merge
-an existing one into this section. Use table rows, keep it extremely concise, and include only:
-
-- `Public Client: On|Off`, derived from whether the application can securely store client credentials.
-- `Callback URL: ...`, meaning the OIDC redirect URI for handling login authentication responses
-- `Logout Callback URL: ...`, meaning the RP logout callback (do not mention the RP-initiated logout request URL)
-- Every authentication environment variable, including whether it is required, in the section's
-  variable table.
-
-For both callback URLs, include only the path after the domain.
-
-Update existing rows in place and keep the section's other rows.
+Use the `readme-md` skill to record the OIDC sign-in settings and authentication environment
+variables in `README.md`. Skip this step when running inside a parent workflow (such as
+`scaffold-web`) that invokes `readme-md` afterwards.
 
 ## Final Response
 
 Report the chosen auth and session design, any preserved and removed behavior, verification
-results, manual steps, and where the sign-in settings were recorded. Never print secret values.
+results, manual steps, and whether `README.md` was updated. Never print secret values.

@@ -31,9 +31,9 @@ stateless transport and tool rules still apply. `moodle-mcp` is the reference
 - Keep the token in memory only and send it only to the configured service. It never appears in
   URLs, logs, or results, and caches are keyed by its hash so users never share entries.
 - When the service rejects the token, return an `isError` result with the steps to renew it.
-- Document in the README how to get and renew the token, the URL and header for any client, and the
-  steps for Claude, Claude Code, and Codex (`codex mcp add <server-name> --url <mcp-url>
-  --bearer-token-env-var <ENV_VAR>`).
+- Use the `readme-md` skill to document in `README.md` how to get and renew the token, the URL and
+  header for any client, and the steps for Claude, Claude Code, and Codex (`codex mcp add
+  <server-name> --url <mcp-url> --bearer-token-env-var <ENV_VAR>`).
 
 Never replace sign-in with one user's token stored on the server: anyone with the URL could then
 read that user's data.

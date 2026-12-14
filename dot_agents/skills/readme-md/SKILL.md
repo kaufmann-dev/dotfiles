@@ -71,7 +71,40 @@ Infer these from evidence; ask only when the audience is materially ambiguous:
   contributing, support, security, or license sections without evidence.
 - If a Markdown table formatter is available in the agent environment, run it on every table.
 
-## 5. Move or Cut Technical Detail
+## 5. Coolify Deployment (When Applicable)
+
+Include `## Coolify Deployment` only when Coolify deployment applies — evidenced by `railpack.json`,
+an existing Coolify section (case-insensitive heading match), or a request/handoff from `coolify`,
+`oidc-auth`, or `scaffold-web`.
+
+- **One section, updated in place:** Keep Coolify UI settings, OIDC sign-in settings, and
+  environment variables together in `## Coolify Deployment` using tables. Update an existing Coolify
+  section in place without duplicating it or dropping accurate rows. Merge any separate
+  authentication or environment-variable sections into it and update links accordingly.
+- **Short checklist:** Keep it scannable — it is a transcribe-into-Coolify checklist, not a
+  tutorial. Never supply secret values, and include only rows backed by repository evidence.
+- **Coolify UI settings** (include only rows that apply):
+  - **Build Pack**: `Railpack`.
+  - **Base Directory**: detected value (`/` by default, or the monorepo app subfolder such as
+    `/apps/web`).
+  - **Site type**: `Dynamic` for a server; `Static` or `SPA` only when a static build is detected,
+    with **Publish Directory** set to the detected output dir (e.g. `/dist`; Coolify serves static
+    output through Nginx on port `80`).
+  - **Ports Exposes**: the port the server listens on (dynamic sites only).
+  - **Pre-Deployment Command / Post-Deployment Command**: only when detected (e.g. database
+    migrations); note they run via `sh -c`.
+- **OIDC sign-in settings** (only when OIDC authentication is present):
+  - `Public Client`: `On` or `Off`, based on whether the app can securely store client credentials.
+  - `Callback URL`: login redirect URI path only (after the domain).
+  - `Logout Callback URL`: RP logout callback path only (after the domain; do not list the
+    RP-initiated logout request URL).
+- **Environment variables** (one table with a `Required` column):
+  - **Required**: referenced with no code default, plus expected secrets (`DATABASE_URL`, `APP_KEY`,
+    `SECRET_KEY`, API keys) and required auth variables — one line each with a short purpose. Mark
+    build-time variables as needing **Available during build**.
+  - **Optional**: variables with a code default or fallback — one line each with its default.
+
+## 6. Move or Cut Technical Detail
 
 The README explains how to use the project, not how its code works. Keep only what its reader
 needs to install, run, configure, deploy, or verify the project. For everything else, such as
@@ -81,11 +114,10 @@ architecture, module layout, code conventions, generated files, and internal too
   `agents-md` skill when it changes how an agent should work in the repository.
 - Delete it otherwise.
 
-Preserve managed sections owned by other skills, such as `Coolify Deployment` with its sign-in
-settings, and other accurate project-specific content. Update stale details in place without
-duplicating sections.
+Preserve accurate project-specific content and update stale details in place without duplicating
+sections.
 
-## 6. Verify
+## 7. Verify
 
 - Re-read as the primary reader: the first task is obvious and achievable, and nothing is longer
   than it needs to be.

@@ -1,21 +1,21 @@
 ---
 name: coolify
-description: Inspect, configure, and diagnose Coolify deployments using minimal Railpack settings and a managed README deployment section. Use when a project needs Coolify configuration or a Coolify/Railpack build is failing.
+description: Inspect, configure, and diagnose Coolify deployments using minimal Railpack settings and Coolify UI configuration. Use when a project needs Coolify configuration or a Coolify/Railpack build is failing.
 ---
 
 # Coolify Deployment Config
 
-Produce the configuration needed to deploy a project to **Coolify** using its **Railpack** build pack. Coolify reads configuration from two separate places, so this skill writes two artifacts and routes every setting to the one Coolify actually reads:
+Produce the configuration needed to deploy a project to **Coolify** using its **Railpack** build pack. Coolify reads configuration from two separate places, so this skill routes every setting to the one Coolify actually reads:
 
 1. **`railpack.json`** — build settings Railpack reads from the Base Directory: install / build / start commands, extra Mise and Apt packages.
-2. **A managed "Coolify Deployment" section in `README.md`** — the settings Coolify reads only from its own UI/API and *cannot* read from `railpack.json`: Base Directory, Site type, Publish Directory, Ports Exposes, Pre/Post Deployment Commands, and the environment variables to set. This is a checklist the user transcribes into Coolify.
+2. **Coolify UI settings** — settings Coolify reads only from its own UI/API and *cannot* read from `railpack.json`: Base Directory, Site type, Publish Directory, Ports Exposes, Pre/Post Deployment Commands, and the environment variables to set. Record these in `README.md` via the `readme-md` skill and report them to the user.
 
 Putting a Coolify-UI-only setting into `railpack.json` does nothing. Routing each field to the correct destination is the core job of this skill.
 
 ## Scope Guardrails
 
 - Generate only what the project's evidence supports. Never invent commands, packages, environment variables, or secret values.
-- Stay minimal: `railpack.json` should contain only what differs from Railpack's automatic detection, and the README section should be a short transcribe-into-Coolify checklist, not a tutorial.
+- Stay minimal: `railpack.json` should contain only what differs from Railpack's automatic detection.
 - Do not create `nixpacks.toml`. If one exists from an earlier Nixpacks setup, migrate its intentional overrides into `railpack.json` and delete it.
 - Never put database migrations or seeds in Railpack build steps: the BuildKit builder is not on the `coolify` network and cannot reach its databases.
 
@@ -29,11 +29,11 @@ Putting a Coolify-UI-only setting into `railpack.json` does nothing. Routing eac
 | Extra Mise packages                             | `railpack.json` → `packages`                                                                                           |
 | Apt packages (build / runtime)                  | `railpack.json` → `buildAptPackages` / `deploy.aptPackages`                                                            |
 | Runtime version (Node / Python / Go / Ruby / …) | Native manifest pin is Railpack's runtime source; every other active repository declaration must be compatible with it |
-| Base Directory                                  | README section (Coolify UI)                                                                                            |
-| Site type / Publish Directory (static sites)    | README section (Coolify UI)                                                                                            |
-| Ports Exposes                                   | README section (Coolify UI)                                                                                            |
-| Pre / Post Deployment Commands                  | README section (Coolify UI; run via `sh -c`, not Railpack steps)                                                       |
-| Environment variables (required / optional)     | README section (Coolify UI)                                                                                            |
+| Base Directory                                  | Coolify UI                                                                                                             |
+| Site type / Publish Directory (static sites)    | Coolify UI                                                                                                             |
+| Ports Exposes                                   | Coolify UI                                                                                                             |
+| Pre / Post Deployment Commands                  | Coolify UI (run via `sh -c`, not Railpack steps)                                                                       |
+| Environment variables (required / optional)     | Coolify UI                                                                                                             |
 
 ## 1. Gather Evidence
 
@@ -75,36 +75,22 @@ Complete this gate before editing any project file:
 - **Custom build phases** (for example a Playwright browser install) become `commands` on an existing step, or a custom step with `inputs` referencing the step it depends on.
 - **Package managers come from the project.** Railpack selects the Node package manager from `packageManager`, then lockfiles, and installs that version itself. Pin the version through `packageManager`; do not add install-time workarounds such as `npm install -g` or `npx pnpm@<version>` unless the build plan proves the wrong version runs.
 - **Prefer `railpack.json` over `RAILPACK_*` command and package variables.** Keep repository-owned build configuration in the file; do not duplicate it in Coolify environment variables or the Coolify Install/Build/Start Command fields.
-- **Do not invent a `PORT`.** Ensure the start command binds to `$PORT` or a fixed port that matches the README's Ports Exposes value.
+- **Do not invent a `PORT`.** Ensure the start command binds to `$PORT` or a fixed port that matches the Coolify UI Ports Exposes value.
 - **Health checks need `curl`.** Railpack runtime images ship neither `curl` nor `wget`, which Coolify's health check runs; add `curl` to `deploy.aptPackages` when a health check is configured.
-- **Never** put Base Directory, Site type, Publish Directory, Ports Exposes, Pre/Post Deployment Commands, or runtime secrets in this file — they belong in the README section.
+- **Never** put Base Directory, Site type, Publish Directory, Ports Exposes, Pre/Post Deployment Commands, or runtime secrets in this file — they belong in the Coolify UI.
 - **Update in place.** If `railpack.json` already exists, read it, preserve intentional custom keys, and change or add only what is needed. Confirm with the user before overwriting any non-trivial existing value.
 
-## 3. Manage the README "Coolify Deployment" Section
+## 3. Update README
 
-- Use the heading `## Coolify Deployment`. The section spans from that heading to the next heading of the same or higher level.
-- **Idempotent.** If a Coolify deployment section already exists (case-insensitive match on a "Coolify" heading), update it in place and keep its sign-in rows. Otherwise append a new one. Never duplicate.
-- **One section.** It holds sign-in settings, environment variables, and Coolify settings together, as tables. Merge separate authentication or environment-variable sections into it and update links to them.
-- If no `README.md` exists, create a minimal one containing this section.
-- Include only the rows that apply — not every project is static or has deploy commands:
-  - **Build Pack** — Railpack.
-  - **Base Directory** — detected value; default `/`, or the subfolder for a monorepo app (e.g. `/apps/web`).
-  - **Site type** — Dynamic for a server; Static or SPA only when a static build is detected, with **Publish Directory** set to the detected output dir (e.g. `/dist`). Coolify serves static output through Nginx on port `80`.
-  - **Ports Exposes** — the port the server listens on (dynamic sites only).
-  - **Pre-Deployment Command / Post-Deployment Command** — only when detected (e.g. `php artisan migrate --force` as post-deploy). Note they run via `sh -c`. Omit if none apply.
-  - **Environment Variables** — one table with a Required column:
-    - **Required** — referenced with no code default, plus expected secrets (`DATABASE_URL`, `APP_KEY`, `SECRET_KEY`, API keys). One line each with a short purpose. Never supply a value for a secret. Mark variables the build reads as needing **Available during build**.
-    - **Optional** — has a code default or fallback. One line each with its default.
-- Keep it short and scannable — it is a transcribe-into-Coolify checklist, not documentation.
+Use the `readme-md` skill to record or update the `## Coolify Deployment` section in `README.md` with the detected Coolify UI settings and environment variables. Skip this step when running inside a parent workflow (such as `scaffold-web`) that invokes `readme-md` afterwards.
 
 ## 4. Verify
 
 - Re-read every active runtime declaration and confirm their accepted ranges overlap. Confirm the native manifest is Railpack's runtime source and `railpack.json` does not duplicate it through `packages` or a runtime-version variable.
 - If the `railpack` CLI is available, run `railpack plan --out <scratch>/railpack-plan.json <base-dir>` and `railpack info --format json --out <scratch>/railpack-info.json <base-dir>` with output outside the repo. Inspect the resolved runtime and package-manager versions, commands, and packages for accidental replacement. Trust these resolved values over generic Coolify warnings.
 - Re-read `railpack.json`: valid JSON, `$schema` present, no restated detected values, `"..."` kept wherever generated entries should remain, no Coolify-UI-only fields leaked in.
-- Re-read the README section: every variable and command traces back to repo evidence, no invented capabilities, and re-running the skill would update the section rather than duplicate it or drop its sign-in rows.
 - Run the project's relevant package-manager, check, test, and build commands sequentially, one command at a time. Treat any runtime-version or engine warning as failed verification even when the command exits successfully; resolve repository declaration conflicts and repeat until no such warnings remain.
-- Run any available formatter on the touched files. If a Markdown table formatter is available in the environment, run it on the README tables.
+- Run any available formatter on the touched files.
 - Classify deployment failures before changing configuration:
   - Mise package or version resolution failure → fix the native pin or the `packages` entry;
   - missing system library or binary → add the Apt package to the correct build or deploy list;
@@ -112,4 +98,4 @@ Complete this gate before editing any project file:
   - build step that connects to a database fails, often silently → builder network isolation; move it to deploy time;
   - application command failure → project issue;
   - failure after all build steps during image export → deployment-host issue, but do not call it OOM without host evidence.
-- In the final response, report: the detected stack and runtime declarations, the local runtime and any unresolved required switch, what went into `railpack.json` versus the README Coolify section, verification results, and the exact Coolify UI fields the user still needs to set by hand.
+- In the final response, report: the detected stack and runtime declarations, the local runtime and any unresolved required switch, what went into `railpack.json` versus Coolify UI settings, verification results, and the exact Coolify UI fields the user still needs to set by hand.
