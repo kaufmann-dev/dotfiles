@@ -7,8 +7,8 @@ description: Inspect, configure, and diagnose Coolify deployments using minimal 
 
 Produce the configuration needed to deploy a project to **Coolify** using its **Railpack** build pack. Coolify reads configuration from two separate places, so this skill routes every setting to the one Coolify actually reads:
 
-1. **`railpack.json`** — build settings Railpack reads from the Base Directory: install / build / start commands, extra Mise and Apt packages.
-2. **Coolify UI settings** — settings Coolify reads only from its own UI/API and *cannot* read from `railpack.json`: Base Directory, Site type, Publish Directory, Ports Exposes, Pre/Post Deployment Commands, and the environment variables to set. Record these in `README.md` via the `readme-md` skill and report them to the user.
+1. **`railpack.json`** — build settings Railpack reads from the Base directory: install / build / start commands, extra Mise and Apt packages.
+2. **Coolify UI settings** — settings Coolify reads only from its own UI/API and *cannot* read from `railpack.json`: Build pack, Output type (and Site type for SPAs), Port (`Ports exposes` after creation), Publish directory, Base directory, Pre-/Post-deployment commands, and the environment variables to set. Record these in `README.md` via the `readme-md` skill and report them to the user.
 
 Putting a Coolify-UI-only setting into `railpack.json` does nothing. Routing each field to the correct destination is the core job of this skill.
 
@@ -21,19 +21,19 @@ Putting a Coolify-UI-only setting into `railpack.json` does nothing. Routing eac
 
 ## Field Routing
 
-| Setting                                         | Destination                                                                                                            |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Install command                                 | `railpack.json` → `steps.install.commands`                                                                             |
-| Build command                                   | `railpack.json` → `steps.build.commands`                                                                               |
-| Start command                                   | `railpack.json` → `deploy.startCommand`                                                                                |
-| Extra Mise packages                             | `railpack.json` → `packages`                                                                                           |
-| Apt packages (build / runtime)                  | `railpack.json` → `buildAptPackages` / `deploy.aptPackages`                                                            |
-| Runtime version (Node / Python / Go / Ruby / …) | Native manifest pin is Railpack's runtime source; every other active repository declaration must be compatible with it |
-| Base Directory                                  | Coolify UI                                                                                                             |
-| Site type / Publish Directory (static sites)    | Coolify UI                                                                                                             |
-| Ports Exposes                                   | Coolify UI                                                                                                             |
-| Pre / Post Deployment Commands                  | Coolify UI (run via `sh -c`, not Railpack steps)                                                                       |
-| Environment variables (required / optional)     | Coolify UI                                                                                                             |
+| Setting                                                  | Destination                                                                                                             |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Install command                                          | `railpack.json` → `steps.install.commands`                                                                              |
+| Build command                                            | `railpack.json` → `steps.build.commands`                                                                                |
+| Start command                                            | `railpack.json` → `deploy.startCommand`                                                                                 |
+| Extra Mise packages                                      | `railpack.json` → `packages`                                                                                            |
+| Apt packages (build / runtime)                           | `railpack.json` → `buildAptPackages` / `deploy.aptPackages`                                                             |
+| Runtime version (Node / Python / Go / Ruby / …)          | Native manifest pin is Railpack's runtime source; every other active repository declaration must be compatible with it  |
+| Output type / Publish directory (and Site type for SPAs) | Coolify UI (`Build configuration`; switch `Site type` to `SPA (single-page application)` in `General → Build & deploy`) |
+| Port (`Ports exposes` after creation)                    | Coolify UI (`Build configuration`; later `General → Access → Edit networking`)                                          |
+| Base directory                                           | Coolify UI                                                                                                              |
+| Pre-deployment / Post-deployment commands                | Coolify UI (`General → Build & deploy → Deployment commands`; run via `sh -c`, not Railpack steps)                      |
+| Environment variables (required / optional)              | Coolify UI                                                                                                              |
 
 ## 1. Gather Evidence
 
@@ -44,10 +44,10 @@ Inspect the repo before generating anything. Prefer executable code and config o
 - **Existing failure evidence** — read the Railpack build plan in the deployment log, the selected Mise package versions, and the exact failing build step. Generic Coolify warnings are not authoritative.
 - **Build and start commands** — `package.json` `scripts`, `Procfile`, framework config, server entrypoints.
 - **Runtime versions** — inspect every active declaration in native manifests, container files (`Dockerfile`, `Containerfile`), Compose files, CI workflows, version-manager files (`.nvmrc`, `.node-version`, `.python-version`, `mise.toml`, `.tool-versions`, `runtime.txt`, etc.), and deployment configuration. Also run the relevant runtime version command locally (for example, `node --version` or `python --version`) and record the currently running local version separately. The stack's native manifest pin remains Railpack's runtime source; never carry it into `railpack.json`.
-- **Static site signals** — a build output dir (`dist`, `build`, `out`, `public`), SSG/SPA frameworks (Vite, Astro, Hugo, CRA, Next static export), and the absence of a long-running server process.
-- **Listen port** — the port the server binds to, and whether it reads `PORT`. Informs **Ports Exposes**.
-- **Monorepo / subdirectory app** — workspaces, `apps/*`, `packages/*`, or a deployable manifest nested below the repo root. Informs **Base Directory**, which is also where `railpack.json` must live.
-- **Deploy-time tooling** — database migrations or seeding that should run on deploy: `php artisan migrate`, Prisma / Drizzle / Knex migrate scripts, `manage.py migrate`, Rails `db:migrate`. Informs **Post-Deployment Command**.
+- **Static site signals** — a build output dir (`dist`, `build`, `out`, `public`), SSG/SPA frameworks (Vite, Astro, Hugo, CRA, Next static export), and the absence of a long-running server process. Informs **Output type** (`Static site`), **Publish directory**, and (for SPAs) **Site type** (`SPA (single-page application)`).
+- **Listen port** — the port the server binds to, and whether it reads `PORT`. Informs **Port** (`Ports exposes` after creation).
+- **Monorepo / subdirectory app** — workspaces, `apps/*`, `packages/*`, or a deployable manifest nested below the repo root. Informs **Base directory**, which is also where `railpack.json` must live.
+- **Deploy-time tooling** — database migrations or seeding that should run on deploy: `php artisan migrate`, Prisma / Drizzle / Knex migrate scripts, `manage.py migrate`, Rails `db:migrate`. Informs **Post-deployment** command.
 - **Environment variables** — collect from `.env.example` / `.env.sample` and from code references (`process.env.X`, `import.meta.env.X`, `os.environ[...]` / `os.getenv`, `Deno.env.get`, framework config). Never invent variables or fill in secret values.
 
 ### Runtime Compatibility Gate
@@ -74,10 +74,10 @@ Complete this gate before editing any project file:
   - **Polyglot builds are the exception.** Railpack detects one primary language. When the build plan lacks a second required runtime (for example Node in a Python app), add it to `packages` with a version compatible with its repository declarations, and add its install and build commands to `steps`.
 - **Custom build phases** (for example a Playwright browser install) become `commands` on an existing step, or a custom step with `inputs` referencing the step it depends on.
 - **Package managers come from the project.** Railpack selects the Node package manager from `packageManager`, then lockfiles, and installs that version itself. Pin the version through `packageManager`; do not add install-time workarounds such as `npm install -g` or `npx pnpm@<version>` unless the build plan proves the wrong version runs.
-- **Prefer `railpack.json` over `RAILPACK_*` command and package variables.** Keep repository-owned build configuration in the file; do not duplicate it in Coolify environment variables or the Coolify Install/Build/Start Command fields.
-- **Do not invent a `PORT`.** Ensure the start command binds to `$PORT` or a fixed port that matches the Coolify UI Ports Exposes value.
+- **Prefer `railpack.json` over `RAILPACK_*` command and package variables.** Keep repository-owned build configuration in the file; do not duplicate it in Coolify environment variables or the Coolify Install/Build/Start command fields.
+- **Do not invent a `PORT`.** Ensure the start command binds to `$PORT` or a fixed port that matches the Coolify UI **Port** (`Ports exposes`) value.
 - **Health checks need `curl`.** Railpack runtime images ship neither `curl` nor `wget`, which Coolify's health check runs; add `curl` to `deploy.aptPackages` when a health check is configured.
-- **Never** put Base Directory, Site type, Publish Directory, Ports Exposes, Pre/Post Deployment Commands, or runtime secrets in this file — they belong in the Coolify UI.
+- **Never** put Base directory, Output type, Site type, Publish directory, Port / Ports exposes, Pre-/Post-deployment commands, or runtime secrets in this file — they belong in the Coolify UI.
 - **Update in place.** If `railpack.json` already exists, read it, preserve intentional custom keys, and change or add only what is needed. Confirm with the user before overwriting any non-trivial existing value.
 
 ## 3. Update README

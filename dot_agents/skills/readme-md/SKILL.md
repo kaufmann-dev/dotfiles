@@ -83,16 +83,20 @@ an existing Coolify section (case-insensitive heading match), or a request/hando
   authentication or environment-variable sections into it and update links accordingly.
 - **Short checklist:** Keep it scannable — it is a transcribe-into-Coolify checklist, not a
   tutorial. Never supply secret values, and include only rows backed by repository evidence.
-- **Coolify UI settings** (include only rows that apply):
-  - **Build Pack**: `Railpack`.
-  - **Base Directory**: detected value (`/` by default, or the monorepo app subfolder such as
+- **Coolify UI settings** (include only rows that apply, listing creation-form fields first, then
+  post-creation application settings):
+  - **Build pack**: `Railpack`.
+  - **Output type**: `Web application` for a server, or `Static site` when a static build is
+    detected (Coolify serves static output through Nginx on port `80`).
+  - **Port**: the port the server listens on (`Web application` only; shown as **Ports exposes**
+    under `General → Access → Edit networking` after creation).
+  - **Publish directory**: detected static output dir (e.g. `/dist`; `Static site` only).
+  - **Base directory**: detected value (`/` by default, or the monorepo app subfolder such as
     `/apps/web`).
-  - **Site type**: `Dynamic` for a server; `Static` or `SPA` only when a static build is detected,
-    with **Publish Directory** set to the detected output dir (e.g. `/dist`; Coolify serves static
-    output through Nginx on port `80`).
-  - **Ports Exposes**: the port the server listens on (dynamic sites only).
-  - **Pre-Deployment Command / Post-Deployment Command**: only when detected (e.g. database
-    migrations); note they run via `sh -c`.
+  - **Site type**: only when an SPA is detected — after creation, set to
+    `SPA (single-page application)` under `General → Build & deploy`.
+  - **Pre-deployment / Post-deployment**: only when detected (e.g. database migrations), under
+    `General → Build & deploy → Deployment commands`; note they run via `sh -c`.
 - **OIDC sign-in settings** (only when OIDC authentication is present):
   - `Public Client`: `On` or `Off`, based on whether the app can securely store client credentials.
   - `Callback URL`: login redirect URI path only (after the domain).
