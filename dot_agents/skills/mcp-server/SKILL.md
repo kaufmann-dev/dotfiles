@@ -31,10 +31,9 @@ stateless transport and tool rules still apply. `moodle-mcp` is the reference
 - Keep the token in memory only and send it only to the configured service. It never appears in
   URLs, logs, or results, and caches are keyed by its hash so users never share entries.
 - When the service rejects the token, return an `isError` result with the steps to renew it.
-- Use the `readme-md` skill to document in `README.md` how to get and renew the token, the URL and
-  header for any client, and the steps for Claude Code, Codex (`codex mcp add <server-name> --url
-  <mcp-url> --bearer-token-env-var <ENV_VAR>`), and Antigravity CLI (`agy mcp add --header
-  "Authorization: Bearer <token>" <server-name> <mcp-url>`).
+- Use the `readme-md` skill to document in `README.md` how to get and renew the token, the MCP URL,
+  and the `Authorization: Bearer <token>` header. Do not name or give commands for specific
+  clients.
 
 Never replace sign-in with one user's token stored on the server: anyone with the URL could then
 read that user's data.
@@ -177,27 +176,13 @@ Use this information hierarchy:
    browser window where you sign in with Pocket ID and approve its access. No API key is needed.”
    For resource grants, say that the user chooses which accounts or resources it may use.
 2. The full deployed MCP URL in a monospace copy field.
-3. **Claude Code** with a copyable command, followed by “Then run `/mcp` and choose Authenticate.”
-4. **Codex** with a copyable command, followed by the separate login command.
-5. **Antigravity CLI (`agy`)** with a copyable command, followed by “Then run `/mcp`, select the
-   server, and choose Authenticate.”
 
-Generate commands from the same canonical URL and a stable, project-specific server name:
+Keep the section client-neutral: do not name specific agents or clients, and do not show
+client-specific commands or links, because their syntax changes independently of the app. The URL
+is the only thing a client needs; OAuth discovery handles the rest.
 
-```text
-claude mcp add -s user --transport http <server-name> <mcp-url>
-codex mcp add <server-name> --url <mcp-url>
-codex mcp login <server-name>
-agy mcp add <server-name> <mcp-url>
-```
-
-Verify client commands against current official documentation when implementing; retain the
-separate client instructions and OAuth guidance if flags change. Do not replace these with a
-generic “configure your client” link.
-
-Each URL and add command needs an accessible copy button and copied feedback. Keep long commands
-selectable and horizontally scrollable inside their fields without widening the page. Explain
-the browser authorization step outside the code field so the copied command remains executable.
+The URL needs an accessible copy button and copied feedback. Keep it selectable and horizontally
+scrollable inside its field without widening the page.
 
 ## Connected Apps UI
 
@@ -234,8 +219,8 @@ accept/deny, user/client isolation, permission changes, and refresh-token revoca
 loopback registration cases when adding the inference hook. For resource grants, cover direct
 and bulk access to denied resources and any content limits.
 
-Confirm that the displayed URL and commands agree with the configured resource, all three client
-instructions are present, and connected-app access/date/revoke controls reflect persisted state.
+Confirm that the displayed URL agrees with the configured resource, no client-specific
+instructions appear, and connected-app access/date/revoke controls reflect persisted state.
 Use a browser check only when needed to verify interaction or layout; do not authorize a real
 third-party app or change production grants merely to test the implementation.
 
