@@ -183,7 +183,9 @@ foreground to fixed foreground, resamples both masks onto an axis-aligned
 isotropic grid, and publishes scalar `uint8` values `0` and `1`. Use
 `--fixed-threshold` and `--moving-threshold` when the scans need different
 thresholds. The grid spacing is `--grid-mm` (default `0.4 mm`); a finer grid
-preserves more detail at cubic memory cost.
+preserves more detail at cubic memory cost. Pass `--overlap first` instead of
+the default `--overlap union` when the fixed scan should own every voxel inside
+its acquired image box and the moving scan should only fill uncovered areas.
 
 Fusion outputs are `.nii`, `.nii.gz`, `.nrrd`, or `.mha` only. Fusion never
 writes a mesh and exposes no surface-smoothing, simplification, capping, or
@@ -201,19 +203,34 @@ medsurface labelmap fuse FIXED_MASK.nii.gz MOVING_MASK.mha \
   --grid-mm 0.8 -o FUSED.mha --json fusion.json
 medsurface labelmap fuse HEAD.nii.gz NECK.nii.gz CHEST.nii.gz \
   --preserve-labels -o BODY.nii.gz --json body.json
+medsurface labelmap fuse FACE_2024.nii.gz WHOLE_HEAD_2023.nii.gz \
+  --preserve-labels --overlap first -o SKULL.nii.gz
 medsurface labelmap extract FUSED.mha -o FUSED.stl
 ```
 
 Without `--preserve-labels`, every selected label is foreground `1` and the
-output is a binary union. With `--preserve-labels`, label IDs are kept: a
-voxel is foreground exactly where the binary union would be, so touching
-labels never leave gaps between them, and each foreground voxel keeps the
-label with the highest fused occupancy. The output is `uint8`, or
+output is a binary labelmap. With `--preserve-labels`, label IDs are kept: a
+voxel is foreground where the selected-label occupancy exceeds `0.5`, so
+touching labels never leave gaps between them, and each foreground voxel keeps
+the label with the highest fused occupancy. The output is `uint8`, or
 `uint16`/`uint32` when label IDs need it; NIfTI outputs carry the input label
 table (and `--label-names`) so `--split` names its files. Use `--labels` to
 fuse only selected IDs. The grid spacing is `--grid-mm` (default `0.4 mm`) in
 both modes. Fusion output does not copy source metadata or intensity-preset
 surface settings.
+
+Both `fuse` and `labelmap fuse` accept `--overlap union|first` (default
+`union`). `union` takes the maximum occupancy everywhere, so a coarser or
+thicker moving mask can add voxels inside an earlier scan's field of view.
+`first` applies command-line order precedence (`fixed`, then `moving 1`, ...):
+each earlier input owns every voxel inside its acquired image box (including
+background and all labels with `--preserve-labels`), so later inputs only fill
+uncovered areas. Put the preferred or partial-field-of-view scan first;
+registration still uses the full overlapping masks, and a moving input lying
+entirely inside earlier inputs' fields of view warns because it contributes no
+voxels. Because `first` uses each scan's rectangular acquired voxel box,
+un-imaged corners outside a cylindrical CBCT field of view still count as
+covered and suppress later scans there.
 
 `medsurface` cannot establish subject identity. Never add `--force` unless the
 user explicitly accepts bypassing registration-quality gates and the risk of a
