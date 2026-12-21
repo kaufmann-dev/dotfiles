@@ -81,7 +81,6 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `idiolect`             | Compile personal writing samples into an evidence-based writing-voice skill                   | No          |
 | `mcp-server`           | Build remote MCP servers with OAuth and connected apps, or with a pasted service token        | No          |
 | `md-table-formatter`   | Format Markdown tables after any table is created or modified                                 | Yes         |
-| `medsurface`           | Convert medical volumes, fuse scans, and extract surface meshes                               | Yes         |
 | `oidc-auth`            | Add OpenID Connect authentication, replacing any local authentication                         | No          |
 | `readme-md`            | Create and fix short, scannable READMEs; move technical detail to AGENTS.md or cut it         | Yes         |
 | `scaffold-web`         | Create a new web app with UI defaults, OIDC auth, compliance links, Coolify, and docs         | No          |
