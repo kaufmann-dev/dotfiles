@@ -18,7 +18,7 @@ These are guardrails, not a mandate to redesign. Make the smallest change that f
 
 Apply these only within the scope above:
 
-- **Light rounding:** give surfaces and controls a small, consistent corner radius of `0.375rem` (`rounded-lg` in a shadcn-style scale), scaled for larger or smaller elements. Do not use pill shapes for buttons or other rectangular surfaces. Keep elements that tile edge to edge, such as list rows, square.
+- **Light rounding:** give surfaces and controls a small, consistent base corner radius of `0.375rem`, scaled for larger or smaller elements. Do not use pill shapes for buttons or other rectangular surfaces. Keep elements that tile edge to edge, such as list rows, square.
 - **Flat surfaces:** do not use box shadows. Show keyboard focus with a visible outline or another static cue that is not a shadow.
 - **Soft monochrome base:**
   - Light mode: `#ffffff` for the main background, not cream or off-white, with slightly cool near-black text (`oklch(0.21 0.006 265)`).
