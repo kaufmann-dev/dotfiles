@@ -1,7 +1,7 @@
 interface:
   display_name: "Debloat"
-  short_description: "Strip speculative complexity from recent changes"
-  default_prompt: "Use $debloat to reduce these changes to what the explicit requirements need."
+  short_description: "Remove dead code, pointless tests, and needless complexity"
+  default_prompt: "Use $debloat to remove everything from this project that does not earn its place."
 
 policy:
   allow_implicit_invocation: false

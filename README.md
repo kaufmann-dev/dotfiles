@@ -73,7 +73,7 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `compliance-links`     | Add centralized imprint and privacy links to appropriate public website surfaces              | No          |
 | `coolify`              | Configure and diagnose Coolify/Railpack deployments                                           | Yes         |
 | `datatable`            | Guide context-sensitive decisions for creating, changing, or reviewing data tables            | Yes         |
-| `debloat`              | Remove over-engineered security, testing, and complexity when explicitly requested            | No          |
+| `debloat`              | Remove dead code, pointless tests, and needless complexity from a project or change           | No          |
 | `design-md`            | Create and fix spec-compliant visual design documents from the implemented design system      | Yes         |
 | `favicon-theming`      | Make favicons and standalone SVG icons adapt to light and dark mode                           | Yes         |
 | `harness-guides`       | Add project-scoped MCP servers and subagents across agent harnesses                           | No          |
