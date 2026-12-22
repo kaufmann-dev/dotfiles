@@ -41,8 +41,11 @@ Look for gaps in:
 - **Correctness:** wrong results, swallowed errors, lost data, unhandled realistic input, security
   holes, stubs and placeholders presented as finished.
 - **Design:** the wrong data model or boundaries, several ways of doing one thing, hand-written
-  code where the platform or an existing dependency does it better, layers and options without
-  a use, dead code.
+  code where the platform or an existing dependency does it better.
+- **Bloat:** security measures without a realistic threat, handling for states that cannot occur,
+  retries and fallbacks without a reason, abstractions with one use, options nobody sets, tests of
+  trivial code, comments that restate the code, dead code. Delete these instead of tidying them,
+  but first check that they do not guard against something that really happens.
 - **Experience:** generic or inconsistent interface, unclear wording, missing feedback, unhelpful
   errors, slow common actions.
 - **Upkeep:** outdated or abandoned dependencies, tests that assert nothing useful, important logic
