@@ -42,6 +42,8 @@ rounded:
   sm | md | lg | full: <dimension>
 spacing:
   sm | md | lg: <dimension>
+motion:
+  <token-name>: <duration>
 components:
   <component-name>:
     backgroundColor: "{colors.token}"
@@ -56,6 +58,7 @@ components:
 ## Layout & Spacing
 ## Elevation & Depth
 ## Shapes
+## Motion & Micro-interaction
 ## Components
 ## Do's and Don'ts
 ```
@@ -63,7 +66,8 @@ components:
 ## Token Rules
 
 **Colors**
-- Hex only (`"#1A1C1E"`). No `rgb()`, `rgba()`, or named colors.
+- Prefer hex (`"#1A1C1E"`). Any CSS color is valid, so keep `oklch()` and other formats the code
+  uses instead of converting them.
 - Role-based names: `primary`, `secondary`, `on-surface`, `surface-container`.
   Not: `blue`, `text-secondary`, `h1-color`.
 
@@ -74,10 +78,12 @@ components:
 - No `color` property inside typography tokens.
 
 **Dimensions**
-- Always include units: `8px`, `1.5rem`. Never bare numbers or descriptive text.
+- Always include units: `8px`, `1.5rem`, and `ms` for durations. Never bare numbers or
+  descriptive text.
 
 **Rounded / Spacing**
-- Scale keys only: `sm`, `md`, `lg`, `full`. Not element names like `button`, `tag`.
+- Scale keys such as `xs` to `xl`, `full` for `rounded`, and `base`, `gutter`, and `margin` for
+  `spacing`. Not element names like `button`, `tag`.
 
 **Token References**
 - In prose and component values, reference tokens as `{colors.primary}`, `{rounded.sm}`.
@@ -94,7 +100,7 @@ components:
 - Omit sections you have nothing to say about - no placeholder sections.
 - Non-standard sections (`Design Philosophy`, `Animation`, `Breakpoints`) are not top-level.
   Fold them into the nearest canonical section as subsections.
-- Put asset, iconography, motion, accessibility, and responsive guidance under
+- Put asset, iconography, accessibility, and responsive guidance under
   the nearest canonical section instead of creating new top-level sections.
 
 ## After Writing
