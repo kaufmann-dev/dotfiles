@@ -2,11 +2,12 @@
 """Portable markdown table formatter. No dependencies beyond stdlib.
 
 Usage:
-    python3 format-table.py < input.md > output.md
+    python3 format-table.py --write file.md [more.md ...]
     python3 format-table.py file.md
-    echo "|a|b|" | python3 format-table.py
+    python3 format-table.py < input.md
 """
 
+import argparse
 import re
 import sys
 import unicodedata
@@ -193,19 +194,47 @@ def format_markdown_tables(text: str) -> str:
     return "\n".join(result)
 
 
+def write_formatted(path: str) -> None:
+    """Format the tables of a file in place, keeping its line endings."""
+    with open(path, "r", encoding="utf-8") as f:
+        content = f.read()
+        newline = f.newlines if isinstance(f.newlines, str) else "\n"
+
+    formatted = format_markdown_tables(content)
+    if formatted == content:
+        print(f"unchanged: {path}")
+        return
+    with open(path, "w", encoding="utf-8", newline=newline) as f:
+        f.write(formatted)
+    print(f"formatted: {path}")
+
+
 def main():
-    if len(sys.argv) > 1:
-        with open(sys.argv[1], "r", encoding="utf-8") as f:
+    parser = argparse.ArgumentParser(description="Format Markdown tables with consistent spacing.")
+    parser.add_argument("files", nargs="*", help="Markdown files; reads stdin when omitted")
+    parser.add_argument("--write", action="store_true", help="save the result to the files instead of printing it")
+    args = parser.parse_args()
+
+    if args.write:
+        if not args.files:
+            parser.error("--write needs at least one file")
+        for path in args.files:
+            write_formatted(path)
+        return
+
+    if len(args.files) > 1:
+        parser.error("several files need --write")
+    if args.files:
+        with open(args.files[0], "r", encoding="utf-8") as f:
             content = f.read()
     else:
         content = sys.stdin.read()
 
-    formatted = format_markdown_tables(content)
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
-    sys.stdout.write(formatted)
+    sys.stdout.write(format_markdown_tables(content))
 
 
 if __name__ == "__main__":

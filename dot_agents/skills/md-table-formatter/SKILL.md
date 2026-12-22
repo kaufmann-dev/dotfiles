@@ -11,17 +11,13 @@ Unicode/display-width aware and based on the Markdown source text. Escaped pipe
 characters inside cells are preserved, and tables inside fenced code blocks are
 left unchanged.
 
+Format one or more files in place:
+
 ```bash
-python3 {skill_path}/format-table.py file.md
+python3 {skill_path}/format-table.py --write file.md
 ```
 
-Pipe mode:
-```bash
-cat file.md | python3 {skill_path}/format-table.py
-```
-
-The formatter prints the whole file to stdout and does not change it. Check the
-output, then apply it to the file yourself.
+Without `--write` it prints the result and leaves the file unchanged. Without a file it reads stdin.
 
 Valid tables only: 2+ rows, exactly one separator row (`|---|---|`) directly after
 the header, equal column counts. Invalid/uneven tables are left unchanged.

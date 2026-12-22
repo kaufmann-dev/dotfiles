@@ -11,10 +11,10 @@ chezmoi diff --source .
 chezmoi managed --source .
 ```
 
-- Format any created or modified Markdown table and verify zero diff:
+- Format any created or modified Markdown table:
 
 ```sh
-python3 /code/.agents/skills/md-table-formatter/format-table.py <file>
+python3 dot_agents/skills/md-table-formatter/format-table.py --write <file>
 ```
 
 ## Project Structure and Templates
