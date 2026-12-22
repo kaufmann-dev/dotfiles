@@ -1,0 +1,7 @@
+interface:
+  display_name: "Double-check"
+  short_description: "Find and fix what an earlier agent missed in a good project"
+  default_prompt: "Use $double-check to find and fix what was missed in this project without redesigning it."
+
+policy:
+  allow_implicit_invocation: false
