@@ -44,8 +44,9 @@ Look for gaps in:
   code where the platform or an existing dependency does it better.
 - **Bloat:** security measures without a realistic threat, handling for states that cannot occur,
   retries and fallbacks without a reason, abstractions with one use, options nobody sets, tests of
-  trivial code, comments that restate the code, dead code. Delete these instead of tidying them,
-  but first check that they do not guard against something that really happens.
+  trivial code, comments that restate the code, unused code, files, and dependencies. Delete these
+  instead of tidying them, but first check that nothing uses them indirectly, such as configuration,
+  dynamic imports, or CI, and that they do not guard against something that really happens.
 - **Experience:** generic or inconsistent interface, unclear wording, missing feedback, unhelpful
   errors, slow common actions.
 - **Upkeep:** outdated or abandoned dependencies, tests that assert nothing useful, important logic
