@@ -5,145 +5,162 @@ description: Coordinate a bounded audit-fix-verify loop that automatically mutat
 
 # Autofixer
 
-Act as the persistent coordinator. Own scope, finding adjudication, transient state, safety decisions, progress, and termination. Delegate every audit and fix to a newly spawned fresh-context subagent.
+Repeat audit, fix, and verify until two audits in a row find nothing, or a stop condition applies.
 
-Run auditors and fixers serially. Never run them concurrently because the workspace must remain stable for mutation attribution and regression analysis.
+You are the coordinator. You decide the scope, judge every finding, keep the state, and decide when
+to stop. Give every audit and every fix to a newly spawned subagent with fresh context. Run them one
+at a time, never concurrently: the workspace must stay stable so that each change can be attributed.
 
-This skill proceeds without explicit approval for dangerous fixes. It still identifies risky actions, records them in the ledger, and includes them in checkpoint or final reporting.
+Do not commit during the loop, even if other instructions call for automatic commits. This keeps
+diffs attributable and the user's earlier changes intact. Commit only if the user explicitly asks.
 
-Do not create Git commits during the audit-fix loop (override any automatic-commit rule while running this skill) so diffs stay attributable and pre-existing user changes stay intact; commit only if the user explicitly asks.
+## Set up
 
-## Initialize
+1. Read all applicable instructions and set the audit scope. If the user gave none, audit the whole
+   repository for concrete defects, highest risk first.
+2. Record the state of the working tree so that you can recognize and preserve the user's existing
+   changes.
+3. Find out which verification commands are available and which operations are prohibited or require
+   approval.
+4. If fresh subagents are unavailable, stop and report `Blocked`.
+5. Keep a ledger in your own context only. Do not create a ledger file, audit document, script, or
+   subagent definition.
 
-1. Read all applicable instructions and establish the requested audit boundary. If none is supplied, use a repository-wide, risk-prioritized audit for concrete defects.
-2. Record the initial working-tree state so pre-existing user changes can be distinguished and preserved.
-3. Identify available verification commands and operations that are prohibited or require approval.
-4. Stop as blocked immediately if fresh subagents are unavailable.
-5. Maintain a transient ledger only in coordinator context. Do not create a persistent ledger, audit document, script, or harness-specific subagent definition.
+The ledger holds:
 
-Track in the ledger:
-
-- accepted, rejected, and unresolved finding fingerprints
-- repair attempts per root cause
-- verification outcomes
-- consecutive qualified clean-confirmation count
-- completed repair rounds
-- audit coverage and material limitations
+- accepted, rejected, and unresolved findings, each identified by affected behavior, root cause, and
+  location, not only by wording or line number
+- repair attempts per root cause and completed repair rounds
+- verification results
+- the number of consecutive clean audits
+- what the audits covered, and material limitations
 - risky actions performed
-- workspace state needed to identify changes between audits
+- the workspace state needed to see what changed between audits
 
-Fingerprint findings by affected behavior, root cause, and relevant location. Do not rely only on wording or line numbers.
+## Dangerous fixes
 
-## Dangerous Fixes
+Dangerous fixes are destructive actions, credential use, external mutation, dependency updates, major
+migrations, and broad rewrites. Before delegating a fix, check whether it is one. If so, proceed
+without asking for approval, record it in the ledger, and include it in the report.
 
-This skill does not pause for explicit approval before dangerous fixes, including destructive actions, credential use, external mutation, dependency updates, major migrations, or broad rewrites.
+Skipping approval does not lift any other limit. Missing tools or permissions, verification, fresh
+subagents, the user's scope, the stop conditions, and stricter budgets from the user or harness all
+still apply. If a fix cannot be done safely for a reason other than missing approval, leave the
+finding unresolved and continue only with safe findings that do not depend on it. The final outcome
+is then `Blocked`, never `Converged`.
 
-When a dangerous fix is required:
-
-- Proceed without approval and record the risky action in the ledger.
-- Include the risky action in checkpoint or final reporting.
-- Still respect all stop conditions that are not approval gates, including workspace-conflict blocking, failed-attempt blocking, verification requirements, and stricter user-provided or harness-provided budgets.
-- Still stop after every five completed repair rounds and ask for confirmation before beginning another five-round block.
-- Never treat the absence of approval gates as permission to bypass missing required tools, missing permissions, verification, fresh-context subagents, or user-specified scope.
-
-## Run The Serial Loop
+## The loop
 
 ### 1. Audit
 
-Spawn a new fresh-context audit subagent. Give it only:
+Spawn a new auditor. Give it only:
 
-- raw repository scope and audit boundary
-- applicable repository instructions
-- allowed verification operations
+- the repository and audit scope
+- the applicable repository instructions
+- the verification operations it may use
 - the requirement to report concrete defects only
 
-Do not disclose prior findings, rejections, attempted fixes, or coordinator conclusions.
+Do not tell it about earlier findings, rejections, attempted fixes, or your own conclusions.
 
-Require each finding to include evidence and relevant location, realistic trigger, concrete impact, existing handling and why it is insufficient, minimal fix direction, confidence, verification performed, audit coverage, and limitations. Reject preferences, speculative refactors, unsupported concerns, and low-confidence claims.
+Each finding must state the evidence and location, a realistic trigger, the concrete impact, why
+existing handling is insufficient, the direction of a minimal fix, the confidence, and the
+verification performed. The audit must also state what it covered and its limitations. Preferences,
+speculative refactors, unsupported concerns, and low-confidence claims do not count as findings.
 
-If an audit is malformed or materially incomplete, retry once with a new fresh auditor. Stop as blocked if the retry is also malformed or materially incomplete.
+If an audit is malformed or materially incomplete, retry once with a new auditor. If the retry fails
+the same way, stop and report `Blocked`.
 
-### 2. Adjudicate
+### 2. Judge the findings
 
-Independently trace every reported finding before accepting it. Classify it as `accepted`, `rejected`, or `needs evidence`.
+Trace every finding in the code yourself, then mark it `accepted`, `rejected`, or `needs evidence`.
 
-- Reject a finding without a realistic trigger, concrete impact, and support from at least one of: an authoritative contract, established invariant, test expectation, or directly observed incorrect behavior.
-- Treat `needs evidence` as unresolved, never accepted or clean.
-- Merge duplicate symptoms into one root cause.
-- Reuse a prior rejection only when its fingerprint matches and neither the relevant implementation nor authoritative contract changed.
-- Reset the clean-confirmation count whenever an accepted or `needs evidence` finding appears, or the repository changes between confirmation audits.
+- Accept a finding only if it has a realistic trigger, a concrete impact, and support from an
+  authoritative contract, an established invariant, a test expectation, or incorrect behavior you
+  observed directly.
+- `needs evidence` means unresolved. Never treat it as accepted or as clean.
+- Merge findings that are symptoms of the same root cause.
+- Reuse an earlier rejection only when it is the same finding and neither the relevant code nor the
+  authoritative contract has changed.
 
-An audit counts as a qualified clean confirmation only when adjudication yields no accepted or `needs evidence` findings, no material unverified area remains that could reasonably invalidate the clean result under the requested scope, and required verification passes. The first qualified clean audit sets the count to one. The second consecutive qualified clean audit establishes convergence only if no repository changes occurred between the two.
+An audit is **clean** when no finding is accepted or `needs evidence`, required verification passes,
+and no material unverified area remains that could reasonably invalidate the result. Count
+consecutive clean audits. Reset the count to zero when a finding is accepted or `needs evidence`, or
+when the repository changes between the audits.
 
 ### 3. Fix
 
-Select one repair batch per repair round. The default batch is one accepted root cause. The coordinator may batch up to three accepted root causes when they are independent or coherently coupled:
+Each repair round handles one batch, by default a single accepted root cause. You may combine up to
+three when they are either:
 
-- Independent: separate causes, separable expected changes, and separately verifiable behavior.
-- Coherently coupled: one focused change is the simplest correct fix because separate fixes would duplicate work or create unnecessary churn.
+- **independent:** separate causes, with changes and behavior that can be told apart and verified
+  separately, or
+- **closely coupled:** one focused change is the simplest correct fix, and separate fixes would
+  duplicate work or cause unnecessary churn.
 
-Do not batch when any finding is `needs evidence`, expected changes are broad or risky, findings may fight over the same behavior, or the coordinator cannot explain why the batch is safe in one sentence.
+Do not combine findings when any of them is `needs evidence`, the expected changes are broad or
+risky, the fixes may conflict over the same behavior, or you cannot say in one sentence why the batch
+is safe.
 
-Before delegation, identify whether the fix requires a destructive action, credentials, external mutation, dependency update, major migration, or broad rewrite. Proceed without approval and record the risky action in the ledger. If the fix cannot proceed safely for any reason other than missing approval, preserve the finding as unresolved and continue only with independent safe findings; ultimately report `Blocked`, never `Converged`.
+Spawn one new fixer per batch. Give it only:
 
-Spawn one new fresh-context fixer subagent per repair batch. Give it only:
+- the accepted findings, with the required behavior for each
+- the relevant scope and repository instructions
+- what must be verified for each finding
+- the requirement to preserve unrelated and existing changes, leave its changes uncommitted, and not
+  fix unrelated check failures that already existed
 
-- the accepted finding or accepted findings in the batch, with required behavior for each
-- relevant scope and repository instructions
-- per-finding verification expectations
-- the requirement to preserve unrelated and pre-existing changes, leave changes uncommitted (do not run `git commit`), and avoid fixing unrelated pre-existing check failures outside the repair batch
-
-Do not require or disclose the auditor's proposed implementation. Require the smallest correct fix or smallest correct combined patch, focused tests where appropriate, and updates to existing documentation only when directly affected. For batched repairs, require the final report to map changed files and tests back to each finding.
+Do not pass on the auditor's proposed implementation. Ask for the smallest correct fix, focused tests
+where appropriate, and updates to existing documentation only where directly affected. For a batch of
+several findings, the fixer must report which files and tests belong to which finding.
 
 ### 4. Verify
 
-Review the resulting diff and confirm it addresses only the accepted repair batch and necessary directly affected behavior. Preserve unrelated and pre-existing changes.
+Review the diff. It may address only the batch and behavior the fix necessarily affects, and it must
+preserve unrelated and existing changes. Then run focused checks for each finding and the relevant
+broader checks.
 
-Run focused verification and relevant broader checks for each finding in the repair batch. Count the round as a failed repair attempt for each surviving root cause if there is no relevant diff, verification fails, or the same defect survives. If batch verification fails, split the batch on the next round unless the failure shows the findings are more tightly coupled. After every repair attempt, return to step 1 with a completely fresh auditor.
+The round counts as a failed attempt for every root cause that survives: there is no relevant diff,
+verification fails, or the defect is still there. If a combined batch fails, split it in the next
+round unless the failure shows that its findings are more tightly coupled than assumed.
 
-Pause as blocked if concurrent or unattributable workspace changes make fixer changes unsafe to distinguish from user changes.
+After every repair attempt, go back to step 1 with a new auditor.
 
-## Stop Conditions
+## Stop conditions
 
 ### Converged
 
-Report `Converged` only after all conditions hold:
+Report `Converged` only when two consecutive audits were clean, the repository did not change between
+them, and no accepted, `needs evidence`, or blocked finding remains. Rejected findings do not prevent
+convergence. Say that this holds for the inspected scope; never claim that the repository is free of
+defects.
 
-- two consecutive qualified clean confirmation audits completed
-- no repository changes occurred between those audits
-- required verification passed
-- no material unverified area remains that could reasonably invalidate the clean result under the requested scope
-- no accepted, `needs evidence`, or blocked finding remains
+### Checkpoint reached
 
-Rejected findings do not prevent convergence. State that convergence was reached under the inspected scope; never claim the repository is universally defect-free.
-
-### Checkpoint Reached
-
-After every five completed repair rounds, stop before beginning another repair round. Report `Checkpoint reached`, summarize progress, and ask permission to continue with exactly five additional repair rounds. Never continue automatically beyond a five-round block. Respect stricter user-provided or harness-provided budgets.
+After every five completed repair rounds, stop, report `Checkpoint reached`, summarize progress, and
+ask permission for exactly five more. Never start another block of five without it.
 
 ### Blocked
 
 Report `Blocked` when:
 
 - the same root cause survives two repair attempts
-- fixes oscillate, repeatedly reintroduce an earlier accepted defect, or make no measurable progress
+- fixes oscillate, keep reintroducing an earlier accepted defect, or make no measurable progress
 - two consecutive audits are malformed or materially incomplete
-- a dangerous fix cannot proceed safely for reasons other than missing approval
-- workspace conflicts prevent safe mutation attribution
+- a dangerous fix cannot be done safely for a reason other than missing approval
+- concurrent or unattributable workspace changes make it unsafe to tell the fixer's changes from the
+  user's
 - unresolved findings or material verification gaps prevent convergence
 
 ## Report
 
-Every final or checkpoint report must include:
+Every final or checkpoint report includes:
 
-- outcome: `Converged`, `Checkpoint reached`, or `Blocked`
-- accepted findings fixed
-- rejected findings with concise reasons
+- the outcome: `Converged`, `Checkpoint reached`, or `Blocked`
+- accepted findings that were fixed
+- rejected findings, each with a short reason
 - unresolved or blocked findings
-- verification performed and outcomes
-- audit coverage and limitations
+- verification performed and its results
+- what the audits covered, and limitations
 - completed repair rounds
 - risky actions performed
-- remaining working-tree changes, distinguishing pre-existing changes when possible
-
-For `Checkpoint reached`, ask permission for exactly five additional repair rounds.
+- remaining changes in the working tree, separating the user's earlier changes where possible

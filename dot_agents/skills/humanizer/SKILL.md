@@ -31,11 +31,11 @@ five levels, and all five need attention:
   information followed by plausible guesses, and coaching on how a claim
   should be read.
 - **Construction.** Contrast framing that denies something nobody claimed ("not
-  just X, but Y" and "Y rather than X"). Groups of three by reflex. Ranges whose endpoints share no
-  scale. Clauses tacked on to interpret the sentence they end. Rhetorical
-  questions answered at once. Reveals staged with a colon. Elaborate verbs where
-  "is" or "has" would do. Announcements of what the text is about to say.
-  Phrases that claim to reach a deeper truth and then restate the obvious.
+  just X, but Y" and "Y rather than X"). Groups of three by reflex. Ranges whose
+  endpoints share no scale. Clauses tacked on to interpret the sentence they end.
+  Rhetorical questions answered at once. Reveals staged with a colon. Elaborate
+  verbs where "is" or "has" would do. Announcements of what the text is about to
+  say. Phrases that claim to reach a deeper truth and then restate the obvious.
 - **Rhythm.** Sentences of similar length and shape, including the newer habit
   of short declarative sentences punctuated only by commas and periods.
   Paragraphs of equal size that each end on a quotable line. The same point

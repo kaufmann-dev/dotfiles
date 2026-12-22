@@ -1,6 +1,6 @@
 # Templates for Generated Personal Voice Skills
 
-Use these templates when compiling the approved voice profile in Phase 5. Fill placeholders cleanly, remove empty optional sections (such as `Register and genre modes` if none were approved), and keep every line free of raw corpus quotes, private facts, or segment IDs.
+Use these templates when compiling the approved voice profile in section 5 of the `idiolect` skill. Fill the placeholders, remove empty optional sections (such as `Register and genre modes` if none were approved), and keep every line free of raw corpus quotes, private facts, or segment IDs.
 
 ---
 

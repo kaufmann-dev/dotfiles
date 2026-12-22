@@ -20,8 +20,8 @@ Pipe mode:
 cat file.md | python3 {skill_path}/format-table.py
 ```
 
-The formatter prints Markdown to stdout; for tracked files, inspect the output
-and apply edits through the normal file-editing workflow.
+The formatter prints the whole file to stdout and does not change it. Check the
+output, then apply it to the file yourself.
 
 Valid tables only: 2+ rows, exactly one separator row (`|---|---|`) directly after
 the header, equal column counts. Invalid/uneven tables are left unchanged.

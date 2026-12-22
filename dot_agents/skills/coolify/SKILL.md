@@ -5,12 +5,12 @@ description: Inspect, configure, and diagnose Coolify deployments using minimal 
 
 # Coolify Deployment Config
 
-Produce the configuration needed to deploy a project to **Coolify** using its **Railpack** build pack. Coolify reads configuration from two separate places, so this skill routes every setting to the one Coolify actually reads:
+Produce the configuration needed to deploy a project to **Coolify** with its **Railpack** build pack. The settings live in two places, and each one works only in its own place:
 
-1. **`railpack.json`** — build settings Railpack reads from the Base directory: install / build / start commands, extra Mise and Apt packages.
-2. **Coolify UI settings** — settings Coolify reads only from its own UI/API and *cannot* read from `railpack.json`: Build pack, Output type (and Site type for SPAs), Port (`Ports exposes` after creation), Publish directory, Base directory, Pre-/Post-deployment commands, and the environment variables to set. Record these in `README.md` via the `readme-md` skill and report them to the user.
+1. **`railpack.json`**, in the Base directory, holds the build settings Railpack reads.
+2. **The Coolify UI** (or API) holds everything else. These settings do nothing in `railpack.json`. Record them in `README.md` via the `readme-md` skill and report them to the user.
 
-Putting a Coolify-UI-only setting into `railpack.json` does nothing. Routing each field to the correct destination is the core job of this skill.
+The table under Field Routing shows where each setting goes.
 
 ## Scope Guardrails
 
@@ -28,7 +28,7 @@ Putting a Coolify-UI-only setting into `railpack.json` does nothing. Routing eac
 | Start command                                            | `railpack.json` → `deploy.startCommand`                                                                                 |
 | Extra Mise packages                                      | `railpack.json` → `packages`                                                                                            |
 | Apt packages (build / runtime)                           | `railpack.json` → `buildAptPackages` / `deploy.aptPackages`                                                             |
-| Runtime version (Node / Python / Go / Ruby / …)          | Native manifest pin is Railpack's runtime source; every other active repository declaration must be compatible with it  |
+| Runtime version (Node / Python / Go / Ruby / …)          | The stack's native version pin (for example `engines.node`); every other active declaration must be compatible with it  |
 | Output type / Publish directory (and Site type for SPAs) | Coolify UI (`Build configuration`; switch `Site type` to `SPA (single-page application)` in `General → Build & deploy`) |
 | Port (`Ports exposes` after creation)                    | Coolify UI (`Build configuration`; later `General → Access → Edit networking`)                                          |
 | Base directory                                           | Coolify UI                                                                                                              |
@@ -43,7 +43,7 @@ Inspect the repo before generating anything. Prefer executable code and config o
 - **Existing configuration** — read any existing `railpack.json` and any legacy `nixpacks.toml`.
 - **Existing failure evidence** — read the Railpack build plan in the deployment log, the selected Mise package versions, and the exact failing build step. Generic Coolify warnings are not authoritative.
 - **Build and start commands** — `package.json` `scripts`, `Procfile`, framework config, server entrypoints.
-- **Runtime versions** — inspect every active declaration in native manifests, container files (`Dockerfile`, `Containerfile`), Compose files, CI workflows, version-manager files (`.nvmrc`, `.node-version`, `.python-version`, `mise.toml`, `.tool-versions`, `runtime.txt`, etc.), and deployment configuration. Also run the relevant runtime version command locally (for example, `node --version` or `python --version`) and record the currently running local version separately. The stack's native manifest pin remains Railpack's runtime source; never carry it into `railpack.json`.
+- **Runtime versions** — inspect every active declaration in native manifests, container files (`Dockerfile`, `Containerfile`), Compose files, CI workflows, version-manager files (`.nvmrc`, `.node-version`, `.python-version`, `mise.toml`, `.tool-versions`, `runtime.txt`, etc.), and deployment configuration. Also run the version command locally (for example, `node --version` or `python --version`) and note the local version separately; it is not a repository declaration.
 - **Static site signals** — a build output dir (`dist`, `build`, `out`, `public`), SSG/SPA frameworks (Vite, Astro, Hugo, CRA, Next static export), and the absence of a long-running server process. Informs **Output type** (`Static site`), **Publish directory**, and (for SPAs) **Site type** (`SPA (single-page application)`).
 - **Listen port** — the port the server binds to, and whether it reads `PORT`. Informs **Port** (`Ports exposes` after creation).
 - **Monorepo / subdirectory app** — workspaces, `apps/*`, `packages/*`, or a deployable manifest nested below the repo root. Informs **Base directory**, which is also where `railpack.json` must live.
@@ -57,7 +57,7 @@ Complete this gate before editing any project file:
 1. Compare the accepted versions or ranges from every active repository runtime declaration. Treat declarations as compatible when their accepted ranges overlap; for example, `engines.node >=22` and a container using Node 24 are compatible.
 2. If repository declarations are incompatible, **stop before editing**. Report every conflicting file and value, ask which version is authoritative, then align all active repository declarations to the selected version before continuing.
 3. If declarations are compatible, do not rewrite them merely to make their syntax or specificity identical. If the native manifest pin is missing, add a compatible pin there as part of generating the configuration.
-4. Check the currently running local runtime against the selected project range, but never change it, suppress it, or treat it as a repository declaration. If it is incompatible, report the required local runtime switch as unresolved.
+4. Check the local runtime against the selected range, but never change it or hide a mismatch. If it is incompatible, report the required local switch as unresolved.
 
 ## 2. Generate `railpack.json` (build only)
 

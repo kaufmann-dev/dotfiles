@@ -17,7 +17,7 @@ Clean up a frontend that was built quickly or iteratively. Consolidate duplicate
 
 ## Audit First
 
-Do not edit until the repeated or inconsistent UI patterns are concrete enough to name.
+Do not edit until you can name the specific patterns that are repeated or inconsistent.
 
 1. Read project docs and top-level config to identify the frontend framework, styling system, component directories, test commands, and visual verification path.
 2. Map UI surfaces: shared components, page or route files, layouts, style files, theme or token files, stories, and tests.
@@ -29,9 +29,9 @@ Do not edit until the repeated or inconsistent UI patterns are concrete enough t
 
 - Prefer an existing component, helper, utility class, token, or theme value as the source of truth.
 - If no source of truth exists, extract the smallest reusable component or utility that covers the repeated semantic pattern.
-- Consolidate patterns that have the same role and behavior. Avoid abstractions for merely coincidental markup repetition when extraction would add complexity without improving consistency.
+- Consolidate patterns that have the same role and behavior. Do not extract markup that only happens to look alike when that adds complexity without improving consistency.
 - Replace raw markup, inline styles, duplicated class strings, and local constants with the shared source of truth everywhere the same UI pattern appears.
-- Support existing meaningful variants with explicit props, class composition, or documented token choices. Do not preserve accidental visual drift as a variant.
+- Support variants that have a purpose with explicit props, class composition, or documented token choices. Do not turn accidental differences into variants.
 - Keep ownership local when repetition is confined to one feature area. Promote to shared components only for cross-feature or app-wide patterns.
 - Remove unused components, styles, helpers, imports, and tests after migration.
 
@@ -39,7 +39,7 @@ Do not edit until the repeated or inconsistent UI patterns are concrete enough t
 
 - Normalize spacing, padding, typography, color, border, radius, shadow, focus, hover, active, selected, and disabled states by reusing established project tokens, classes, or variants.
 - If existing patterns conflict, choose the documented pattern first, then the most-used shared component or token, then the simplest local pattern that already appears consistently.
-- Make headers, footers, sidebars, navigation, forms, cards, lists, data displays, empty states, loading states, and error states follow the same structural logic where they serve the same purpose.
+- Structure headers, footers, sidebars, navigation, forms, cards, lists, data displays, and empty, loading, and error states the same way wherever they serve the same purpose.
 - Preserve intentional hierarchy and context-specific emphasis. Do not flatten all screens into identical layouts just for uniformity.
 - Treat responsiveness as part of visual coherence. After consolidation, check that changed layouts do not overlap, clip, or shift unexpectedly at relevant breakpoints.
 

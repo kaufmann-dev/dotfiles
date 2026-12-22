@@ -23,10 +23,10 @@ icon inlined in HTML and themed by the page, prefer `currentColor` (see
 
 ## Core Technique
 
-Do **not** tag a single element with an `id`. Instead, set the paint property on
-the **`<svg>` root** via embedded CSS and let SVG inheritance cascade it to every
-child shape. This works for any number of `<path>` and shape elements with no
-per-element edits beyond stripping their hardcoded colors.
+Set the paint property on the **`<svg>` root** in embedded CSS and let every child
+shape inherit it. Do not give individual shapes an `id` and style them one by one.
+This works for any number of shapes; the only edit they need is the removal of
+their hardcoded colors.
 
 - **Fill icons** (solid glyphs): theme the `fill` property.
 - **Stroke icons** (outline glyphs — Lucide, Feather, Tabler; usually have
@@ -98,11 +98,9 @@ Mixed icon — theme both properties:
 
 ## Alternative: currentColor
 
-When the icon is inlined directly in HTML and you want it to follow the host
-page's text color, skip the embedded media query. Instead set the paint to
-`currentColor` (`fill="currentColor"` or `stroke="currentColor"`) and let the
-surrounding CSS `color` drive it. Use the embedded-media-query approach in this
-skill only for standalone SVGs where no host stylesheet is in effect.
+When the icon is inlined in HTML and should follow the page's text color, skip the
+embedded media query. Set the paint to `currentColor` (`fill="currentColor"` or
+`stroke="currentColor"`) and let the surrounding CSS `color` drive it.
 
 ## Validation Checklist
 

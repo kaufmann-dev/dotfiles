@@ -5,62 +5,77 @@ description: Guide context-sensitive creation, extension, or review of data tabl
 
 # Data Table
 
-Treat this skill as a decision framework, not a checklist. Make the smallest change that satisfies the request and fits the project. Apply guidance only when the table's actual requirements make it relevant.
+Make the smallest change that satisfies the request and fits the project. This is not a checklist:
+apply a rule only when the requested table actually needs it.
 
-## Ground the Decision
+## Look first
 
-Inspect only enough of the project to understand:
+Read only enough of the project to know:
 
-- The requested user workflow and expected data scale.
-- Existing table components, data-loading patterns, styling, and tests.
-- Which behavior already works and must remain unchanged.
+- what the user wants to do with the table, and how much data to expect
+- the existing table components, data loading, styling, and tests
+- what already works and must stay the same
 
-Reuse sound project conventions. If a choice could materially change the data contract, interaction model, security, or scope and the answer cannot be discovered, ask before implementing it.
+Follow the project's conventions where they are sound. If a choice could materially change the data
+contract, interaction, security, or scope, and you cannot find the answer, ask before implementing it.
 
-## Choose Proportionate Architecture
+## Choose the simplest approach that works
 
-Prefer a semantic table or the project's existing primitives for straightforward tabular data.
+- Use a semantic table or the project's existing components for simple tabular data.
+- Sort, filter, paginate, select, or manage columns on the client only when the requested interaction
+  needs it and the complete relevant data can safely be there.
+- Do it on the server only when data size, sensitivity, authorization, query cost, or freshness
+  requires it.
+- Never sort or filter a single server-side page as though it were the complete result. Each
+  operation belongs entirely on one side.
+- Add a table library, shared abstraction, API, index, migration, or other dependency only when it
+  meets a demonstrated need more simply or correctly than what the project already has.
+- Cursor pagination, virtualization, bulk selection, column customization, sticky regions, and
+  spreadsheet-style editing are separate product requirements, never defaults.
 
-Add client-managed sorting, filtering, pagination, selection, or column state only when the complete relevant data set can safely be handled on the client and the requested interaction needs it.
+## Get the basics right
 
-Use server-managed operations only when data size, sensitivity, authorization, query cost, or freshness requires them. Keep each operation on one side; do not sort or filter a server-paginated slice as though it were the complete result set.
+- **Content:** Show the requested columns and actions with clear labels and consistent formatting.
+  Show missing values deliberately, and give rows a stable identity where state depends on it.
+- **Accessibility:** Prefer native table elements, links, buttons, and form controls. Keep keyboard
+  access, visible focus, and accessible names.
+- **Sortable headers:** Make them real controls that expose the current sort direction semantically.
+- **Small screens:** Keep the information that identifies a row and its essential actions available
+  at every supported width. Wrap, truncate with access to the full value, hide selected columns, or
+  scroll horizontally, depending on the content and existing layout.
+- **States:** Handle loading, empty, no-match, error, and saving states only where they can occur.
+- **Data operations:** Make sorting, filtering, search, and pagination deterministic and consistent
+  with each other. Reset or keep their state as the existing workflow does.
+- **Selection:** Define whether it covers the visible rows, the current page, or all matching results.
+- **Row actions:** Each works independently. Update optimistically only when a failure can be handled
+  safely.
 
-Introduce a table library, shared abstraction, API, index, migration, cursor, virtualization, or new dependency only when it solves a demonstrated requirement more simply or correctly than the project's existing approach.
+## Where mistakes are costly
 
-## Apply Relevant Guardrails
+- Validate, normalize, and bound query inputs on the server, and allow only supported sort and filter
+  values. Enforce authorization on the server for the returned rows and for row actions.
+- Apply sorting and filtering before server pagination. Order deterministically with a unique
+  tie-breaker, and reset pagination when the sort or filter changes.
+- With cursor pagination, validate the cursor and make its values and predicate match the complete
+  database ordering.
+- Do not let stale or concurrent requests overwrite newer results or append the same page twice.
+- Validate and authorize every mutation again, regardless of the table's query state. Prevent
+  duplicate writes when retries or concurrent actions are plausible.
 
-Consider these concerns only when they are reachable in the requested table:
+## Stay in scope
 
-- **Meaning:** Show the requested columns and actions with clear labels, consistent formatting, stable row identity where state depends on it, and an intentional representation for missing values.
-- **Accessibility:** Prefer native table semantics and native links, buttons, and form controls. Preserve keyboard access, visible focus, accessible names, and meaningful sort state for interactive headers.
-- **Responsiveness:** Preserve essential identity and actions at supported widths. Choose wrapping, truncation with access to the full value, selective hiding, or horizontal scrolling according to the content and existing layout.
-- **States:** Handle only states the data flow can actually enter, such as loading, empty, no-match, error, or mutation progress. Do not add state machinery merely for completeness.
-- **Data operations:** Make sorting, filtering, search, and pagination deterministic and mutually consistent. Reset or preserve state according to the established user workflow.
-- **Mutations:** Keep row actions independently operable. Use optimistic updates only when failure can be handled safely.
+- Do not redesign a working table for style, or replace the project's own patterns without a concrete
+  correctness or usability reason.
+- Do not build for scale, states, controls, or extensions nobody needs yet.
+- Do not change backend contracts, authorization, or persistence unless the request requires it.
+- Do not refactor unrelated code, or write documentation the task does not need.
 
-Treat advanced behavior such as cursor pagination, bulk selection, column customization, sticky regions, or spreadsheet-style interaction as separate product requirements, never defaults.
+When reviewing a table, report only concrete problems relevant to the request. Separate correctness
+and accessibility defects from optional preferences, and recommend the smallest effective fix.
 
-## Protect High-Risk Boundaries
+## Verify
 
-When the requested behavior crosses one of these boundaries, preserve the matching invariant:
-
-- Validate, normalize, and bound server-owned query inputs. Allowlist supported sort and filter values, and enforce authorization for returned rows and row actions on the server.
-- Apply global sorting and filtering before server pagination. Use deterministic ordering with a unique tie-breaker, and reset pagination when its sort or filter scope changes.
-- When cursor pagination is actually required, validate the cursor and make its continuation values and predicate match the complete database ordering.
-- Prevent stale or concurrent requests from overwriting newer results or appending the same page twice.
-- Revalidate and reauthorize mutations independently of table-query state. Prevent duplicate writes when retries or concurrent actions are plausible.
-- Implement sortable headers as real controls and expose the active direction semantically. If selection exists, define whether it covers visible rows, the current page, or all matching results.
-
-## Prevent Scope Expansion
-
-- Do not redesign a working table for stylistic preference.
-- Do not implement speculative scale, states, controls, or extensibility.
-- Do not replace project-native patterns without a concrete correctness or usability reason.
-- Do not change backend contracts, authorization, or persistence unless the requested behavior requires it.
-- Do not refactor unrelated code or create documentation unless the task requires it.
-
-When reviewing a table, report only concrete problems relevant to the request. Distinguish correctness and accessibility defects from optional product or visual preferences, and recommend the smallest effective fix.
-
-## Verify Proportionately
-
-Use the project's smallest reliable check for the changed behavior. Verify applicable semantics, keyboard interaction, data operations, responsive behavior, reachable states, and row actions without inventing tests for features the table does not have. Follow project-specific verification rules and avoid broad end-to-end testing unless explicitly requested or necessary for a high-risk change.
+Use the project's smallest reliable check for what changed, and follow its verification rules. Cover
+the semantics, keyboard use, data operations, screen widths, states, and row actions that apply. Do
+not write tests for features the table does not have, and avoid broad end-to-end tests unless they
+are explicitly requested or a high-risk change needs them.
