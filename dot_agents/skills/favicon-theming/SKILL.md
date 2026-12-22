@@ -5,112 +5,53 @@ description: Make favicons and other standalone SVG icons self-theming, converti
 
 # Favicon Theming
 
-Convert a standard SVG icon into a **self-theming** SVG: one file that renders in
-a dark color in light mode and a light color in dark mode, with no external
-stylesheet or JavaScript. Theming is driven entirely by an embedded `<style>`
-block with a `prefers-color-scheme: dark` media query.
+Convert an SVG icon into a **self-theming** SVG: one file that looks like the original in light mode
+and switches to a light color in dark mode, without an external stylesheet or JavaScript.
 
-This is for **standalone** SVGs — favicons, README images, files opened directly,
-or icons embedded via `<img>`/`<object>` — where no host page CSS applies. For an
-icon inlined in HTML and themed by the page, prefer `currentColor` (see
-*Alternative* below) instead of this skill.
+This is for **standalone** SVGs, where no CSS from a page applies: favicons, README images, files
+opened directly, and icons embedded with `<img>` or `<object>`. For an icon inlined in HTML, do steps
+1 and 2 only and let the page's CSS `color` drive it.
 
-## Scope Guardrails
+## Technique
 
-- Preserve the icon's geometry exactly. The output must render identically to the
-  original in light mode — same shapes, same `viewBox`, same size.
-- Never invent or drop shapes. Convert only color paint; leave everything else.
+Set `color` on the `<svg>` root in an embedded `<style>` block, override it in a
+`prefers-color-scheme: dark` media query, and replace every color in the icon with `currentColor`.
+This works the same for filled, outlined, and mixed icons.
 
-## Core Technique
-
-Set the paint property on the **`<svg>` root** in embedded CSS and let every child
-shape inherit it. Do not give individual shapes an `id` and style them one by one.
-This works for any number of shapes; the only edit they need is the removal of
-their hardcoded colors.
-
-- **Fill icons** (solid glyphs): theme the `fill` property.
-- **Stroke icons** (outline glyphs — Lucide, Feather, Tabler; usually have
-  `fill="none"` and a `stroke` color): theme the `stroke` property.
-- **Mixed icons** (both filled and stroked parts): theme both `fill` and
-  `stroke`.
+Do not set `fill` or `stroke` on the root in CSS. CSS overrides the root's `fill="none"` attribute, so
+outlined shapes would fill in and filled shapes would gain an outline.
 
 ## Procedure
 
-1. **Detect the icon type.** If shapes carry a `stroke` color and/or the `<svg>`
-   has `fill="none"`, treat it as a stroke icon. Otherwise treat it as a fill
-   icon. If it has both colored fills and colored strokes, theme both properties.
-
-2. **Strip color paint only.** Remove color paint declarations from the `<svg>`
-   and every shape (`path`, `circle`, `rect`, `line`, `polygon`, `polyline`,
-   `ellipse`, `g`): `fill="#..."`, `fill="black"`, `stroke="#..."`, and any
-   `fill`/`stroke` inside an inline `style="..."`. **Do not remove:**
-   - `fill="none"` — it is structural for stroke icons, not a color.
-   - geometry attributes — `d`, `cx`, `cy`, `r`, `x`, `y`, `width`, `height`,
-     `points`, etc.
-   - stroke-shape attributes — `stroke-width`, `stroke-linecap`,
-     `stroke-linejoin`, `stroke-dasharray`.
-   - `xmlns`, `viewBox`, and the root `width`/`height`.
-
-3. **Insert one `<style>` block** as the first child of `<svg>`.
-
-4. **Set light then dark.** Set the default (light) color on the `svg` selector,
-   then override it inside `@media (prefers-color-scheme: dark)`.
-
-5. **Colors.** Default to light `#000000` and dark `#ffffff`. These are defaults —
-   if the user names specific light/dark colors, use those instead.
-
-## Templates
-
-Fill icon:
+1. Replace each `fill` and `stroke` color with `currentColor`, in attributes, inline `style`, and
+   existing `<style>` rules. Leave `none`, `url(...)`, and everything that is not a color as it is:
+   geometry, `viewBox`, `width`, `height`, and attributes such as `stroke-width`.
+2. A shape without any `fill`, on itself or a parent, is drawn black by default. If the icon has such
+   shapes, add `fill="currentColor"` to the root. Never do this when the root has `fill="none"`.
+3. Insert the `<style>` block as the first child of `<svg>`.
+4. Use the icon's original color in light mode and `#ffffff` in dark mode, unless the user names other
+   colors. If the original is too light to see on a light background, use `#000000` in light mode and
+   the original in dark mode.
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <style>
-    svg { fill: #000000; }
-    @media (prefers-color-scheme: dark) { svg { fill: #ffffff; } }
+    svg { color: #1d4ed8; }
+    @media (prefers-color-scheme: dark) { svg { color: #ffffff; } }
   </style>
-  <path d="..." />
+  <circle cx="8" cy="12" r="6" stroke="currentColor" stroke-width="1" />
+  <rect x="15" y="8" width="7" height="7" fill="currentColor" />
 </svg>
 ```
 
-Stroke icon (note the preserved `fill="none"` and stroke-shape attributes):
+**Icons with several colors:** `currentColor` would merge them into one. Give each color its own class
+in the `<style>` block instead, with the original values in light mode. In dark mode, change only the
+colors that would be hard to see, and keep neighboring shapes distinguishable.
 
-```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <style>
-    svg { stroke: #000000; }
-    @media (prefers-color-scheme: dark) { svg { stroke: #ffffff; } }
-  </style>
-  <path d="..." />
-  <circle cx="12" cy="12" r="3" />
-</svg>
-```
+## Check
 
-Mixed icon — theme both properties:
+- The SVG is well-formed and has `xmlns="http://www.w3.org/2000/svg"`.
+- In light mode it looks identical to the original, unless the light color was changed on purpose.
+- In dark mode every part is visible, and no shape was added, lost, filled in, or outlined.
 
-```xml
-<style>
-  svg { fill: #000000; stroke: #000000; }
-  @media (prefers-color-scheme: dark) { svg { fill: #ffffff; stroke: #ffffff; } }
-</style>
-```
-
-## Alternative: currentColor
-
-When the icon is inlined in HTML and should follow the page's text color, skip the
-embedded media query. Set the paint to `currentColor` (`fill="currentColor"` or
-`stroke="currentColor"`) and let the surrounding CSS `color` drive it.
-
-## Validation Checklist
-
-Before finishing, confirm:
-
-- Output is well-formed SVG (`xmlns="http://www.w3.org/2000/svg"`, balanced tags).
-- Light-mode rendering is identical to the original — no shapes added or lost,
-  geometry unchanged.
-- Every previously colored element now inherits color from the root (no leftover
-  hardcoded `fill`/`stroke` colors override the cascade).
-- `fill="none"` and stroke-shape attributes are intact on stroke icons.
-- The icon recolors when the color scheme switches (verify by opening the file
-  and toggling the OS/browser dark mode).
+Compare both modes by rendering the file when a browser is available.
