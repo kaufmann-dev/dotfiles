@@ -1,7 +1,7 @@
 interface:
   display_name: "Autofixer"
-  short_description: "Autofix without dangerous-action approvals"
-  default_prompt: "Use $autofixer to audit and repair this codebase without approval pauses."
+  short_description: "Audit and fix in a loop, asking only before irreversible actions"
+  default_prompt: "Use $autofixer to audit and repair this codebase, asking only before actions that cannot be undone."
 
 policy:
   allow_implicit_invocation: false

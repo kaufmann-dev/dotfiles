@@ -1,6 +1,6 @@
 ---
 name: autofixer
-description: Coordinate a bounded audit-fix-verify loop that automatically mutates code through fresh-context subagents, proceeding without approval for dangerous fixes. Use only when the user explicitly invokes this skill.
+description: Coordinate a bounded audit-fix-verify loop that automatically mutates code through fresh-context subagents, asking first only for actions that cannot be undone from the repository. Use only when the user explicitly invokes this skill.
 ---
 
 # Autofixer
@@ -37,17 +37,25 @@ The ledger holds:
 - risky actions performed
 - the workspace state needed to see what changed between audits
 
-## Dangerous fixes
+## Risky fixes
 
-Dangerous fixes are destructive actions, credential use, external mutation, dependency updates, major
-migrations, and broad rewrites. Before delegating a fix, check whether it is one. If so, proceed
-without asking for approval, record it in the ledger, and include it in the report.
+Before delegating a fix, check whether it is risky.
 
-Skipping approval does not lift any other limit. Missing tools or permissions, verification, fresh
-subagents, the user's scope, the stop conditions, and stricter budgets from the user or harness all
-still apply. If a fix cannot be done safely for a reason other than missing approval, leave the
-finding unresolved and continue only with safe findings that do not depend on it. The final outcome
-is then `Blocked`, never `Converged`.
+- **Ask first** when it would do something that cannot be undone from the repository: delete or
+  overwrite data, use credentials, or change anything outside the repository, such as a database,
+  service, or deployment. An action the user already approved in this task needs no second approval.
+  While approval is pending, leave the finding unresolved and continue with findings that do not
+  depend on it. When nothing else is left to do, stop, report `Blocked`, and ask for all pending
+  approvals together.
+- **Proceed without asking** for everything that stays in the repository, including dependency
+  updates, major migrations of the code, and broad rewrites. Record it in the ledger as a risky action
+  and include it in the report.
+
+Proceeding without asking does not lift any other limit. Missing tools or permissions, verification,
+fresh subagents, the user's scope, the stop conditions, and stricter budgets from the user or harness
+all still apply. If a fix cannot be done safely for another reason, leave the finding unresolved and
+continue only with safe findings that do not depend on it. The final outcome is then `Blocked`, never
+`Converged`.
 
 ## The loop
 
@@ -108,6 +116,7 @@ Spawn one new fixer per batch. Give it only:
 - what must be verified for each finding
 - the requirement to preserve unrelated and existing changes, leave its changes uncommitted, and not
   fix unrelated check failures that already existed
+- which actions still need approval, and the requirement to stop and report back instead of taking them
 
 Do not pass on the auditor's proposed implementation. Ask for the smallest correct fix, focused tests
 where appropriate, and updates to existing documentation only where directly affected. For a batch of
@@ -146,7 +155,8 @@ Report `Blocked` when:
 - the same root cause survives two repair attempts
 - fixes oscillate, keep reintroducing an earlier accepted defect, or make no measurable progress
 - two consecutive audits are malformed or materially incomplete
-- a dangerous fix cannot be done safely for a reason other than missing approval
+- only findings that wait for approval are left
+- a fix cannot be done safely for another reason
 - concurrent or unattributable workspace changes make it unsafe to tell the fixer's changes from the
   user's
 - unresolved findings or material verification gaps prevent convergence
@@ -158,7 +168,7 @@ Every final or checkpoint report includes:
 - the outcome: `Converged`, `Checkpoint reached`, or `Blocked`
 - accepted findings that were fixed
 - rejected findings, each with a short reason
-- unresolved or blocked findings
+- unresolved or blocked findings, and the approvals they need
 - verification performed and its results
 - what the audits covered, and limitations
 - completed repair rounds
