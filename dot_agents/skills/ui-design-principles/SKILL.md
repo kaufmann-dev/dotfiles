@@ -55,6 +55,7 @@ Apply these only within the scope above:
 
 - **Hierarchy:** emphasize a primary action only when the screen really has one. Otherwise keep peer actions visually equal.
 - **Reuse:** use existing shared components and tokens for repeated or system-level decisions. Justified local values are fine; expand or refactor the design system only when the task benefits from it.
+- **Native controls:** keep native elements for their behavior, but do not leave the browser's default look visible in a styled interface. This applies to every project, for the controls you add or change, and it includes what opens: style dropdown lists, suggestions, checkboxes, radios, sliders, and date and file inputs with the project's tokens. For `select`, use `appearance: base-select` with `::picker(select)`; browsers without it fall back to their own list, which must still look tidy. Where the opened part cannot be styled, as with `datalist` or date pickers, use the project's component or a proven accessible primitive instead. Use the project's dialog instead of `alert`, `confirm`, and `prompt`. Only pickers of the operating system, such as for files or colors, may keep their own look. Check the opened state too, not only the closed control.
 - **Progressive disclosure:** move options behind a second layer only when they are rarely used or hard to take in, and doing so improves the common workflow. Keep important and frequent functions visible and everything discoverable.
 
 ## Reviewing
