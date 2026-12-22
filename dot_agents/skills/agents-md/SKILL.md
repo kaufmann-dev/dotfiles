@@ -79,9 +79,8 @@ clear rather than requiring every instruction to apply to every task.
 - Show commands in fenced code blocks and paths, filenames, and identifiers in backticks.
 - Preserve useful existing section structure when fixing or distilling; remove sections whose
   content is entirely obsolete or redundant.
-- Keep the file concise, usually 200-500 words and under 150 lines. Allow more space for necessary
-  commands and examples rather than dropping meaningful constraints to meet a line count.
-  Omit empty or speculative sections.
+- Keep only what changes how an agent works, and never drop a meaningful constraint to make the file
+  shorter. Omit empty or speculative sections.
 
 Common sections, only when relevant:
 
