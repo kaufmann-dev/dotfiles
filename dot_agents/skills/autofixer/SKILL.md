@@ -1,6 +1,6 @@
 ---
 name: autofixer
-description: Coordinate a bounded audit-fix-verify loop that automatically mutates code through fresh-context subagents, asking first only for actions that cannot be undone from the repository. Use only when the user explicitly invokes this skill.
+description: Coordinate a bounded audit-fix-verify loop that automatically mutates code and gives every audit to a fresh-context subagent, asking first only for actions that cannot be undone from the repository. Use only when the user explicitly invokes this skill.
 ---
 
 # Autofixer
@@ -8,8 +8,10 @@ description: Coordinate a bounded audit-fix-verify loop that automatically mutat
 Repeat audit, fix, and verify until two audits in a row find nothing, or a stop condition applies.
 
 You are the coordinator. You decide the scope, judge every finding, keep the state, and decide when
-to stop. Give every audit and every fix to a newly spawned subagent with fresh context. Run them one
-at a time, never concurrently: the workspace must stay stable so that each change can be attributed.
+to stop. Give every audit to a newly spawned subagent with fresh context, so that earlier conclusions
+cannot influence it. Make a fix yourself when it takes a handful of edits in code you have already
+traced, and give a larger one to a newly spawned fixer. Run audits and fixes one at a time, never
+concurrently: the workspace must stay stable so that each change can be attributed.
 
 Do not commit during the loop, even if other instructions call for automatic commits. This keeps
 diffs attributable and the user's earlier changes intact. Commit only if the user explicitly asks.
@@ -39,7 +41,7 @@ The ledger holds:
 
 ## Risky fixes
 
-Before delegating a fix, check whether it is risky.
+Before making or delegating a fix, check whether it is risky.
 
 - **Ask first** when it would do something that cannot be undone from the repository: delete or
   overwrite data, use credentials, or change anything outside the repository, such as a database,
@@ -109,7 +111,8 @@ Do not combine findings when any of them is `needs evidence`, the expected chang
 risky, the fixes may conflict over the same behavior, or you cannot say in one sentence why the batch
 is safe.
 
-Spawn one new fixer per batch. Give it only:
+Make a small fix yourself, within the limits listed here. For a larger batch, spawn one new fixer and
+give it only:
 
 - the accepted findings, with the required behavior for each
 - the relevant scope and repository instructions
@@ -118,9 +121,9 @@ Spawn one new fixer per batch. Give it only:
   fix unrelated check failures that already existed
 - which actions still need approval, and the requirement to stop and report back instead of taking them
 
-Do not pass on the auditor's proposed implementation. Ask for the smallest correct fix, focused tests
-where appropriate, and updates to existing documentation only where directly affected. For a batch of
-several findings, the fixer must report which files and tests belong to which finding.
+Do not pass on the auditor's proposed implementation. Every fix is the smallest correct one, with
+focused tests where appropriate and updates to existing documentation only where directly affected.
+For a batch of several findings, record which files and tests belong to which finding.
 
 ### 4. Verify
 
@@ -157,8 +160,8 @@ Report `Blocked` when:
 - two consecutive audits are malformed or materially incomplete
 - only findings that wait for approval are left
 - a fix cannot be done safely for another reason
-- concurrent or unattributable workspace changes make it unsafe to tell the fixer's changes from the
-  user's
+- concurrent or unattributable workspace changes make it unsafe to tell the fixes from the user's
+  changes
 - unresolved findings or material verification gaps prevent convergence
 
 ## Report
