@@ -32,8 +32,8 @@ stateless transport and tool rules still apply. `moodle-mcp` is the reference
   URLs, logs, or results, and caches are keyed by its hash so users never share entries.
 - When the service rejects the token, return an `isError` result with the steps to renew it.
 - Use the `readme-md` skill to document in `README.md` how to get and renew the token, the MCP URL,
-  and the `Authorization: Bearer <token>` header. Do not name or give commands for specific
-  clients.
+  and the `Authorization: Bearer <token>` header. For a private project, give only the `/mcp` path,
+  not the host. Do not name or give commands for specific clients.
 
 Never replace sign-in with one user's token stored on the server: anyone with the URL could then
 read that user's data.
