@@ -19,15 +19,14 @@ These are guardrails, not a mandate to redesign. Make the smallest change that f
 Apply these only within the scope above:
 
 - **Light rounding:** give surfaces and controls a small, consistent base corner radius of `0.375rem`, scaled for larger or smaller elements. Do not use pill shapes for buttons or other rectangular surfaces. Keep elements that tile edge to edge, such as list rows, square.
-- **Flat surfaces:** do not use box shadows. Show keyboard focus with a visible outline or another static cue that is not a shadow.
+- **Flat surfaces:** do not use box shadows; separate surfaces and overlays with borders or subtle surface contrast instead. Show keyboard focus with a visible outline or another static cue that is not a shadow.
 - **Soft monochrome base:**
   - Light mode: `#ffffff` for the main background, not cream or off-white, with slightly cool near-black text (`oklch(0.21 0.006 265)`).
   - Dark mode: a soft near-black background (`oklch(0.165 0.006 265)`) instead of pure `#000000`, off-white text (`oklch(0.94 0.004 265)`) instead of pure `#ffffff`, and slightly lighter raised surfaces such as popovers (`oklch(0.215 0.007 265)`).
 - **Functional color:** add color only when it helps users tell apart hierarchy, categories, states, actions, or groups. Otherwise stay monochrome.
 - **Purposeful elements:** omit elements and copy that are purely decorative or add no useful information or action. Avoid eyebrow headings, italic accent words in headlines, numbered section labels such as "01/02/03", monospace labels for non-code text, nonessential disclaimers, meaningless taglines, and stacks of buzzwords. Keep disclosures and guidance required for safe, correct, accessible, or lawful use.
 - **Functional motion only:** make hover, focus, pressed, page, and view changes immediate. Do not add transitions, parallax, auto-moving content, or decorative animation. Restrained motion is fine where it clearly shows an active process, such as a loading spinner or progress indicator; prefer a static indicator when motion adds nothing. Give animated indicators an accessible name and respect reduced-motion preferences.
-- **Single-line text:** when text must fit a bounded component, truncate it with an ellipsis so that it does not overflow, resize the component, or break the layout. Make sure flex and grid children can shrink. Keep wrapping where showing the complete text is the purpose.
-- **Navbar aligned with content:** give the navbar the same max width as the main content column and center it, so that their left and right edges line up. Do not stretch it across the page.
+- **Navbar aligned with content:** when the layout uses a centered content column, give the navbar the same max width and center it so that their left and right edges line up. Do not stretch it across the page.
 - **Fonts:** use Inter as the primary font and JetBrains Mono for monospace text, unless specified otherwise.
 
 ## Accessibility
@@ -41,7 +40,7 @@ Apply these only within the scope above:
 ## Responsive behavior
 
 - **Viewports:** support the range of screens the product is really used on. Build mobile-first when that fits. Dashboards, editors, admin tools, and similar interfaces keep their desktop density and workflows; make them degrade gracefully on small screens without restructuring them just to be mobile-first.
-- **Overflow:** when content can exceed its bounds, choose deliberately whether to wrap, truncate, scroll, paginate, or use an overflow menu, based on the content and workflow. Add pagination or virtualization only when the expected amount of data requires it.
+- **Overflow:** when content can exceed its bounds, choose deliberately whether to wrap, truncate, scroll, paginate, or use an overflow menu, based on the content and workflow. When text must fit a bounded component, truncate it with an ellipsis so it does not overflow, resize the component, or break the layout, and make sure flex and grid children can shrink; keep wrapping where showing the full text is the purpose. Add pagination or virtualization only when the expected amount of data requires it.
 - **Full-height layouts:** use `dvh` or `svh`, not `vh`, for app shells and other elements that must fit the screen, at every breakpoint. Mobile and tablet browsers compute `100vh` with their toolbars hidden, which pushes the bottom of the layout under the browser chrome. Tablets get desktop breakpoints, so a fix limited to narrow widths misses them.
 
 ## States and data
