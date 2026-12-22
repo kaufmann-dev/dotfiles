@@ -27,13 +27,13 @@ Apply these only within the scope above:
 - **Functional color:** add color only when it helps users tell apart hierarchy, categories, states, actions, or groups. Otherwise stay monochrome.
 - **Purposeful elements:** omit elements and copy that are purely decorative or add no useful information or action. Avoid eyebrow headings, italic accent words in headlines, numbered section labels such as "01/02/03", monospace labels for non-code text, nonessential disclaimers, meaningless taglines, and stacks of buzzwords. Keep disclosures and guidance required for safe, correct, accessible, or lawful use.
 - **Functional motion only:** make hover, focus, pressed, page, and view changes immediate. Do not add transitions, parallax, auto-moving content, or decorative animation. Restrained motion is fine where it clearly shows an active process, such as a loading spinner or progress indicator; prefer a static indicator when motion adds nothing. Give animated indicators an accessible name and respect reduced-motion preferences.
-- **Navbar aligned with content:** when the layout uses a centered content column, give the navbar the same max width and center it so that their left and right edges line up. Do not stretch it across the page.
+- **Navbar aligned with content:** when the layout uses a centered content column, give the navbar the same max width and center it so that their left and right edges line up, instead of stretching it across the page. In full-width layouts such as dashboards, let it span the layout.
 - **Fonts:** use Inter as the primary font and JetBrains Mono for monospace text, unless specified otherwise.
 
 ## Accessibility
 
 - **Keyboard:** use native interactive elements whenever possible, and native elements or proven accessible primitives for dialogs, menus, and popovers. Every control is reachable by keyboard, has a visible focus indicator, and supports its standard keys: Enter activates links, Enter and Space activate buttons. Keep focus order aligned with DOM order unless the interface has a deliberate, accessible alternative.
-- **Labels:** give form inputs visible labels rather than relying on placeholders alone.
+- **Labels:** give form inputs visible labels that are programmatically associated with them, rather than relying on placeholders alone. A self-evident compact control, such as a search field with a search icon, may use just an accessible name.
 - **Input methods:** offer a click, tap, or keyboard path for everything available on hover or through gestures that need precision or several pointers. Hover may enhance an interaction, and purely decorative hover effects need no equivalent.
 - **Color:** never let color carry meaning alone. Pair it with text, an icon, shape, pattern, or accessible name.
 - **Contrast:** target WCAG AA: 4.5:1 for normal text and 3:1 for large text. Visual information needed to identify controls, states, or meaningful icons needs 3:1; decorative elements and redundant boundaries do not.
@@ -42,7 +42,7 @@ Apply these only within the scope above:
 ## Responsive behavior
 
 - **Viewports:** support the range of screens the product is really used on. Build mobile-first when that fits. Dashboards, editors, admin tools, and similar interfaces keep their desktop density and workflows; make them degrade gracefully on small screens without restructuring them just to be mobile-first.
-- **Overflow:** when content can exceed its bounds, choose deliberately whether to wrap, truncate, scroll, paginate, or use an overflow menu, based on the content and workflow. When text must fit a bounded component, truncate it with an ellipsis so it does not overflow, resize the component, or break the layout, and make sure flex and grid children can shrink; keep wrapping where showing the full text is the purpose. Add pagination or virtualization only when the expected amount of data requires it.
+- **Overflow:** when content can exceed its bounds, choose deliberately whether to wrap, truncate, scroll, paginate, or use an overflow menu, based on the content and workflow. When text must fit a bounded component, truncate it with an ellipsis so it does not overflow, resize the component, or break the layout, and make sure flex and grid children can shrink; keep wrapping where showing the full text is the purpose, and keep the full text reachable when the hidden part matters. Add pagination or virtualization only when the expected amount of data requires it.
 - **Full-height layouts:** use `dvh` or `svh`, not `vh`, for app shells and other elements that must fit the screen, at every breakpoint. Mobile and tablet browsers compute `100vh` with their toolbars hidden, which pushes the bottom of the layout under the browser chrome. Tablets get desktop breakpoints, so a fix limited to narrow widths misses them.
 
 ## States and data
