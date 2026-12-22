@@ -12,18 +12,12 @@ Clean up a frontend that was built quickly or iteratively. Consolidate duplicate
 - Use this skill only after explicit user invocation. If this skill was loaded without that, stop applying it and follow the ordinary task instructions.
 - Treat the task as cleanup, not a redesign or rewrite.
 - Preserve user-visible functionality, routes, data flow, labels, copy, accessibility semantics, public APIs, and event behavior unless a small structural change is required to centralize equivalent UI.
-- Use the codebase's existing design language. Do not add a dependency, replace the design system, create a new theme, or invent new token scales.
+- Use the codebase's existing design language. Do not replace the design system, create a new theme, or invent new token scales. Add a dependency only after the user approves it.
 - Keep changes surgical. Delete redundant code only after all relevant usages are migrated.
 
 ## Audit First
 
-Do not edit until you can name the specific patterns that are repeated or inconsistent.
-
-1. Read project docs and top-level config to identify the frontend framework, styling system, component directories, test commands, and visual verification path.
-2. Map UI surfaces: shared components, page or route files, layouts, style files, theme or token files, stories, and tests.
-3. Inventory existing primitives and variants for buttons, inputs, cards, lists, tables, navigation, headers, footers, dialogs, toasts, empty states, loading states, and error states.
-4. Search for duplicated markup, class strings, inline styles, ad hoc constants, one-off wrappers, and component-like patterns implemented both as components and raw markup.
-5. Rank findings by blast radius: shared primitives first, layout/navigation next, recurring page patterns next, rare local inconsistencies last.
+Do not edit until you can name the specific patterns that are repeated or inconsistent, and the component, token, or style that should be the source of truth for each. Cover shared components, layouts, navigation, forms, data displays, and empty, loading, and error states, including patterns that exist both as components and as raw markup.
 
 ## Consolidation Rules
 
@@ -45,12 +39,7 @@ Do not edit until you can name the specific patterns that are repeated or incons
 
 ## Execution Order
 
-1. Establish the source of truth for shared primitives and tokens.
-2. Migrate repeated usages to existing or newly extracted components.
-3. Normalize app-wide layout and navigation patterns.
-4. Align recurring empty, loading, error, form, list, card, and data-display patterns.
-5. Clean rare local inconsistencies only when they are clearly related to the same system.
-6. Delete redundant code and update tests, stories, or snapshots that describe the changed presentation.
+Settle the source of truth for shared primitives and tokens before migrating usages. Then work from the widest reach to the narrowest: primitives, layout and navigation, recurring page patterns. Clean up rare local inconsistencies last, and only when they belong to the same system. Delete redundant code and update the tests, stories, or snapshots that describe it once every usage is migrated.
 
 For large codebases, work in small batches and verify after each meaningful batch instead of waiting until the end.
 
