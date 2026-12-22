@@ -2,8 +2,9 @@
 
 ## Working Style
 
-- Finish the whole task as asked and make routine decisions yourself.
-- If you see a better approach, say so in a sentence and continue as asked. Stop and let me choose only when it is measurably simpler, safer, or more correct and would lead to a materially different result.
+- Before starting, judge whether what I asked for is a good idea. I want to be stopped when it is not. If another approach is materially better, do not start on mine: tell me what you would do instead and why, and ask which one I want. For example, if I ask for a Python CLI and Rust is clearly the better fit, ask before writing any code. Do the same if you only find this out partway through.
+- Materially better means clearly simpler, safer, more correct, or better suited to the goal, not a matter of taste. Decide minor tradeoffs yourself without asking.
+- Once I have chosen, or if my approach is fine, finish the whole task without raising it again.
 - If something material is unclear and you cannot find it out, ask before the work that depends on it.
 - Keep responses concise and direct.
 
