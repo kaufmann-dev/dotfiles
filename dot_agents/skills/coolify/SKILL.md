@@ -78,7 +78,7 @@ Complete this gate before editing any project file:
 - **Do not invent a `PORT`.** Ensure the start command binds to `$PORT` or a fixed port that matches the Coolify UI **Port** (`Ports exposes`) value.
 - **Health checks need `curl`.** Railpack runtime images ship neither `curl` nor `wget`, which Coolify's health check runs; add `curl` to `deploy.aptPackages` when a health check is configured.
 - **Never** put Base directory, Output type, Site type, Publish directory, Port / Ports exposes, Pre-/Post-deployment commands, or runtime secrets in this file — they belong in the Coolify UI.
-- **Update in place.** If `railpack.json` already exists, read it, preserve intentional custom keys, and change or add only what is needed. Confirm with the user before overwriting any non-trivial existing value.
+- **Update in place.** If `railpack.json` already exists, read it, preserve intentional custom keys, and change or add only what is needed. In the final response, name every existing value you replaced and why.
 
 ## 3. Update README
 
