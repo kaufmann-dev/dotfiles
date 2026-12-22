@@ -1,0 +1,7 @@
+interface:
+  display_name: "Revisit"
+  short_description: "Bring an older project up to your current standard"
+  default_prompt: "Use $revisit to make this project as good as if you had built it from the start."
+
+policy:
+  allow_implicit_invocation: false

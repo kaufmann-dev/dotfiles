@@ -83,6 +83,7 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `md-table-formatter`   | Format Markdown tables after any table is created or modified                                 | Yes         |
 | `oidc-auth`            | Add OpenID Connect authentication, replacing any local authentication                         | No          |
 | `readme-md`            | Create and fix short, scannable READMEs; move technical detail to AGENTS.md or cut it         | Yes         |
+| `revisit`              | Rework a project built by a weaker model to the standard of the current one                   | No          |
 | `scaffold-web`         | Create a new web app with UI defaults, OIDC auth, compliance links, Coolify, and docs         | No          |
 | `synthetic-student`    | Simulate student quiz attempts as an HTML report with a play-along timer and key corrections  | No          |
 | `ui-cleanup`           | Clean up duplicated and inconsistent frontend UI when explicitly requested                    | No          |
