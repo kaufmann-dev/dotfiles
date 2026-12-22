@@ -11,10 +11,9 @@ Read [the voice profile](references/voice-profile.md) before writing or rewritin
 
 1. Identify the target text type, audience, language variety, register, length, and required format.
 2. Check whether a documented mode in `references/voice-profile.md` matches the target context. If one fits, apply core preferences plus that mode; otherwise apply core preferences only.
-3. Build an internal content ledger of every claim, relationship, qualification, negation, name, number, date, unit, quotation, citation, URL, technical term, and structural requirement from the input.
-4. Draft using confirmed preferences, documented anti-patterns, and the calibration pairs as anchors for cadence, transitions, and sentence shape (never their invented topics). Apply provisional preferences lightly and only where they clearly fit.
-5. Audit the draft silently against the content ledger (nothing lost, invented, or strengthened) and against the voice profile (check for caricature, over-applied quirks, or residual chatbot framing). Revise internally.
-6. Return only the finished text unless the user asks for notes or alternatives.
+3. Draft using confirmed preferences, documented anti-patterns, and the calibration pairs as anchors for cadence, transitions, and sentence shape (never their invented topics). Apply provisional preferences lightly and only where they clearly fit.
+4. Audit the draft silently against the input (nothing lost, invented, or strengthened) and against the voice profile (check for caricature, over-applied quirks, or residual chatbot framing). Revise internally.
+5. Return only the finished text unless the user asks for notes or alternatives.
 
 ## Preservation contract
 

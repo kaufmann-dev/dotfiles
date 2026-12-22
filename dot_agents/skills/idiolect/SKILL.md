@@ -92,7 +92,7 @@ Do not install or write the skill until the user explicitly confirms (and explic
    - `agents/openai.yaml`
 
    Include only user-approved items. Never include raw corpus text, review snippets, file paths, or segment IDs (`D001:B001`).
-2. Run the non-blocking privacy check against the compiled profile:
+2. Run the privacy check against the compiled profile:
 
    ```bash
    python3 {skill_path}/scripts/prepare_corpus.py check-leakage <install_root>/<skill-name>/references/voice-profile.md --index <tmp_dir>/leakage-index.json
