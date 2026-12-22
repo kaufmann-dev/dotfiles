@@ -113,8 +113,8 @@ Schema notes:
 
 - Codex uses TOML with `name`, `description`, and a multiline `developer_instructions` string.
 - OpenCode uses Markdown in `.opencode/agents/` with YAML frontmatter. Common fields include
-  `description`, `mode: subagent`, `model`, `temperature`, and `maxSteps`. Omit `model` to use the
-  invoking agent's model.
+  `description`, `mode: subagent`, `model`, and `steps`. Omit `model` to use the invoking agent's
+  model, and set `steps` only when the user wants a limit on iterations.
 - Antigravity uses Markdown in `.agents/agents/` with YAML frontmatter. Common fields include
   `name`, `description`, `model`, and `tools`. Omit `model` to inherit the invoking agent's model,
   and omit `tools` to inherit every tool; pin a list only when the exact tool names are known for
@@ -129,7 +129,7 @@ Codex `.codex/agents/svelte-file-editor.toml`:
 
 ```toml
 name = "svelte-file-editor"
-description = "Specialized Svelte 5 code editor. Use proactively when creating, editing, or reviewing Svelte files."
+description = "Specialized Svelte 5 code editor. Use for building or substantially reworking Svelte components, not for small edits."
 
 developer_instructions = """
 You are a Svelte 5 expert responsible for writing, editing, and validating Svelte components and modules.
@@ -142,10 +142,8 @@ OpenCode `.opencode/agents/svelte-file-editor.md`:
 
 ```md
 ---
-description: Specialized Svelte 5 code editor. Use proactively when creating, editing, or reviewing Svelte files.
+description: Specialized Svelte 5 code editor. Use for building or substantially reworking Svelte components, not for small edits.
 mode: subagent
-temperature: 1
-maxSteps: 30
 ---
 
 You are a Svelte 5 expert responsible for writing, editing, and validating Svelte components and modules.
@@ -158,7 +156,7 @@ Antigravity `.agents/agents/svelte-file-editor.md`:
 ```md
 ---
 name: svelte-file-editor
-description: Specialized Svelte 5 code editor. Use proactively when creating, editing, or reviewing Svelte files.
+description: Specialized Svelte 5 code editor. Use for building or substantially reworking Svelte components, not for small edits.
 ---
 
 You are a Svelte 5 expert responsible for writing, editing, and validating Svelte components and modules.
@@ -171,7 +169,7 @@ Claude Code `.claude/agents/svelte-file-editor.md`:
 ```md
 ---
 name: svelte-file-editor
-description: Specialized Svelte 5 code editor. Use proactively when creating, editing, or reviewing Svelte files.
+description: Specialized Svelte 5 code editor. Use for building or substantially reworking Svelte components, not for small edits.
 model: inherit
 ---
 
