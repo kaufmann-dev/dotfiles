@@ -1,0 +1,7 @@
+interface:
+  display_name: "Write like David"
+  short_description: "Rewrite or draft text in David's documented voice"
+  default_prompt: "Use $write-like-david to rewrite this text in my documented voice."
+
+policy:
+  allow_implicit_invocation: false

@@ -89,5 +89,6 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `ui-cleanup`           | Clean up duplicated and inconsistent frontend UI when explicitly requested                    | No          |
 | `ui-design-principles` | Apply accessible UI guardrails and scoped greenfield visual defaults                          | Yes         |
 | `vps-access`           | Grant the agent temporary, auto-expiring SSH access to a VPS without exposing the private key | Yes         |
+| `write-like-david`     | Draft or rewrite German text in David's documented writing voice                              | No          |
 
 [agents-md]: AGENTS.md
