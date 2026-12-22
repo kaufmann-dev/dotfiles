@@ -23,6 +23,7 @@ Apply these only within the scope above:
 - **Soft monochrome base:**
   - Light mode: `#ffffff` for the main background, not cream or off-white, with slightly cool near-black text (`oklch(0.21 0.006 265)`).
   - Dark mode: a soft near-black background (`oklch(0.165 0.006 265)`) instead of pure `#000000`, off-white text (`oklch(0.94 0.004 265)`) instead of pure `#ffffff`, and slightly lighter raised surfaces such as popovers (`oklch(0.215 0.007 265)`).
+  - Borders and muted grays: derive them from the same cool neutral scale (hue `265`).
 - **Functional color:** add color only when it helps users tell apart hierarchy, categories, states, actions, or groups. Otherwise stay monochrome.
 - **Purposeful elements:** omit elements and copy that are purely decorative or add no useful information or action. Avoid eyebrow headings, italic accent words in headlines, numbered section labels such as "01/02/03", monospace labels for non-code text, nonessential disclaimers, meaningless taglines, and stacks of buzzwords. Keep disclosures and guidance required for safe, correct, accessible, or lawful use.
 - **Functional motion only:** make hover, focus, pressed, page, and view changes immediate. Do not add transitions, parallax, auto-moving content, or decorative animation. Restrained motion is fine where it clearly shows an active process, such as a loading spinner or progress indicator; prefer a static indicator when motion adds nothing. Give animated indicators an accessible name and respect reduced-motion preferences.
@@ -31,7 +32,8 @@ Apply these only within the scope above:
 
 ## Accessibility
 
-- **Keyboard:** use native interactive elements whenever possible. Every control is reachable by keyboard, has a visible focus indicator, and supports its standard keys: Enter activates links, Enter and Space activate buttons. Keep focus order aligned with DOM order unless the interface has a deliberate, accessible alternative.
+- **Keyboard:** use native interactive elements whenever possible, and native elements or proven accessible primitives for dialogs, menus, and popovers. Every control is reachable by keyboard, has a visible focus indicator, and supports its standard keys: Enter activates links, Enter and Space activate buttons. Keep focus order aligned with DOM order unless the interface has a deliberate, accessible alternative.
+- **Labels:** give form inputs visible labels rather than relying on placeholders alone.
 - **Input methods:** offer a click, tap, or keyboard path for everything available on hover or through gestures that need precision or several pointers. Hover may enhance an interaction, and purely decorative hover effects need no equivalent.
 - **Color:** never let color carry meaning alone. Pair it with text, an icon, shape, pattern, or accessible name.
 - **Contrast:** target WCAG AA: 4.5:1 for normal text and 3:1 for large text. Visual information needed to identify controls, states, or meaningful icons needs 3:1; decorative elements and redundant boundaries do not.
