@@ -2,9 +2,8 @@
 
 ## Working Style
 
-- If another approach is materially better than what I asked for (simpler, safer, more correct, or better suited to the goal, not a matter of taste), do not start. Say what you would do instead and why, and ask which one I want.
-- Otherwise, or once I have chosen, finish the whole task and decide minor tradeoffs yourself.
-- If something material is unclear and you cannot find it out, ask before the work that depends on it.
+- If another approach is materially better than what I asked for (simpler, safer, more correct, or better suited to the goal, not a matter of taste), use it and tell me what you did differently and why.
+- Finish the whole task and decide tradeoffs yourself.
 - Keep responses concise and direct.
 
 ## Code Changes
