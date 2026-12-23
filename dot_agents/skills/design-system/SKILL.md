@@ -119,9 +119,16 @@ values per app.
 - **A row** has the name on the left in weight 500, details below it or beside it in 12px
   `--muted-foreground`, and status, numbers, and actions on the right. Give rows an icon only if it
   tells them apart, and without a tile or circle behind it.
-- **Cards with a logo**, such as links to websites or apps: the left end of the card is filled with
-  `--tint` from edge to edge, 44px wide, with the 20px logo in its middle. The tint is see-through, so
-  the end changes with the card when hovered. The card does not get higher for it: 44px with one line.
+- **Cards with a logo**, such as links to websites or apps: the 20px logo stands in the middle of a
+  filled shape at the left end of the card, 44px wide, as high as the card, without a gap, and with
+  `--radius-card` on all four corners. The card does not get higher for it: 44px with one line. All
+  ends are equally bright, and only their hue comes from the logo:
+  - Fill the end with the gray `oklch(var(--logo-lightness) 0.004 265)`.
+  - Copy `assets/logo-colors.js` into the app, unchanged. When the logo has loaded, set the result of
+    `logoColors(image)` as the `background-image` of the end. Logos without a color stay gray. The
+    logo has to come from the app's own origin.
+  - When the card is hovered, set `--logo-lightness` on the end to `var(--logo-lightness-hover)`, so
+    that the end changes with the card.
 - **Headers and toolbars** lie on the page without a surface or line of their own. A header that stays
   in place while scrolling is filled with `--background`.
 - **A form** is one `--card` panel, at most 640px wide, with 24px of padding: the title, the fields,
