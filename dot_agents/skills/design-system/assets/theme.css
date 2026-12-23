@@ -40,9 +40,9 @@
   --primary-foreground: #ffffff;
 
   /* States */
-  --destructive: #c22826;
+  --destructive: #d00016;
   --destructive-foreground: #ffffff;
-  --success: #2a7130;
+  --success: #037434;
   --warning: #8a5a00;
   --info: #2b5fc7;
 
@@ -87,9 +87,9 @@
   --primary: #3186ff;
   --primary-foreground: #0d0e11;
 
-  --destructive: #f97676;
+  --destructive: #ff5352;
   --destructive-foreground: #0d0e11;
-  --success: #8ccf7e;
+  --success: #02c55c;
   --warning: #f0c05a;
   --info: #7aa2f7;
 
