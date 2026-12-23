@@ -73,9 +73,6 @@ in order. Then start.
 - Existing user data and deployment configuration must keep working.
 - Add a missing feature only when the project's purpose clearly calls for it. List other ideas in
   the report instead of building them.
-- Improve a deliberate look on its own terms, documented or not, and replace one that is only stock
-  styling. The result should look carefully designed for this product, not merely tidied.
-- Bring `README.md` and the agent instructions up to date.
 - Commit each coherent change separately so that the user can review or revert it alone. This
   replaces the single commit at the end. Do not push or deploy.
 
