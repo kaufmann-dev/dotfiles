@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Give an app the user's personal design system, a flat, soft look of filled, rounded shapes in gray with one accent color, in whatever framework or library it uses. Use when the user explicitly asks for it, or when changing the interface of a project that already uses it, which its copied theme.css shows. Never apply it to other projects.
+description: Give an app the user's personal design system, a flat, soft look of filled, rounded shapes in gray with one accent color from a fixed set, in whatever framework or library it uses. Use when the user explicitly asks for it, or when changing the interface of a project that already uses it, which its copied theme.css shows. Never apply it to other projects.
 ---
 
 # Design System
@@ -8,8 +8,8 @@ description: Give an app the user's personal design system, a flat, soft look of
 The user's own look, shared by many of their apps. The files in `assets/` hold its values. This
 document says how to use them and how to bring them into an app.
 
-If the app has a look of its own, replace it, but keep the logo and use the brand's main color as the
-accent.
+If the app has a look of its own, replace it, but keep the logo and pick the accent closest to the
+brand's main color.
 
 ## Apply it to an app
 
@@ -19,7 +19,8 @@ accent.
    Tailwind CSS 4, also copy `assets/theme.tailwind.css`. If the app has them already, replace them
    with the current versions.
 3. **Connect it** as described for the app's stack below.
-4. **Set the accent** only if the app should not have the default blue. See [Accent](#accent).
+4. **Pick the accent** from the eight in the theme. See [Accent](#accent). If the app defines one of
+   its own, remove it.
 5. **Load the fonts** from the app itself, not from a font service: Inter and JetBrains Mono, for
    example from `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono`.
 6. **Rebuild every screen** according to the rules below. Keep the app's features and wording, but not
@@ -34,7 +35,7 @@ accent.
 
    ```markdown
    - The interface uses the `design-system` skill. `<path>/theme.css` is a copy from it: never edit
-     it here. The app's own accent is in `<path>`.
+     it here. The accent is `data-accent` on `<html>`, in `<path>`. Do not define other accents.
    ```
 
 When the project already uses the skill, a normal interface change needs only the rules below. Update
@@ -49,6 +50,9 @@ the copied files only when the user asks for the current version of the theme.
   do:
   - Buttons and toggles are lower than 40px and not fully round. The `outline` button goes away: use
     `secondary`, and add a `soft` one with `bg-primary-soft text-primary-soft-foreground`.
+  - Links, progress bars, and accent icons use `primary` instead of `primary-ink`, the hovered primary
+    button uses `bg-primary/90` instead of `bg-primary-strong`, and the thumb of a switch that is on
+    has another color than `primary-foreground`.
   - Inputs and selects are outlined instead of filled with `bg-input`.
   - Cards, dialogs, sheets, and drawers have a border, and the last three use `popover` instead of
     `card`. Overlays have their own color and blur instead of `bg-overlay backdrop-blur-overlay`.
@@ -78,25 +82,35 @@ with only one theme sets it in the markup.
 
 ### Accent
 
-Set an accent in the app's own stylesheet, after the theme. Always set both themes, because a value
-in `:root` alone would also replace the dark one:
+Every app has one of the eight accents in `theme.css`: `blue`, `teal`, `green`, `yellow`, `orange`,
+`pink`, `purple`, or `neutral`. Pick one, and set it in the markup, on the same element as the theme
+class:
 
-```css
-:root {
-  --primary: #7253ed;
-  --primary-foreground: #ffffff;
-}
-
-.dark,
-[data-theme="dark"] {
-  --primary: #a48bff;
-  --primary-foreground: #0d0e11;
-}
+```html
+<html data-accent="teal">
 ```
 
-The soft buttons, the focus ring, selection, and hovered links follow from it. `--primary` needs a
-contrast of 4.5:1 on `--background` and `--card`, and with `--primary-foreground`. Do not change other
-values per app.
+Never invent an accent, adjust one, or set `--primary`, `--brand-*`, or a gray in the app. Choose in
+this order:
+
+1. The one the user names, or the one already set in `data-accent`.
+2. The one closest to the app's logo or brand color. If that is black, white, or gray, `neutral`.
+3. The one that suits what the app is about. Do not fall back to blue out of habit, and avoid an accent
+   that looks like a state the app shows often: green, yellow, and orange in a status monitor, for
+   example.
+
+Tell the user which one you picked and why. Without `data-accent` the theme is neutral, which is a
+fallback and not a choice.
+
+The accent also tints the grays and sets the dark background. It comes in these versions:
+
+- **`--primary`** is a fill with something on it, which always has the color `--primary-foreground`:
+  the label and icon of a button, the check in a checkbox, the thumb of a switch. That color is light
+  or dark depending on the accent and the theme, so never write white, black, or `--background` there.
+- **`--primary-ink`** is the accent on the page itself: links, icons, focus, and progress. Never use
+  `--primary` for these, because yellow or teal cannot be read on white.
+- **`--primary-strong`** is `--primary` when hovered. Do not use opacity or a mix for that.
+- **`--primary-soft`** is a faint fill, with `--primary-soft-foreground` on it.
 
 ## Rules
 
@@ -123,7 +137,7 @@ values per app.
   filled shape at the left end of the card, 44px wide, as high as the card, without a gap, and with
   `--radius-card` on all four corners. The card does not get higher for it: 44px with one line. All
   ends are equally bright, and only their hue comes from the logo:
-  - Fill the end with the gray `oklch(var(--logo-lightness) 0.004 265)`.
+  - Fill the end with the gray `oklch(var(--logo-lightness) var(--brand-tint))`.
   - Copy `assets/logo-colors.js` into the app, unchanged. When the logo has loaded, set the result of
     `logoColors(image)` as the `background-image` of the end. Logos without a color stay gray. The
     logo has to come from the app's own origin.
@@ -146,7 +160,7 @@ values per app.
 
 ### Color
 
-- The interface is gray with one accent, `--primary`. It marks the main action and what you can
+- The interface is gray with one [accent](#accent). It marks the main action and what you can
   follow or have switched on: the primary button, links, focus, checked controls, progress, and the
   icons of things that open, such as folders. Its soft version, `--primary-soft`, fills the actions
   beside the main one, the open tab, and selected things. The accent never decorates, but if a screen
@@ -206,7 +220,8 @@ values per app.
 - **Fields:** filled with `--input`, or `--accent` in menus and other `--popover` layers, without a
   border and with a label above. An invalid one has a 1px `--destructive` border. No number arrows.
 - **Checkboxes, radio buttons, and switches:** when off, draw them with `--muted-foreground`, since
-  a gray fill is too faint to find them. When on, fill them with `--primary`.
+  a gray fill is too faint to find them. When on, fill them with `--primary`, and
+  draw the check, dot, or thumb in `--primary-foreground`.
 - **Toggles:** `--muted-foreground`, and when pressed `--foreground` on `--muted`.
 - **Tabs:** a row of labels without a shared line or box. The open one is filled with `--primary-soft`.
 - **Hover:** `--muted` for rows, cards that are links, and icon buttons, `--accent` for gray buttons,
