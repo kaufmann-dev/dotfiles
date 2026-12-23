@@ -74,6 +74,7 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `coolify`              | Configure and diagnose Coolify/Railpack deployments                                           | Yes         |
 | `datatable`            | Guide context-sensitive decisions for creating, changing, or reviewing data tables            | Yes         |
 | `design-md`            | Create and fix spec-compliant visual design documents from the implemented design system      | Yes         |
+| `design-system`        | Give an app my personal look, with one shared theme for any framework or component library    | Yes         |
 | `double-check`         | Find and fix what an earlier agent missed in an already good project, without redesigning it  | No          |
 | `favicon-theming`      | Make favicons and standalone SVG icons adapt to light and dark mode                           | Yes         |
 | `harness-guides`       | Add project-scoped MCP servers and subagents across agent harnesses                           | No          |
@@ -84,10 +85,10 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `oidc-auth`            | Add OpenID Connect authentication, replacing any local authentication                         | No          |
 | `readme-md`            | Create and fix short, scannable READMEs; move technical detail to AGENTS.md or cut it         | Yes         |
 | `revisit`              | Rework a project built by a weaker model to the standard of the current one                   | No          |
-| `scaffold-web`         | Create a new web app with UI defaults, OIDC auth, compliance links, Coolify, and docs         | No          |
+| `scaffold-web`         | Create a new web app with my design system, OIDC auth, compliance links, Coolify, and docs    | No          |
 | `synthetic-student`    | Simulate student quiz attempts as an HTML report with a play-along timer and key corrections  | No          |
 | `ui-cleanup`           | Clean up duplicated and inconsistent frontend UI when explicitly requested                    | No          |
-| `ui-design-principles` | Apply accessible UI guardrails and scoped greenfield visual defaults                          | Yes         |
+| `ui-design-principles` | Apply UI guardrails to any app, whatever its look, and preserve the design it has             | Yes         |
 | `vps-access`           | Grant the agent temporary, auto-expiring SSH access to a VPS without exposing the private key | Yes         |
 | `write-like-david`     | Draft or rewrite German text in David's documented writing voice                              | No          |
 

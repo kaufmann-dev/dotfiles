@@ -1,7 +1,7 @@
 interface:
   display_name: "UI Design Principles"
-  short_description: "Apply UI guardrails and greenfield defaults"
-  default_prompt: "Use $ui-design-principles to build or review this interface while preserving established themes."
+  short_description: "Design guardrails for any app, whatever its look"
+  default_prompt: "Use $ui-design-principles to build or review this interface while preserving its established look."
 
 policy:
   allow_implicit_invocation: true

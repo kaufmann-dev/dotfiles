@@ -1,0 +1,7 @@
+interface:
+  display_name: "Design System"
+  short_description: "Apply my personal look to an app in any stack"
+  default_prompt: "Use $design-system to give this app my design system."
+
+policy:
+  allow_implicit_invocation: true

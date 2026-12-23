@@ -1,6 +1,6 @@
 ---
 name: scaffold-web
-description: Create a new web application and set it up with the standard project conventions by coordinating the ui-design-principles, oidc-auth, compliance-links, coolify, readme-md, and agents-md skills. Use only when the user explicitly invokes this skill.
+description: Create a new web application and set it up with the standard project conventions by coordinating the ui-design-principles, design-system, oidc-auth, compliance-links, coolify, readme-md, and agents-md skills. Use only when the user explicitly invokes this skill.
 ---
 
 # Scaffold Web
@@ -26,18 +26,18 @@ Before changing files, collect the following from the request, asking once for a
 - Otherwise, if the user names SvelteKit or names no stack, create the project from the SvelteKit
   template, with `<dir>` as the new project directory:
   `curl -fsSL https://raw.githubusercontent.com/kaufmann-dev/sveltekit-template/main/create.sh | bash -s -- <dir>`.
-  Then follow the generated `AGENTS.md`, and treat the template's theme as the defined visual
-  system.
+  Then follow the generated `AGENTS.md`.
 - If the user names a different stack, use it. Scaffold with the stack's official generator,
   non-interactively, using current stable versions.
 - Initialize a Git repository if the directory is not already one.
 
 ## 3. Build the Application
 
+- Run `design-system` first, so that every screen is built with it. Skip it only if the user asks for
+  another look or the project in the working directory already has a deliberate one. The stock theme
+  of a generator, component library, or the SvelteKit template is not one.
 - Implement the requested functionality following `ui-design-principles`.
-- Remove generator demo pages, sample assets, and boilerplate styles. Generator starter styling
-  is not an established visual system; apply the personal visual defaults unless the template
-  defines its own visual system.
+- Remove generator demo pages, sample assets, and boilerplate styles.
 - Add proper error pages using the stack's native mechanism: at minimum a not-found (404) page and
   a generic server-error (500) page, plus a forbidden (403) page when access is restricted. Each
   uses the application's layout and visual style, explains the problem in plain language, links
