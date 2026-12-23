@@ -127,8 +127,7 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
   right edge.
 - **On phones** the buttons above a list share one row over the full width, with short labels. A row
   keeps its name, one line of details, and its actions, and all rows have the same height: leave out
-  text that would be cut off after a few words. Test with a touch pointer, because controls are larger
-  there.
+  text that would be cut off after a few words.
 - **Sign-in and error pages** have no card: a 320px column in the middle of the page, aligned left,
   with the logo, the title, and one primary button over the full width.
 
@@ -141,7 +140,7 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
 - Next to state colors, such as green and red icons on cards, the accent would look like another state.
   Links there are `--muted-foreground` and turn to `--foreground` when hovered.
 - `--success`, `--warning`, `--destructive`, and `--info` show a state, and `--chart-*` tell data
-  series apart. Always add text or an icon.
+  series apart.
 - `--accent` and `--muted` are gray surfaces, as in shadcn, not the accent color.
 - Take every color from a variable. If the app needs another one, define it in the app's stylesheet
   for both themes. Tags of a category take any hue: `oklch(var(--tag-tone) 290)` with the text in
@@ -206,7 +205,6 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
   progress indicators move.
 - Leave out decoration and filler: ornamental images, taglines, badges without information, and
   text that repeats what the screen already shows.
-- Give the header the same width as the content below it. Apps that fill the window are the exception.
 
 ## Change the design system itself
 

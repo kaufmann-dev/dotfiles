@@ -28,7 +28,7 @@ Follow the look the project already has. Give a new app a simple look that fits 
 - **Input methods:** offer a click, tap, or keyboard path for everything available on hover or through gestures that need precision or several pointers. Hover may enhance an interaction, and purely decorative hover effects need no equivalent.
 - **Color:** never let color carry meaning alone. Pair it with text, an icon, shape, pattern, or accessible name.
 - **Contrast:** target WCAG AA: 4.5:1 for normal text and 3:1 for large text. Visual information needed to identify controls, states, or meaningful icons needs 3:1; decorative elements and redundant boundaries do not.
-- **Target size:** favor around 44px for touch-first interfaces. Dense pointer-first interfaces may use smaller visible controls when targets are at least 24px, adequately spaced, and comfortable to use. Keep destructive actions away from likely confirmation actions.
+- **Target size:** favor around 44px for touch-first interfaces. Dense pointer-first interfaces may use smaller visible controls when targets are at least 24px, adequately spaced, and comfortable to use. Keep destructive actions away from likely confirmation actions. Test phone layouts with a touch pointer, because controls are often larger there.
 
 ## Responsive behavior
 
