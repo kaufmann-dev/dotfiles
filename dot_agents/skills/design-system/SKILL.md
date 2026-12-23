@@ -100,25 +100,30 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
 
 ### Layout
 
+- **Never frame a group.** Items stand directly on the page below their heading, without a shared
+  border or background around them. There are two ways to set them apart:
+  - **Cards**, if every item is a thing of its own, as on a dashboard: each has a `--card` background, a
+    border, and 12px of space to the next, or 8px in a single column. Every section uses the same
+    columns, so that the edges line up.
+  - **A plain list**, if the items are read one after the other, as in a sidebar or a list of projects
+    on a homepage: no borders, backgrounds, or lines, only space. In a navigation, the hovered or open
+    entry is a filled shape.
+
+  Only tables and lists that scroll by themselves, such as the files in a dialog, have a frame.
 - **Few lines:** separate things with space first, then with a surface, and with a line only if neither
-  is enough. Lines belong around a panel, between its header, body, and footer, and in tables. Rows of
-  lists, navigation, sidebars, and menus have none between them.
-- **Repeated items share one panel** with a border. Do not give every item its own card. The rows lie
-  6px inside the panel and are rounded, so that the hovered or open one shows as a filled shape. On
-  wide pages the panel may have two or three columns, the same in every section. Leave more space
-  between items that have three or more lines of text.
+  is enough. Besides cards, lines belong between the header, body, and footer of a panel, and in tables.
 - **A row** has the name on the left in weight 500, details below it or beside it in 12px
   `--muted-foreground`, and status, numbers, and actions on the right. With one line of text it is 40px
   high. Give rows an icon only if it tells them apart.
-- **Panels stand out from the page, and what you type into is set into them.** Forms, lists, and bars
-  such as headers, toolbars, and sidebars are `--card` on `--background`. The fields, code, and drop
-  areas in them are `--background` again.
+- **Panels stand out from the page, and what you type into is set into them.** Forms, and bars such as
+  headers, toolbars, and sidebars, are `--card` on `--background`. The fields, code, and drop areas in
+  them are `--background` again.
 - **A form** is one panel, at most 640px wide: the title above a line, the fields, and the buttons
   below another line on the right, with the primary one last. **Dialogs** are built the same way, and
   only their middle part scrolls. On phones they fill the screen.
-- **A card of its own** is only for something that stands alone. Do not put a card inside a card.
+- Do not put a card inside a card.
 - **Spacing is the same everywhere:** 12px or 16px inside rows and panels, 8px between a heading and
-  its frame and between controls, and 24px to 32px between sections. All sections share their left and
+  its content and between controls, and 24px to 32px between sections. All sections share their left and
   right edge.
 - **Sign-in and error pages** have no card: a 320px column in the middle of the page, aligned left,
   with the logo, the title, and one primary button over the full width.
@@ -175,8 +180,8 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
   `--input` is too faint to find them. When on, fill them with `--primary`.
 - **Pressed toggles:** the icon in `--primary`, or the text in `--foreground`, on `--muted`.
 - **Tabs:** labels on a shared line, the open one in `--foreground` above a 2px `--primary` line.
-- **Hover:** `--muted` for rows and buttons, and `--accent` for buttons on a hovered row and in menus
-  and other `--popover` layers.
+- **Hover:** `--muted` for rows, cards that are links, and buttons, and `--accent` for buttons on a
+  hovered row and in menus and other `--popover` layers.
 - **Open entry of a navigation:** `--muted`, with its name in weight 600. **Selected items:**
   `--selected`, plus a check or weight.
 - **Focus:** a 2px `--ring` outline, inside the edge on rows and with a gap of 2px on filled buttons. If
