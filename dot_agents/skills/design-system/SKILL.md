@@ -137,7 +137,8 @@ The accent also tints the grays and sets the dark background. It comes in these 
   filled shape at the left end of the card, 44px wide, as high as the card, without a gap, and with
   `--radius-card` on all four corners. The card does not get higher for it: 44px with one line. All
   ends are equally bright, and only their hue comes from the logo:
-  - Fill the end with the gray `oklch(var(--logo-lightness) var(--brand-tint))`.
+  - Fill the end with the gray
+    `oklch(from var(--primary) var(--logo-lightness) calc(c * 0.04) h)`.
   - Copy `assets/logo-colors.js` into the app, unchanged. When the logo has loaded, set the result of
     `logoColors(image)` as the `background-image` of the end. Logos without a color stay gray. The
     logo has to come from the app's own origin.

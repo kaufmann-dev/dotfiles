@@ -7,113 +7,73 @@
  */
 
 /*
- * The accents. Each has a color for both themes, with its text color, a hovered version (strong), and
- * a version that is readable on the page itself (ink). The dark background and the chroma and hue of
- * all grays (tint) go with it.
+ * The accents. Each has a color and the color of the text on it for both themes, and the dark
+ * background. Everything else is calculated from these.
  */
-:root,
+:root:not([data-accent]),
 [data-accent="neutral"] {
   --brand-light: #191919;
   --brand-light-text: #ffffff;
-  --brand-light-strong: #424242;
-  --brand-light-ink: #191919;
   --brand-dark: #f4f4f4;
   --brand-dark-text: #0e0e0e;
-  --brand-dark-strong: #cfcfcf;
-  --brand-dark-ink: #f4f4f4;
   --brand-bg: #0e0e0e;
-  --brand-tint: 0 0;
+  --brand-hover: #808080; /* black and white have no room to get darker or lighter */
 }
 
 [data-accent="blue"] {
   --brand-light: #0376d9;
   --brand-light-text: #ffffff;
-  --brand-light-strong: #025eae;
-  --brand-light-ink: #0168c1;
   --brand-dark: #2191ff;
   --brand-dark-text: #0c0e11;
-  --brand-dark-strong: #59adff;
-  --brand-dark-ink: #2191ff;
   --brand-bg: #0c0e11;
-  --brand-tint: 0.007 258;
 }
 
 [data-accent="teal"] {
   --brand-light: #00cce6;
   --brand-light-text: #0b0f10;
-  --brand-light-strong: #00b1c8;
-  --brand-light-ink: #047382;
   --brand-dark: #04daf4;
   --brand-dark-text: #0b0f10;
-  --brand-dark-strong: #43e3f7;
-  --brand-dark-ink: #04daf4;
   --brand-bg: #0b0f10;
-  --brand-tint: 0.007 215;
 }
 
 [data-accent="green"] {
   --brand-light: #05bd3b;
   --brand-light-text: #0c0f0c;
-  --brand-light-strong: #04a433;
-  --brand-light-ink: #007922;
   --brand-dark: #0acc48;
   --brand-dark-text: #0c0f0c;
-  --brand-dark-strong: #47d976;
-  --brand-dark-ink: #0acc48;
   --brand-bg: #0c0f0c;
-  --brand-tint: 0.008 145;
 }
 
 [data-accent="yellow"] {
   --brand-light: #f6c903;
   --brand-light-text: #0f0e0b;
-  --brand-light-strong: #d6af03;
-  --brand-light-ink: #7d6500;
   --brand-dark: #f7c900;
   --brand-dark-text: #0f0e0b;
-  --brand-dark-strong: #f9d740;
-  --brand-dark-ink: #f7c900;
   --brand-bg: #0f0e0b;
-  --brand-tint: 0.006 92;
 }
 
 [data-accent="orange"] {
   --brand-light: #f86c00;
   --brand-light-text: #110d0b;
-  --brand-light-strong: #d85e00;
-  --brand-light-ink: #ae4900;
   --brand-dark: #ff7100;
   --brand-dark-text: #110d0b;
-  --brand-dark-strong: #ff9440;
-  --brand-dark-ink: #ff7100;
   --brand-bg: #110d0b;
-  --brand-tint: 0.008 48;
 }
 
 [data-accent="pink"] {
   --brand-light: #dc0082;
   --brand-light-text: #ffffff;
-  --brand-light-strong: #b00068;
-  --brand-light-ink: #c90176;
   --brand-dark: #f50091;
   --brand-dark-text: #100d0e;
-  --brand-dark-strong: #f840ad;
-  --brand-dark-ink: #ff409f;
   --brand-bg: #100d0e;
-  --brand-tint: 0.005 356;
 }
 
 [data-accent="purple"] {
   --brand-light: #7700c7;
   --brand-light-text: #ffffff;
-  --brand-light-strong: #5f009f;
-  --brand-light-ink: #7700c7;
   --brand-dark: #9817fe;
   --brand-dark-text: #ffffff;
-  --brand-dark-strong: #8114d8;
-  --brand-dark-ink: #ae6eff;
   --brand-bg: #0e0d10;
-  --brand-tint: 0.006 301;
 }
 
 :root,
@@ -123,35 +83,34 @@
 
   /* Surfaces, each with its text color. The grays take their tint from the accent. */
   --background: #ffffff;
-  --foreground: oklch(0.209 var(--brand-tint));
-  --card: oklch(0.967 var(--brand-tint));
-  --card-foreground: oklch(0.209 var(--brand-tint));
+  --foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --card: oklch(from var(--primary) 0.967 calc(c * 0.04) h);
+  --card-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
   --popover: #ffffff;
-  --popover-foreground: oklch(0.209 var(--brand-tint));
-  --secondary: oklch(0.937 var(--brand-tint));
-  --secondary-foreground: oklch(0.209 var(--brand-tint));
-  --muted: oklch(0.937 var(--brand-tint));
-  --muted-foreground: oklch(0.485 var(--brand-tint));
-  --accent: oklch(0.903 var(--brand-tint)); /* one step stronger than --muted, such as when hovered */
-  --accent-foreground: oklch(0.209 var(--brand-tint));
-  --sidebar: oklch(0.967 var(--brand-tint));
-  --sidebar-foreground: oklch(0.209 var(--brand-tint));
-  --sidebar-accent: oklch(0.903 var(--brand-tint));
-  --sidebar-accent-foreground: oklch(0.209 var(--brand-tint));
+  --popover-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --secondary: oklch(from var(--primary) 0.937 calc(c * 0.04) h);
+  --secondary-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --muted: oklch(from var(--primary) 0.937 calc(c * 0.04) h);
+  --muted-foreground: oklch(from var(--primary) 0.485 calc(c * 0.04) h);
+  --accent: oklch(from var(--primary) 0.903 calc(c * 0.04) h); /* one step stronger than --muted, such as when hovered */
+  --accent-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --sidebar: oklch(from var(--primary) 0.967 calc(c * 0.04) h);
+  --sidebar-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
+  --sidebar-accent: oklch(from var(--primary) 0.903 calc(c * 0.04) h);
+  --sidebar-accent-foreground: oklch(from var(--primary) 0.209 calc(c * 0.04) h);
   --overlay: rgb(23 24 27 / 40%);
-  --input: oklch(0.937 var(--brand-tint)); /* the fill of fields */
+  --input: oklch(from var(--primary) 0.937 calc(c * 0.04) h); /* the fill of fields */
 
   /* Lines */
-  --border: oklch(0.891 var(--brand-tint));
-  --sidebar-border: oklch(0.891 var(--brand-tint));
+  --border: oklch(from var(--primary) 0.891 calc(c * 0.04) h);
+  --sidebar-border: oklch(from var(--primary) 0.891 calc(c * 0.04) h);
 
   /* The accent color. --primary is a fill that carries --primary-foreground, which is light or dark
      depending on the accent. --primary-ink is the accent on the page itself, as text, icon, or line.
      The soft one fills buttons beside the main one, and selected things. */
   --primary: var(--brand-light);
   --primary-foreground: var(--brand-light-text);
-  --primary-strong: var(--brand-light-strong); /* when hovered */
-  --primary-ink: var(--brand-light-ink);
+  --primary-ink: oklch(from var(--primary) min(l, 0.5) calc(c * min(1, 0.5 / l)) h);
   --primary-soft: color-mix(in oklab, var(--primary) 15%, var(--background));
   --primary-soft-foreground: color-mix(in oklab, var(--primary-ink) 75%, var(--foreground));
 
@@ -184,31 +143,30 @@
   color-scheme: dark;
 
   --background: var(--brand-bg);
-  --foreground: oklch(0.94 var(--brand-tint));
-  --card: oklch(0.222 var(--brand-tint));
-  --card-foreground: oklch(0.94 var(--brand-tint));
-  --popover: oklch(0.273 var(--brand-tint));
-  --popover-foreground: oklch(0.94 var(--brand-tint));
-  --secondary: oklch(0.273 var(--brand-tint));
-  --secondary-foreground: oklch(0.94 var(--brand-tint));
-  --muted: oklch(0.273 var(--brand-tint));
-  --muted-foreground: oklch(0.721 var(--brand-tint));
-  --accent: oklch(0.324 var(--brand-tint));
-  --accent-foreground: oklch(0.94 var(--brand-tint));
-  --sidebar: oklch(0.222 var(--brand-tint));
-  --sidebar-foreground: oklch(0.94 var(--brand-tint));
-  --sidebar-accent: oklch(0.324 var(--brand-tint));
-  --sidebar-accent-foreground: oklch(0.94 var(--brand-tint));
+  --foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --card: oklch(from var(--primary) 0.222 calc(c * 0.04) h);
+  --card-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --popover: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
+  --popover-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --secondary: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
+  --secondary-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --muted: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
+  --muted-foreground: oklch(from var(--primary) 0.721 calc(c * 0.04) h);
+  --accent: oklch(from var(--primary) 0.324 calc(c * 0.04) h);
+  --accent-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --sidebar: oklch(from var(--primary) 0.222 calc(c * 0.04) h);
+  --sidebar-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
+  --sidebar-accent: oklch(from var(--primary) 0.324 calc(c * 0.04) h);
+  --sidebar-accent-foreground: oklch(from var(--primary) 0.94 calc(c * 0.04) h);
   --overlay: rgb(0 0 0 / 64%);
-  --input: oklch(0.273 var(--brand-tint));
+  --input: oklch(from var(--primary) 0.273 calc(c * 0.04) h);
 
-  --border: oklch(0.359 var(--brand-tint));
-  --sidebar-border: oklch(0.359 var(--brand-tint));
+  --border: oklch(from var(--primary) 0.359 calc(c * 0.04) h);
+  --sidebar-border: oklch(from var(--primary) 0.359 calc(c * 0.04) h);
 
   --primary: var(--brand-dark);
   --primary-foreground: var(--brand-dark-text);
-  --primary-strong: var(--brand-dark-strong); /* when hovered */
-  --primary-ink: var(--brand-dark-ink);
+  --primary-ink: oklch(from var(--primary) max(l, 0.7) calc(c * min(1, 0.3 / (1 - l))) h);
   --primary-soft: color-mix(in oklab, var(--primary) 26%, var(--background));
   --primary-soft-foreground: color-mix(in oklab, var(--primary-ink) 45%, var(--foreground));
 
@@ -237,6 +195,12 @@
 .light,
 .dark,
 [data-theme] {
+  /* When hovered, the accent moves away from its text color: to black under white text, else to white. */
+  --primary-strong: color-mix(
+    in oklab,
+    var(--primary) 80%,
+    var(--brand-hover, oklch(from var(--primary-foreground) calc((0.5 - l) * 100) 0 0))
+  );
   --ring: var(--primary-ink);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
