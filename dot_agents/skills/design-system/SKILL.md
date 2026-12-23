@@ -19,7 +19,7 @@ accent.
    Tailwind CSS 4, also copy `assets/theme.tailwind.css`. If the app has them already, replace them
    with the current versions.
 3. **Connect it** as described for the app's stack below.
-4. **Set the accent** only if the app should not have the default teal. See [Accent](#accent).
+4. **Set the accent** only if the app should not have the default blue. See [Accent](#accent).
 5. **Load the fonts** from the app itself, not from a font service: Inter and JetBrains Mono, for
    example from `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono`.
 6. **Rebuild every screen** according to the rules below. Keep the app's features and wording, but not
@@ -125,6 +125,10 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
 - **Spacing is the same everywhere:** 12px or 16px inside rows and panels, 8px between a heading and
   its content and between controls, and 24px to 32px between sections. All sections share their left and
   right edge.
+- **On phones** the buttons above a list share one row over the full width, with short labels. A row
+  keeps its name, one line of details, and its actions, and all rows have the same height: leave out
+  text that would be cut off after a few words. Test with a touch pointer, because controls are larger
+  there.
 - **Sign-in and error pages** have no card: a 320px column in the middle of the page, aligned left,
   with the logo, the title, and one primary button over the full width.
 
@@ -132,8 +136,10 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
 
 - The interface is monochrome with one accent, `--primary`. It marks the main action and what you can
   follow or have switched on: the primary button, links, focus, selection, the open tab, checked
-  controls, pressed toggles, progress, and the icons of things that open, such as folders. It never
-  decorates, but if a screen shows none of it, check whether its links and active controls are marked.
+  controls, progress, and the icons of things that open, such as folders. It never decorates, but if a
+  screen shows none of it, check whether its links and active controls are marked.
+- Next to state colors, such as green and red icons on cards, the accent would look like another state.
+  Links there are `--muted-foreground` and turn to `--foreground` when hovered.
 - `--success`, `--warning`, `--destructive`, and `--info` show a state, and `--chart-*` tell data
   series apart. Always add text or an icon.
 - `--accent` and `--muted` are gray surfaces, as in shadcn, not the accent color.
@@ -172,13 +178,13 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
   least 16px, because iOS zooms in otherwise.
 - **Primary button:** `--primary` with `--primary-foreground`, weight 600, at most one per view.
   **Other buttons:** a 1px `--border`. **Icon buttons and icon toggles:** no border or background,
-  `--muted-foreground`.
+  `--muted-foreground`, and a short line between groups that do different things.
 - **Destructive button:** `--destructive` as the text color. Fill it only in the final confirmation.
   If every row has one, it is `--muted-foreground` until hovered.
 - **Fields:** `--background` with a 1px `--input` border and a label above. No number arrows.
 - **Checkboxes, radio buttons, and switches:** when off, draw them with `--muted-foreground`, since
   `--input` is too faint to find them. When on, fill them with `--primary`.
-- **Pressed toggles:** the icon in `--primary`, or the text in `--foreground`, on `--muted`.
+- **Toggles:** `--muted-foreground`, and when pressed `--foreground` on `--muted`.
 - **Tabs:** labels on a shared line, the open one in `--foreground` above a 2px `--primary` line.
 - **Hover:** `--muted` for rows, cards that are links, and buttons, and `--accent` for buttons on a
   hovered row and in menus and other `--popover` layers.
