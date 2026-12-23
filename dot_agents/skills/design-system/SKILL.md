@@ -140,7 +140,9 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
 - Next to state colors, such as green and red icons on cards, the accent would look like another state.
   Links there are `--muted-foreground` and turn to `--foreground` when hovered.
 - `--success`, `--warning`, `--destructive`, and `--info` show a state, and `--chart-*` tell data
-  series apart.
+  series apart. Every state has one hue for its text, icons, dots, and tags: green 160, amber 78, red
+  25, and blue 260, all about equally strong. Other colors of the app keep away from these hues, so
+  that a pink heart, for example, does not look like an error.
 - `--accent` and `--muted` are gray surfaces, as in shadcn, not the accent color.
 - Take every color from a variable. If the app needs another one, define it in the app's stylesheet
   for both themes. Tags of a category take any hue: `oklch(var(--tag-tone) 290)` with the text in
