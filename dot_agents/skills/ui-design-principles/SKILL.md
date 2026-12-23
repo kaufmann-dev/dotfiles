@@ -11,8 +11,8 @@ They apply to every app and prescribe no particular look. Explicit product, bran
 
 ## Find the look first
 
-- **The project's `AGENTS.md` says it uses the `design-system` skill:** load that skill too and take the look from it.
-- **The project has its own look:** follow it. Read its `DESIGN.md`, theme, tokens, and shared components before changing anything. A new page, feature, or component inside it is not a fresh start. Do not restyle, audit, or rewrite existing UI beyond the request.
+- **The project uses the `design-system` skill:** load that skill too and take the look from it. A stylesheet with the comment "Shared theme from the design-system skill" shows this, and so does a note in `AGENTS.md`. Search for the comment, because the note is often missing.
+- **The project has its own look:** follow it. Most projects do not describe it anywhere, so a missing `DESIGN.md` does not mean that there is none. Read it from the code: theme and tokens, shared components, and a few finished screens, preferably running. Where a `DESIGN.md` exists, use it too, but trust the code where they differ. A new page, feature, or component inside the project is not a fresh start. Do not restyle, audit, or rewrite existing UI beyond the request.
 - **A new app without a look:** choose one that fits its purpose and users, as described below. Use `design-system` only when the user asks for it. Untouched styling from a generator or component library is not a chosen look.
 
 ## Choose a look for a new app
@@ -20,7 +20,7 @@ They apply to every app and prescribe no particular look. Explicit product, bran
 - Decide from the product: what people do in it, how often, on which devices, and what should stand out. A tool used all day needs calm and density; a page that introduces something needs a clear message and room.
 - Define a small set of values before building screens, and use nothing else: text and surface colors, one accent, state colors, a type scale, spacing steps, and a corner radius. Cover light and dark if the app has both.
 - Pick one or two distinct ideas, such as a typeface, a color, or a layout, and keep the rest quiet. Avoid the generic look that comes from defaults: gradient headlines, a grid of identical cards with icons, glass effects, and decorative badges.
-- Record the choice where the project keeps its rules, so that later work follows it.
+- Keep the choice in the code, as named tokens and shared components, so that later work follows it.
 
 ## Hierarchy and consistency
 

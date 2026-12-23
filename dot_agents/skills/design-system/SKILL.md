@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Give an app the user's personal design system, a flat monochrome look with one accent color, in whatever framework or library it uses. Use when the user explicitly asks for it, or when changing the interface of a project whose AGENTS.md says it uses the design-system skill. Never apply it to other projects.
+description: Give an app the user's personal design system, a flat monochrome look with one accent color, in whatever framework or library it uses. Use when the user explicitly asks for it, or when changing the interface of a project that already uses it, which its copied theme.css or its AGENTS.md shows. Never apply it to other projects.
 ---
 
 # Design System
@@ -13,10 +13,12 @@ behavior, and states.
 
 ## When it applies
 
-- The user asked for it, or the project's `AGENTS.md` says that it uses this skill. Otherwise stop:
-  the app has a look of its own or none that the user chose.
-- If the app has its own brand or `DESIGN.md` and the user asked for this skill anyway, the design
-  system replaces that look. Keep the logo, and use the brand's main color as the accent.
+- The user asked for it, or the project already uses it. Otherwise stop: the app has a look of its own
+  or none that the user chose.
+- A project uses it if one of its stylesheets starts with the comment "Shared theme from the
+  design-system skill", or if its `AGENTS.md` says so. The comment alone is enough.
+- If the app has a look of its own and the user asked for this skill anyway, the design system replaces
+  that look. Keep the logo, and use the brand's main color as the accent.
 
 ## Apply it to an app
 
@@ -34,8 +36,9 @@ behavior, and states.
    look remains.
 7. **Look at it** in a browser, in light and dark, at desktop and phone width. Check that hover,
    focus, and selection are visible on every surface.
-8. **Record it** in the project's `AGENTS.md`, and remove rules and a `DESIGN.md` that describe the
-   old look:
+8. **Update the project's instructions.** Remove rules and a `DESIGN.md` that describe the old look. If
+   there is an `AGENTS.md`, add this. Do not create one only for this, since the comment in `theme.css`
+   already marks the project:
 
    ```markdown
    - The interface uses the `design-system` skill. `<path>/theme.css` is a copy from it: never edit

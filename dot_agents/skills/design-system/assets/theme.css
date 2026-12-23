@@ -1,5 +1,6 @@
 /*
  * Shared theme from the design-system skill. Do not edit it in an app: the skill replaces this file.
+ * Keep this comment. It shows that the app uses the design system.
  * Put an app's own accent (--brand, --brand-foreground) in the app's stylesheet, loaded after it.
  *
  * The names follow shadcn. There, --accent and --muted are gray surfaces; the accent color is --brand.
