@@ -69,7 +69,6 @@ Infer these from evidence:
   its site serves other people, not just the owner.
 - Do not add badges, marketing claims, placeholder sections, exhaustive file trees, or
   contributing, support, security, or license sections without evidence.
-- If a Markdown table formatter is available in the agent environment, run it on every table.
 
 ## 5. Coolify Deployment (When Applicable)
 

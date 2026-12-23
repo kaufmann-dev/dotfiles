@@ -9,7 +9,6 @@ Clean up a frontend that was built quickly or iteratively. Consolidate duplicate
 
 ## Scope Guardrails
 
-- Use this skill only after explicit user invocation. If this skill was loaded without that, stop applying it and follow the ordinary task instructions.
 - Treat the task as cleanup, not a redesign or rewrite.
 - Preserve user-visible functionality, routes, data flow, labels, copy, accessibility semantics, public APIs, and event behavior unless a small structural change is required to centralize equivalent UI.
 - Use the codebase's existing design language. Do not replace the design system, create a new theme, or invent new token scales.

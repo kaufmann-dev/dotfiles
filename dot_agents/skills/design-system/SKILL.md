@@ -8,9 +8,8 @@ description: Give an app the user's personal design system, a flat monochrome lo
 The user's own look, shared by many of their apps. The files in `assets/` hold its values. This
 document says how to use them and how to bring them into an app.
 
-Use it only if the user asked for it or the project already has its `theme.css`. If the app has a look
-of its own and the user asked anyway, replace that look, but keep the logo and use the brand's main
-color as the accent.
+If the app has a look of its own, replace it, but keep the logo and use the brand's main color as the
+accent.
 
 ## Apply it to an app
 
@@ -28,8 +27,8 @@ color as the accent.
    look remains.
 7. **Look at it** in a browser, in light and dark, at desktop and phone width. Check that hover,
    focus, and selection are visible on every surface.
-8. **Update the project's instructions.** Remove rules and a `DESIGN.md` that describe the old look. If
-   there is an `AGENTS.md`, add:
+8. **Update the project's instructions.** Remove what describes the old look. If there is an
+   `AGENTS.md`, add:
 
    ```markdown
    - The interface uses the `design-system` skill. `<path>/theme.css` is a copy from it: never edit

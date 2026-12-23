@@ -31,8 +31,9 @@ stateless transport and tool rules still apply. `moodle-mcp` is the reference
 - Keep the token in memory only and send it only to the configured service. It never appears in
   URLs, logs, or results, and caches are keyed by its hash so users never share entries.
 - When the service rejects the token, return an `isError` result with the steps to renew it.
-- Document in `README.md` how to get and renew the token, the MCP URL, and the `Authorization: Bearer <token>` header. For a private project, give only the `/mcp` path,
-  not the host. Do not name or give commands for specific clients.
+- Document in `README.md` how to get and renew the token, the MCP URL, and the
+  `Authorization: Bearer <token>` header. For a private project, give only the `/mcp` path, not the
+  host. Do not name or give commands for specific clients.
 
 Never replace sign-in with one user's token stored on the server: anyone with the URL could then
 read that user's data.
@@ -226,6 +227,6 @@ third-party app or change production grants merely to test the implementation.
 With a pasted token, verify instead that missing and malformed tokens get HTTP 401, a rejected token
 returns the renewal steps, two tokens never share cached data, and no token reaches results or logs.
 
-Update `README.md` when new deployment or environment-variable settings
-apply. Report the endpoint, chosen permission model, connection/management UI location,
-verification, and any required deployment or identity-provider settings. Never print secret values.
+Update `README.md` when new deployment or environment-variable settings apply. Report the endpoint,
+chosen permission model, connection/management UI location, verification, and any required
+deployment or identity-provider settings. Never print secret values.
