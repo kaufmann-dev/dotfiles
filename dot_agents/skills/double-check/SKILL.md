@@ -12,6 +12,9 @@ Treat the features, structure, dependencies, look, and wording as decided. The q
 you would have built it, but whether something in it is wrong, unfinished, or useless. Finding little
 or nothing is a good result; never make changes just to have something to show.
 
+Work through to the end without stopping. Do not ask questions, wait for approval, or hand decisions
+back to the user: make the call yourself, and say in the report what you chose where it matters.
+
 ## 1. Get to know it
 
 - Read the documentation, agent instructions, and Git history to learn what the project is for and
@@ -69,16 +72,16 @@ Drop matters of taste and anything you would only have written differently.
 - Commit each fix or kind of cleanup separately so that the user can review or revert it alone. Do
   not push or deploy.
 
-Do not do these on your own. Put them in the report, with your recommendation, and continue with the
-rest:
+Fix every confirmed problem, including when that means replacing a dependency, changing the data
+model, or changing how something works or looks. Settle the unclear cases like this:
 
-- removing a feature, adding one, or noticeably changing how one works or looks;
-- replacing a dependency, the data model, or the architecture;
-- anything that risks existing data or breaks something outside the repository;
-- anything you cannot tell is needed or not.
-
-If the foundation itself turns out to be wrong, say so and suggest the `revisit` skill instead of
-starting a rewrite here.
+- Several fixes are possible: take the simplest one that fits the project.
+- You cannot tell whether something is needed: keep it.
+- A fix could lose existing data or break something outside the repository: do it in a way that
+  avoids this, such as an additive migration or a compatible interface. If there is none, leave it
+  and state the problem in the report.
+- Adding features, removing ones that are used, and rebuilding the foundation are not part of this
+  skill. If the foundation itself is wrong, say so in the report and name the `revisit` skill.
 
 ## 5. Check your own changes
 
@@ -92,6 +95,6 @@ Keep it short:
 - what you fixed, most important first, and what each problem meant for the user;
 - what you removed;
 - what you checked by running it, and what you could not check;
-- what you left for the user to decide.
+- confirmed problems you did not fix, and why. State them as facts, not as questions or offers.
 
 If you found nothing worth changing, say so plainly.
