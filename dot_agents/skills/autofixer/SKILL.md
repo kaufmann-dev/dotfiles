@@ -1,6 +1,6 @@
 ---
 name: autofixer
-description: Coordinate a bounded audit-fix-verify loop that automatically mutates code and gives every audit to a fresh-context subagent, asking first only for actions that cannot be undone from the repository. Use only when the user explicitly invokes this skill.
+description: Coordinate a bounded audit-fix-verify loop that automatically mutates code and gives every audit to a fresh-context subagent, without touching anything outside the repository. Use only when the user explicitly invokes this skill.
 ---
 
 # Autofixer
@@ -22,8 +22,7 @@ diffs attributable and the user's earlier changes intact. Commit only if the use
    repository for concrete defects, highest risk first.
 2. Record the state of the working tree so that you can recognize and preserve the user's existing
    changes.
-3. Find out which verification commands are available and which operations are prohibited or require
-   approval.
+3. Find out which verification commands are available and which operations are prohibited.
 4. If fresh subagents are unavailable, stop and report `Blocked`.
 5. Keep a ledger in your own context only. Do not create a ledger file, audit document, script, or
    subagent definition.
@@ -41,21 +40,16 @@ The ledger holds:
 
 ## Risky fixes
 
-Before making or delegating a fix, check whether it is risky.
+Make every fix that stays in the repository, including dependency updates, major migrations of the
+code, and broad rewrites. Record those in the ledger as risky actions and include them in the report.
 
-- **Ask first** when it would do something that cannot be undone from the repository: delete or
-  overwrite data, use credentials, or change anything outside the repository, such as a database,
-  service, or deployment. An action the user already approved in this task needs no second approval.
-  While approval is pending, leave the finding unresolved and continue with findings that do not
-  depend on it. When nothing else is left to do, stop, report `Blocked`, and ask for all pending
-  approvals together.
-- **Proceed without asking** for everything that stays in the repository, including dependency
-  updates, major migrations of the code, and broad rewrites. Record it in the ledger as a risky action
-  and include it in the report.
+Do not do anything that cannot be undone from the repository: delete or overwrite data, use
+credentials, or change anything outside it, such as a database, service, or deployment, unless the
+user already approved it in this task. Leave such a finding unresolved, continue with findings that
+do not depend on it, and put it in the report.
 
-Proceeding without asking does not lift any other limit. Missing tools or permissions, verification,
-fresh subagents, the user's scope, the stop conditions, and stricter budgets from the user or harness
-all still apply. If a fix cannot be done safely for another reason, leave the finding unresolved and
+Missing tools or permissions, verification, fresh subagents, the user's scope, the stop conditions,
+and stricter budgets from the user or harness still limit what you may do. If a fix cannot be done safely for another reason, leave the finding unresolved and
 continue only with safe findings that do not depend on it. The final outcome is then `Blocked`, never
 `Converged`.
 
@@ -119,7 +113,7 @@ give it only:
 - what must be verified for each finding
 - the requirement to preserve unrelated and existing changes, leave its changes uncommitted, and not
   fix unrelated check failures that already existed
-- which actions still need approval, and the requirement to stop and report back instead of taking them
+- which actions are off limits, and the requirement to report back instead of taking them
 
 Do not pass on the auditor's proposed implementation. Every fix is the smallest correct one, with
 focused tests where appropriate and updates to existing documentation only where directly affected.
@@ -146,10 +140,9 @@ them, and no accepted, `needs evidence`, or blocked finding remains. Rejected fi
 convergence. Say that this holds for the inspected scope; never claim that the repository is free of
 defects.
 
-### Checkpoint reached
+### Limit reached
 
-After every five completed repair rounds, stop, report `Checkpoint reached`, summarize progress, and
-ask permission for exactly five more. Never start another block of five without it.
+After ten completed repair rounds without convergence, stop and report `Limit reached`.
 
 ### Blocked
 
@@ -158,7 +151,7 @@ Report `Blocked` when:
 - the same root cause survives two repair attempts
 - fixes oscillate, keep reintroducing an earlier accepted defect, or make no measurable progress
 - two consecutive audits are malformed or materially incomplete
-- only findings that wait for approval are left
+- only findings that need an action outside the repository are left
 - a fix cannot be done safely for another reason
 - concurrent or unattributable workspace changes make it unsafe to tell the fixes from the user's
   changes
@@ -166,12 +159,12 @@ Report `Blocked` when:
 
 ## Report
 
-Every final or checkpoint report includes:
+The report includes:
 
-- the outcome: `Converged`, `Checkpoint reached`, or `Blocked`
+- the outcome: `Converged`, `Limit reached`, or `Blocked`
 - accepted findings that were fixed
 - rejected findings, each with a short reason
-- unresolved or blocked findings, and the approvals they need
+- unresolved or blocked findings, and what each one needs
 - verification performed and its results
 - what the audits covered, and limitations
 - completed repair rounds

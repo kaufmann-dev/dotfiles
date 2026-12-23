@@ -12,7 +12,7 @@ Clean up a frontend that was built quickly or iteratively. Consolidate duplicate
 - Use this skill only after explicit user invocation. If this skill was loaded without that, stop applying it and follow the ordinary task instructions.
 - Treat the task as cleanup, not a redesign or rewrite.
 - Preserve user-visible functionality, routes, data flow, labels, copy, accessibility semantics, public APIs, and event behavior unless a small structural change is required to centralize equivalent UI.
-- Use the codebase's existing design language. Do not replace the design system, create a new theme, or invent new token scales. Add a dependency only after the user approves it.
+- Use the codebase's existing design language. Do not replace the design system, create a new theme, or invent new token scales.
 - Keep changes surgical. Delete redundant code only after all relevant usages are migrated.
 
 ## Audit First
@@ -49,12 +49,3 @@ For large codebases, work in small batches and verify after each meaningful batc
 - For rendered UI changes in a runnable app, inspect affected screens with browser automation at desktop and mobile widths when visual verification is genuinely needed (reusing an existing dev server if one is already running). Capture screenshots when useful for comparison.
 - Review the diff for behavior changes, new dependencies, broad rewrites, unused code, and accidental design decisions.
 - In the final response, report the main audit themes, the consolidation work completed, verification performed, and any known residual risk.
-
-## Stop And Ask Before
-
-- Changing product direction, information architecture, content strategy, or brand identity.
-- Adding, removing, or reinterpreting user-facing functionality.
-- Replacing the styling system, component library, or theme architecture.
-- Adding dependencies or large generated assets.
-- Applying a broad restyle without an established source of truth in the codebase.
-- Deleting a component or style module whose ownership or active usage is unclear.

@@ -69,7 +69,7 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | Skill                  | Purpose                                                                                       | Auto-invoke |
 | ---------------------- | --------------------------------------------------------------------------------------------- | ----------- |
 | `agents-md`            | Create, fix, and distill repository or subtree agent instructions from codebase evidence      | Yes         |
-| `autofixer`            | Run a bounded audit-fix-verify loop that asks only before actions that cannot be undone       | No          |
+| `autofixer`            | Run a bounded audit-fix-verify loop that stays inside the repository                          | No          |
 | `compliance-links`     | Add centralized imprint and privacy links to appropriate public website surfaces              | No          |
 | `coolify`              | Configure and diagnose Coolify/Railpack deployments                                           | Yes         |
 | `datatable`            | Guide context-sensitive decisions for creating, changing, or reviewing data tables            | Yes         |

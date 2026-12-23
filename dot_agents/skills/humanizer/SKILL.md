@@ -58,8 +58,7 @@ one that applies before rewriting, and both for mixed text:
 ## Set up the rewrite
 
 Infer purpose, audience, genre, and register from the request, the text, and any
-writing sample. Ask only when a material ambiguity cannot be resolved from that
-context. If no text is supplied, ask for it.
+writing sample.
 
 Keep the input language unless translation is requested, and edit mixed-language
 text in place. Follow explicit user choices first, then a supplied writing
@@ -139,7 +138,6 @@ These apply to all editable prose unless the user says otherwise:
   Summarizing is a different task.
 - Keep the author's position, regional spelling, and deliberate stylistic
   choices. Passages that already read as written by a person stay as they are.
-- If an ambiguity blocks a faithful rewrite, ask one focused question.
 
 ## Audit before delivering
 

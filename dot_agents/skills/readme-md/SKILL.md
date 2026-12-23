@@ -20,7 +20,7 @@ Readers skim, so cut every line that does not help them.
 
 ## 2. Identify the Reader
 
-Infer these from evidence; ask only when the audience is materially ambiguous:
+Infer these from evidence:
 
 - **Primary audience**: users, adopters, operators, contributors, or maintainers. Serve one;
   add others only where their needs materially differ.

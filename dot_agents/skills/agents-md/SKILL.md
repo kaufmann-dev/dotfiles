@@ -63,8 +63,8 @@ For an existing file, classify the relevant rules and sections as **KEEP**, **RE
 - **CUT** redundant rules, vague directives without an observable outcome, generic advice,
   illustrative padding, large configuration dumps, and obsolete examples. Do not remove an
   explicit user constraint merely because it originated in one incident.
-- Resolve contradictions using instruction precedence and repository evidence. If the intended
-  policy remains materially unclear, ask instead of silently deleting one side.
+- Resolve contradictions using instruction precedence and repository evidence, and name the resolved
+  ones in the report.
 
 Keep rules that apply to a particular kind of task when they prevent mistakes; make their scope
 clear rather than requiring every instruction to apply to every task.

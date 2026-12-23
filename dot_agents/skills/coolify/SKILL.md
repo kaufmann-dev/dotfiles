@@ -52,10 +52,10 @@ Inspect the repo before generating anything. Prefer executable code and config o
 
 ### Runtime Compatibility Gate
 
-Complete this gate before editing any project file:
+Complete this gate before any other edit:
 
 1. Compare the accepted versions or ranges from every active repository runtime declaration. Treat declarations as compatible when their accepted ranges overlap; for example, `engines.node >=22` and a container using Node 24 are compatible.
-2. If repository declarations are incompatible, **stop before editing**. Report every conflicting file and value, ask which version is authoritative, then align all active repository declarations to the selected version before continuing.
+2. If repository declarations are incompatible, align all of them to the stack's native version pin, or to the version the container files or CI use when there is no native pin. In the final response, name every conflicting file with its old and new value.
 3. If declarations are compatible, do not rewrite them merely to make their syntax or specificity identical. If the native manifest pin is missing, add a compatible pin there as part of generating the configuration.
 4. Check the local runtime against the selected range, but never change it or hide a mismatch. If it is incompatible, report the required local switch as unresolved.
 

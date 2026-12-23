@@ -18,7 +18,6 @@ Create or repair `DESIGN.md` per the `@google/design.md` spec: YAML front matter
 - Derive tokens and guidance from the implemented visual system. Preserve accurate design
   decisions, update stale values in place, and remove obsolete or duplicate definitions.
 - Do not redesign the application or change UI code merely to make the document consistent.
-  If code and documentation express conflicting design intent that evidence cannot resolve, ask.
 - Keep `DESIGN.md` limited to visual identity, tokens, components, motion, and
   accessibility. Do not include setup, architecture, or agent workflow content.
 

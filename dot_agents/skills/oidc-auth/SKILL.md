@@ -43,8 +43,7 @@ administrator must apply.
 When the application already has local authentication:
 
 - Preserve app-owned data, authorization, and security-sensitive behavior.
-- If the change could broaden access to shared or privileged resources, stop and ask before
-  proceeding.
+- Do not broaden access to shared or privileged resources.
 - Remove obsolete local authentication without adding a compatibility path unless explicitly
   requested.
 

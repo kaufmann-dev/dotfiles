@@ -60,15 +60,7 @@ or the whole project when that is the simpler way to a good result.
 ## 3. Share the verdict, then start
 
 Tell the user briefly what the project does well, what holds it back most, and what you will change,
-in order. Then carry on without waiting for approval. Ask first only when a change would:
-
-- remove or fundamentally change a feature the user may rely on;
-- switch the language, framework, or database, or add a paid or external service;
-- risk losing existing data, or need a migration that cannot be undone;
-- break something outside the repository that depends on it, such as a published package, a public
-  API, or links others use.
-
-Put these into one question and continue with everything that does not depend on the answer.
+in order. Then start.
 
 ## 4. Do the work
 
@@ -103,4 +95,4 @@ Keep it short and write it for someone who has not followed the work:
 - what is better now for the person using the project, most important first;
 - what changed underneath, and any behavior that is now different;
 - what you checked by running it, and what you could not check;
-- open decisions, manual steps such as a deployment or migration, and ideas you did not build.
+- manual steps such as a deployment or migration, and ideas you did not build.

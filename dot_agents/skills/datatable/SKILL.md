@@ -6,8 +6,7 @@ description: Guide context-sensitive creation, extension, or review of data tabl
 # Data Table
 
 Make the smallest change that satisfies the request, using the project's own table components, data
-loading, and styling. Apply only the rules this table needs. If a choice would materially change the
-data contract, interaction, security, or scope and the project does not answer it, ask first.
+loading, and styling. Apply only the rules this table needs.
 
 ## Approach
 
