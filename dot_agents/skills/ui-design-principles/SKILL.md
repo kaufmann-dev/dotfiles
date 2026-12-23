@@ -1,6 +1,6 @@
 ---
 name: ui-design-principles
-description: Apply context-sensitive UI design guardrails to any app, whatever its look. Use when creating, modifying, or reviewing interfaces. Covers finding or choosing a visual direction, hierarchy, accessibility, responsive behavior, and states, and preserves the design a project already has.
+description: Apply context-sensitive UI design guardrails to any app, whatever its look. Use when creating, modifying, or reviewing interfaces. Covers hierarchy, accessibility, responsive behavior, and states, and preserves the design a project already has.
 ---
 
 # UI Design Principles
@@ -9,18 +9,7 @@ These are guardrails, not a mandate to redesign. Make the smallest change that f
 
 They apply to every app and prescribe no particular look. Explicit product, brand, and user requirements come first, but no visual preference may reduce accessibility, usability, or correct communication of state.
 
-## Find the look first
-
-- **The project uses the `design-system` skill:** load that skill too and take the look from it. A stylesheet with the comment "Shared theme from the design-system skill" shows this, and so does a note in `AGENTS.md`. Search for the comment, because the note is often missing.
-- **The project has its own look:** follow it. Most projects do not describe it anywhere, so a missing `DESIGN.md` does not mean that there is none. Read it from the code: theme and tokens, shared components, and a few finished screens, preferably running. Where a `DESIGN.md` exists, use it too, but trust the code where they differ. A new page, feature, or component inside the project is not a fresh start. Do not restyle, audit, or rewrite existing UI beyond the request.
-- **A new app without a look:** choose one that fits its purpose and users, as described below. Use `design-system` only when the user asks for it. Untouched styling from a generator or component library is not a chosen look.
-
-## Choose a look for a new app
-
-- Decide from the product: what people do in it, how often, on which devices, and what should stand out. A tool used all day needs calm and density; a page that introduces something needs a clear message and room.
-- Define a small set of values before building screens, and use nothing else: text and surface colors, one accent, state colors, a type scale, spacing steps, and a corner radius. Cover light and dark if the app has both.
-- Pick one or two distinct ideas, such as a typeface, a color, or a layout, and keep the rest quiet. Avoid the generic look that comes from defaults: gradient headlines, a grid of identical cards with icons, glass effects, and decorative badges.
-- Keep the choice in the code, as named tokens and shared components, so that later work follows it.
+Follow the look the project already has, which its code shows even without a `DESIGN.md`. If a stylesheet has the comment "Shared theme from the design-system skill", load the `design-system` skill too. Give a new app a simple look that fits its purpose, and use `design-system` for it only when the user asks.
 
 ## Hierarchy and consistency
 

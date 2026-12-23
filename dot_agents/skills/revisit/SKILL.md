@@ -74,11 +74,9 @@ in order. Then start.
 - Add a missing feature only when the project's purpose clearly calls for it. List other ideas in
   the report instead of building them.
 - For an interface, follow `ui-design-principles`. Invoking this skill counts as an explicit request
-  to apply `design-system`, except where the project has a deliberate look of its own. Judge that from
-  the interface and the Git history, not from whether a `DESIGN.md` exists: a brand, a distinct and
-  consistent style, or changes the user asked for are deliberate; stock component styling is not. If
-  in doubt, keep the look, improve it on its own terms, and mention `design-system` in the report. The
-  result should look carefully designed for this product, not merely tidied.
+  to apply `design-system`, except where the project has a deliberate look of its own, documented or
+  not. Improve such a look on its own terms, also when in doubt. The result should look carefully
+  designed for this product, not merely tidied.
 - Use `readme-md` and `agents-md` for those files when they need work.
 - Commit each coherent change separately so that the user can review or revert it alone. This
   replaces the single commit at the end. Do not push or deploy.
