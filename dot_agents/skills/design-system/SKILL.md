@@ -118,7 +118,7 @@ values per app.
   their own.
 - **A row** has the name on the left in weight 500, details below it or beside it in 12px
   `--muted-foreground`, and status, numbers, and actions on the right. Give rows an icon only if it
-  tells them apart. The logo of an app or website sits on a 40px tile in `--background`.
+  tells them apart, and without a tile or circle behind it.
 - **Headers and toolbars** lie on the page without a surface or line of their own. A header that stays
   in place while scrolling is filled with `--background`.
 - **A form** is one `--card` panel, at most 640px wide, with 24px of padding: the title, the fields,
@@ -161,7 +161,7 @@ values per app.
   floating layers are `--popover` with a 1px `--border`.
 - Dialogs lie on `--overlay`, blurred with `--overlay-blur`. Nothing else is blurred.
 - **Fully round:** buttons, icon buttons, toggles, tabs, the main search field, switches, and avatars.
-  **`--radius`:** other fields, rows, menu entries, and logo tiles. **`--radius-card`:** cards and
+  **`--radius`:** other fields, rows, and menu entries. **`--radius-card`:** cards and
   menus. **`--radius-dialog`:** dialogs and form panels. **`--radius-tag`:** tags, which are not pills,
   so that they do not look like buttons. Table cells and all that reaches from edge to edge are square.
 
