@@ -24,6 +24,7 @@ Follow the look the project already has. Give a new app a simple look that fits 
 ## Accessibility
 
 - **Keyboard:** use native interactive elements whenever possible. Every control is reachable by keyboard, has a visible focus indicator, and supports its standard keys: Enter activates links, Enter and Space activate buttons. Keep focus order aligned with DOM order unless the interface has a deliberate, accessible alternative.
+- **Search:** Ctrl+K (⌘K on a Mac) focuses the main search bar.
 - **Input methods:** offer a click, tap, or keyboard path for everything available on hover or through gestures that need precision or several pointers. Hover may enhance an interaction, and purely decorative hover effects need no equivalent.
 - **Color:** never let color carry meaning alone. Pair it with text, an icon, shape, pattern, or accessible name.
 - **Contrast:** target WCAG AA: 4.5:1 for normal text and 3:1 for large text. Visual information needed to identify controls, states, or meaningful icons needs 3:1; decorative elements and redundant boundaries do not.
