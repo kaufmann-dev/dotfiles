@@ -61,7 +61,8 @@ Run `coolify` to add any required `railpack.json` and determine the Coolify UI d
 
 Run `readme-md` to create or update `README.md` for the finished application, replacing generator or
 template-only content while including the `Coolify Deployment` section with any OIDC sign-in and
-Coolify UI settings from steps 4 and 6.
+Coolify UI settings from steps 4 and 6. Skip the README steps of the skills in steps 4 and 6, since
+this one covers them.
 
 ## 8. Write AGENTS.md
 

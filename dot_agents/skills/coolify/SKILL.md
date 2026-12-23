@@ -8,7 +8,7 @@ description: Inspect, configure, and diagnose Coolify deployments using minimal 
 Produce the configuration needed to deploy a project to **Coolify** with its **Railpack** build pack. The settings live in two places, and each one works only in its own place:
 
 1. **`railpack.json`**, in the Base directory, holds the build settings Railpack reads.
-2. **The Coolify UI** (or API) holds everything else. These settings do nothing in `railpack.json`. Record them in `README.md` via the `readme-md` skill and report them to the user.
+2. **The Coolify UI** (or API) holds everything else. These settings do nothing in `railpack.json`. Record them in `README.md` and report them to the user.
 
 The table under Field Routing shows where each setting goes.
 
@@ -82,7 +82,7 @@ Complete this gate before any other edit:
 
 ## 3. Update README
 
-Use the `readme-md` skill to record or update the `## Coolify Deployment` section in `README.md` with the detected Coolify UI settings and environment variables. Skip this step when running inside a parent workflow (such as `scaffold-web`) that invokes `readme-md` afterwards.
+Record or update the `## Coolify Deployment` section in `README.md` with the detected Coolify UI settings and environment variables.
 
 ## 4. Verify
 

@@ -74,8 +74,8 @@ Infer these from evidence:
 ## 5. Coolify Deployment (When Applicable)
 
 Include `## Coolify Deployment` only when Coolify deployment applies — evidenced by `railpack.json`,
-an existing Coolify section (case-insensitive heading match), or a request/handoff from `coolify`,
-`oidc-auth`, or `scaffold-web`.
+an existing Coolify section (case-insensitive heading match), or a request to
+document Coolify settings.
 
 - **One section, updated in place:** Keep Coolify UI settings, OIDC sign-in settings, and
   environment variables together in `## Coolify Deployment` using tables. Update an existing Coolify
@@ -114,8 +114,8 @@ The README explains how to use the project, not how its code works. Keep only wh
 needs to install, run, configure, deploy, or verify the project. For everything else, such as
 architecture, module layout, code conventions, generated files, and internal tooling:
 
-- Move it to `AGENTS.md` (or the repository's existing agent instructions file) with the
-  `agents-md` skill when it changes how an agent should work in the repository.
+- Move it to `AGENTS.md` (or the repository's existing agent instructions file) when it changes how
+  an agent should work in the repository.
 - Delete it otherwise.
 
 Preserve accurate project-specific content and update stale details in place without duplicating

@@ -9,7 +9,7 @@ These are guardrails, not a mandate to redesign. Make the smallest change that f
 
 They apply to every app and prescribe no particular look. Explicit product, brand, and user requirements come first, but no visual preference may reduce accessibility, usability, or correct communication of state.
 
-Follow the look the project already has, which its code shows even without a `DESIGN.md`. If a stylesheet has the comment "Shared theme from the design-system skill", load the `design-system` skill too. Give a new app a simple look that fits its purpose, and use `design-system` for it only when the user asks.
+Follow the look the project already has, which its code shows even without a `DESIGN.md`. Give a new app a simple look that fits its purpose.
 
 ## Hierarchy and consistency
 
@@ -44,4 +44,4 @@ Follow the look the project already has, which its code shows even without a `DE
 
 ## Reviewing
 
-Report only relevant failures. For each, name the element, give concrete evidence, and recommend the smallest effective fix. Separate objective accessibility defects from design preferences that depend on context. Judge the look against the project's own design, never against the user's `design-system` unless the project uses it.
+Report only relevant failures. For each, name the element, give concrete evidence, and recommend the smallest effective fix. Separate objective accessibility defects from design preferences that depend on context. Judge the look against the project's own design.

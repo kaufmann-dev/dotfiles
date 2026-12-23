@@ -58,11 +58,9 @@ the validated return destination as `callbackURL`; no generic OAuth client plugi
 `/api/auth/callback/<providerId>`. `authClient.signOut({ callbackURL })` performs
 provider logout through the discovered `end_session_endpoint`.
 
-## README Handoff
+## README
 
-Use the `readme-md` skill to record the OIDC sign-in settings and authentication environment
-variables in `README.md`. Skip this step when running inside a parent workflow (such as
-`scaffold-web`) that invokes `readme-md` afterwards.
+Record the OIDC sign-in settings and authentication environment variables in `README.md`.
 
 ## Final Response
 
