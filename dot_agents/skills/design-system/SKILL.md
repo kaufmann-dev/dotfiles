@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Give an app the user's personal design system, a flat monochrome look with one accent color, in whatever framework or library it uses. Use when the user explicitly asks for it, or when changing the interface of a project that already uses it, which its copied theme.css shows. Never apply it to other projects.
+description: Give an app the user's personal design system, a flat, soft look of filled, rounded shapes in gray with one accent color, in whatever framework or library it uses. Use when the user explicitly asks for it, or when changing the interface of a project that already uses it, which its copied theme.css shows. Never apply it to other projects.
 ---
 
 # Design System
@@ -47,13 +47,14 @@ the copied files only when the user asks for the current version of the theme.
   `theme.tailwind.css` replaces. Keep variables that only this app uses. Then change the components
   themselves, not each place that uses them, wherever they differ from the rules below. Usually these
   do:
-  - Buttons, inputs, selects, and toggles are lower than 40px.
+  - Buttons and toggles are lower than 40px and not fully round. The `outline` button goes away: use
+    `secondary`, and add a `soft` one with `bg-primary-soft text-primary-soft-foreground`.
+  - Inputs and selects are outlined instead of filled with `bg-input`.
+  - Cards, dialogs, sheets, and drawers have a border, and the last three use `popover` instead of
+    `card`. Overlays have their own color and blur instead of `bg-overlay backdrop-blur-overlay`.
   - Badges use faint tints instead of the tag colors, and tabs sit in a gray box.
-  - Dialogs, sheets, and drawers use `popover` instead of `card`, and their overlays have their own
-    color and blur instead of `bg-overlay backdrop-blur-overlay`.
 - **Tailwind CSS 4 without shadcn:** use the generated utilities, such as `bg-card`,
   `text-muted-foreground`, and `border-border`, instead of palette colors like `bg-zinc-900`.
-  `text-sm` is 13px in this theme.
 - **Tailwind CSS 3:** import `theme.css` and map the same names in the Tailwind config. The colors are
   complete CSS values, so use `var(--card)`, not `hsl(var(--card))`.
 - **Another component library:** set its theme variables or theme object from these variables. Do not
@@ -93,52 +94,56 @@ in `:root` alone would also replace the dark one:
 }
 ```
 
-The focus ring, selection, and hovered links follow from it. `--primary` needs a contrast of 4.5:1 on
-`--background` and `--card`, and with `--primary-foreground`. Do not change other values per app.
+The soft buttons, the focus ring, selection, and hovered links follow from it. `--primary` needs a
+contrast of 4.5:1 on `--background` and `--card`, and with `--primary-foreground`. Do not change other
+values per app.
 
 ## Rules
 
 ### Layout
 
+- **Fill, do not outline.** Things are set apart by space and by filled shapes. Lines are left for
+  tables, the edge of menus and other floating layers, a short divider between groups of icon buttons,
+  and the edge of a middle part that scrolls.
 - **Never frame a group.** Items stand directly on the page below their heading, without a shared
   border or background around them. There are two ways to set them apart:
-  - **Cards**, if every item is a thing of its own, as on a dashboard: each has a `--card` background, a
-    border, and 12px of space to the next, or 8px in a single column. Every section uses the same
-    columns, so that the edges line up.
+  - **Cards**, if every item is a thing of its own, as on a dashboard: each is filled with `--card`,
+    without a border, and has 12px of space to the next, or 8px in a single column. Every section uses
+    the same columns, so that the edges line up.
   - **A plain list**, if the items are read one after the other, as in a sidebar or a list of projects
-    on a homepage: no borders, backgrounds, or lines, only space. In a navigation, the hovered or open
-    entry is a filled shape.
+    on a homepage: no backgrounds or lines, only space. In a navigation, the hovered or open entry is a
+    filled shape.
 
-  Only tables and lists that scroll by themselves, such as the files in a dialog, have a frame.
-- **Few lines:** separate things with space first, then with a surface, and with a line only if neither
-  is enough. Besides cards, lines belong between the header, body, and footer of a panel, and in tables.
+  Only tables and lists that scroll by themselves, such as the files in a dialog, have a surface of
+  their own.
 - **A row** has the name on the left in weight 500, details below it or beside it in 12px
-  `--muted-foreground`, and status, numbers, and actions on the right. With one line of text it is 40px
-  high. Give rows an icon only if it tells them apart.
-- **Panels stand out from the page, and what you type into is set into them.** Forms, and bars such as
-  headers, toolbars, and sidebars, are `--card` on `--background`. The fields, code, and drop areas in
-  them are `--background` again.
-- **A form** is one panel, at most 640px wide: the title above a line, the fields, and the buttons
-  below another line on the right, with the primary one last. **Dialogs** are built the same way, and
-  only their middle part scrolls. On phones they fill the screen.
+  `--muted-foreground`, and status, numbers, and actions on the right. Give rows an icon only if it
+  tells them apart. The logo of an app or website sits on a 40px tile in `--background`.
+- **Headers and toolbars** lie on the page without a surface or line of their own. A header that stays
+  in place while scrolling is filled with `--background`.
+- **A form** is one `--card` panel, at most 640px wide, with 24px of padding: the title, the fields,
+  and the buttons on the right, with the primary one last. **Dialogs** are built the same way, and only
+  their middle part scrolls. On phones they fill the screen.
 - Do not put a card inside a card.
-- **Spacing is the same everywhere:** 12px or 16px inside rows and panels, 8px between a heading and
-  its content and between controls, and 24px to 32px between sections. All sections share their left and
-  right edge.
+- **Spacing is the same everywhere:** 16px inside cards, 12px between a heading and its content, 8px
+  between controls, and 40px between sections. All sections share their left and right edge.
 - **On phones** the buttons above a list share one row over the full width, with short labels. A row
   keeps its name, one line of details, and its actions, and all rows have the same height: leave out
-  text that would be cut off after a few words.
+  text that would be cut off after a few words. Neighboring round toggles keep a gap between their
+  filled circles, even if their touch areas meet.
 - **Sign-in and error pages** have no card: a 320px column in the middle of the page, aligned left,
   with the logo, the title, and one primary button over the full width.
 
 ### Color
 
-- The interface is monochrome with one accent, `--primary`. It marks the main action and what you can
-  follow or have switched on: the primary button, links, focus, selection, the open tab, checked
-  controls, progress, and the icons of things that open, such as folders. It never decorates, but if a
-  screen shows none of it, check whether its links and active controls are marked.
+- The interface is gray with one accent, `--primary`. It marks the main action and what you can
+  follow or have switched on: the primary button, links, focus, checked controls, progress, and the
+  icons of things that open, such as folders. Its soft version, `--primary-soft`, fills the actions
+  beside the main one, the open tab, and selected things. The accent never decorates, but if a screen
+  shows none of it, check whether its links and active controls are marked.
 - Next to state colors, such as green and red icons on cards, the accent would look like another state.
-  Links there are `--muted-foreground` and turn to `--foreground` when hovered.
+  Links there are `--muted-foreground` and turn to `--foreground` when hovered, and pressed toggles stay
+  gray.
 - `--success`, `--warning`, `--destructive`, and `--info` show a state, and `--chart-*` tell data
   series apart. Every state has one hue for its text, icons, dots, and tags: green 160, amber 78, red
   25, and blue 260, all about equally strong. Other colors of the app keep away from these hues, so
@@ -146,28 +151,31 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
 - `--accent` and `--muted` are gray surfaces, as in shadcn, not the accent color.
 - Take every color from a variable. If the app needs another one, define it in the app's stylesheet
   for both themes. Tags of a category take any hue: `oklch(var(--tag-tone) 290)` with the text in
-  `oklch(var(--tag-text-tone) 290)`.
+  `oklch(var(--tag-text-tone) 290)`. A card that is marked, such as a favorite, is `--card` with about
+  6% of the color mixed in, not outlined in it.
 
-### Surfaces
+### Surfaces and shapes
 
-- Everything is flat: no shadows, gradients, or glows. There are three surfaces: `--background`,
-  `--card`, and `--popover` for menus and other small layers. Lines are 1px in `--border`.
+- Everything is flat: no shadows, gradients, or glows. The grays are steps, and what lies on a surface
+  is at least one step further: `--background`, `--card`, `--muted`, `--accent`. Menus and other small
+  floating layers are `--popover` with a 1px `--border`.
 - Dialogs lie on `--overlay`, blurred with `--overlay-blur`. Nothing else is blurred.
-- Round controls, rows, and surfaces with `--radius`, tags and checkboxes with two thirds of it, and
-  dialogs with one and a half times. Keep table cells and all that reaches from edge to edge square.
-  No pills. Only avatars, status dots, radio buttons, and switches are round.
+- **Fully round:** buttons, icon buttons, toggles, tabs, the main search field, switches, and avatars.
+  **`--radius`:** other fields, rows, menu entries, and logo tiles. **`--radius-card`:** cards and
+  menus. **`--radius-dialog`:** dialogs and form panels. **`--radius-tag`:** tags, which are not pills,
+  so that they do not look like buttons. Table cells and all that reaches from edge to edge are square.
 
 ### Type and icons
 
 - Inter for everything, JetBrains Mono only for code, commands, paths, and similar text.
-- Keep to three sizes per screen: **13px** for names, labels, buttons, and values, **12px** for
-  details, hints, and tags, and **16px** in weight 600 for the title of a page or dialog. Only two
-  things are larger: the one figure a panel is about, at 20px, and the title of a sign-in or error
-  page, at 24px. Text for longer reading is 16px, with headings to match.
-- Show importance with weight and `--muted-foreground`, not with size. Use weights 400, 500, and 600.
-- The heading of a section is 13px in weight 500, in `--foreground`. Write labels and headings in
-  sentence case. No uppercase labels, eyebrow headings, numbered section labels, or italic accent
-  words.
+- Clear steps instead of many similar sizes: **14px** for names, labels, buttons, and values, **12px**
+  for details, hints, and tags, **16px** in weight 600 for the heading of a section, and **18px to
+  20px** in weight 600 for the title of a page, form, or dialog. The one figure a card is about, such as
+  a time or a total, is 30px in weight 500, and the title of a sign-in or error page is 24px. Text for
+  longer reading is 16px, with headings to match.
+- Within one size, show importance with weight and `--muted-foreground`. Use weights 400, 500, and 600.
+- Write labels and headings in sentence case. No uppercase labels, eyebrow headings, numbered section
+  labels, or italic accent words.
 - Numbers that change or stand in columns use `font-variant-numeric: tabular-nums`.
 - Use Lucide icons, 16px in controls and 18px in icon-only buttons, in the color of the text next to
   them. Do not draw icons by hand or use emoji as icons.
@@ -178,17 +186,22 @@ The focus ring, selection, and hovered links follow from it. `--primary` needs a
   inside rows, tables, and toolbars. On touch screens they are at least 44px, and text in fields is at
   least 16px, because iOS zooms in otherwise.
 - **Primary button:** `--primary` with `--primary-foreground`, weight 600, at most one per view.
-  **Other buttons:** a 1px `--border`. **Icon buttons and icon toggles:** no border or background,
-  `--muted-foreground`, and a short line between groups that do different things.
-- **Destructive button:** `--destructive` as the text color. Fill it only in the final confirmation.
-  If every row has one, it is `--muted-foreground` until hovered.
-- **Fields:** `--background` with a 1px `--input` border and a label above. No number arrows.
+  **Actions beside it:** `--primary-soft` with `--primary-soft-foreground`. **Buttons that only lead
+  somewhere or back**, such as Cancel, Settings, or Log out: `--secondary`. None has an outline.
+- **Icon buttons and icon toggles:** no background until hovered, `--muted-foreground`, and a short
+  line between groups that do different things.
+- **Destructive button:** `--destructive-tag` with `--destructive-tag-foreground`. Fill it with
+  `--destructive` only in the final confirmation. If every row has one, it is an icon in
+  `--muted-foreground` until hovered.
+- **Fields:** filled with `--input`, or `--accent` in menus and other `--popover` layers, without a
+  border and with a label above. An invalid one has a 1px `--destructive` border. No number arrows.
 - **Checkboxes, radio buttons, and switches:** when off, draw them with `--muted-foreground`, since
-  `--input` is too faint to find them. When on, fill them with `--primary`.
+  a gray fill is too faint to find them. When on, fill them with `--primary`.
 - **Toggles:** `--muted-foreground`, and when pressed `--foreground` on `--muted`.
-- **Tabs:** labels on a shared line, the open one in `--foreground` above a 2px `--primary` line.
-- **Hover:** `--muted` for rows, cards that are links, and buttons, and `--accent` for buttons on a
-  hovered row and in menus and other `--popover` layers.
+- **Tabs:** a row of labels without a shared line or box. The open one is filled with `--primary-soft`.
+- **Hover:** `--muted` for rows, cards that are links, and icon buttons, `--accent` for gray buttons,
+  buttons on a hovered row, and entries of menus, `--primary-soft-strong` for soft buttons, and
+  `--primary-strong` for the primary one.
 - **Open entry of a navigation:** `--muted`, with its name in weight 600. **Selected items:**
   `--selected`, plus a check or weight.
 - **Focus:** a 2px `--ring` outline, inside the edge on rows and with a gap of 2px on filled buttons. If
