@@ -17,7 +17,9 @@
   --brand-dark: #f4f4f4;
   --brand-dark-text: #0e0e0e;
   --brand-bg: #0e0e0e;
-  --brand-hover: #808080; /* black and white have no room to get darker or lighter */
+  /* Only here: black cannot get visibly darker when hovered, and white not lighter. */
+  --brand-light-hover: #404040;
+  --brand-dark-hover: #dbdbdb;
 }
 
 [data-accent="blue"] {
@@ -110,6 +112,11 @@
      The soft one fills buttons beside the main one, and selected things. */
   --primary: var(--brand-light);
   --primary-foreground: var(--brand-light-text);
+  /* When hovered: darker, by 20%, or by 12% for bright colors, whose dark text has to stay readable. */
+  --primary-strong: var(
+    --brand-light-hover,
+    oklch(from var(--primary) calc(l * clamp(0.8, l * 1.3, 0.88)) calc(c * clamp(0.8, l * 1.3, 0.88)) h)
+  );
   --primary-ink: oklch(from var(--primary) min(l, 0.5) calc(c * min(1, 0.5 / l)) h);
   --primary-soft: color-mix(in oklab, var(--primary) 15%, var(--background));
   --primary-soft-foreground: color-mix(in oklab, var(--primary-ink) 75%, var(--foreground));
@@ -166,6 +173,11 @@
 
   --primary: var(--brand-dark);
   --primary-foreground: var(--brand-dark-text);
+  /* When hovered: lighter, or darker under white text, which has to stay readable. */
+  --primary-strong: var(
+    --brand-dark-hover,
+    color-mix(in oklab, var(--primary) 80%, oklch(from var(--primary-foreground) calc((0.5 - l) * 100) 0 0))
+  );
   --primary-ink: oklch(from var(--primary) max(l, 0.7) calc(c * min(1, 0.3 / (1 - l))) h);
   --primary-soft: color-mix(in oklab, var(--primary) 26%, var(--background));
   --primary-soft-foreground: color-mix(in oklab, var(--primary-ink) 45%, var(--foreground));
@@ -195,12 +207,6 @@
 .light,
 .dark,
 [data-theme] {
-  /* When hovered, the accent moves away from its text color: to black under white text, else to white. */
-  --primary-strong: color-mix(
-    in oklab,
-    var(--primary) 80%,
-    var(--brand-hover, oklch(from var(--primary-foreground) calc((0.5 - l) * 100) 0 0))
-  );
   --ring: var(--primary-ink);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
