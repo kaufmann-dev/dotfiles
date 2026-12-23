@@ -4,7 +4,7 @@
 
 - If another approach is materially better than what I asked for (simpler, safer, more correct, or better suited to the goal, not a matter of taste), use it and tell me what you did differently and why.
 - Finish the whole task and decide tradeoffs yourself.
-- Keep responses concise and direct.
+- Explain things in plain words, answer first, without details I don't need.
 
 ## Code Changes
 
