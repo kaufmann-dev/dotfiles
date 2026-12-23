@@ -19,9 +19,9 @@
 
 ## Debugging
 
-- Confirm the root cause before changing code. If two fixes fail, stop patching and go back to reproducing the problem.
-- For runtime, async, reactivity, event-ordering, and data-loss bugs, observe the running system first, and look in the datastore to tell save failures from display failures.
-- Check external APIs and data shapes against real responses. Existing code, mocks, and fixtures may share the same wrong assumption, so passing tests do not prove it right.
+- Reproduce the bug in the running system before fixing it. For data loss, check the datastore to tell a failed save from a failed display.
+- Check external APIs and data shapes against real responses. Code, mocks, and fixtures may share the same wrong assumption.
+- After fixing a bug, if the cause is not obvious from the code and could trip up future work, add the lesson to the project's `AGENTS.md` in one or two lines. State the rule to follow, not the story of the bug. Most fixes need no entry.
 
 ## Commits
 
