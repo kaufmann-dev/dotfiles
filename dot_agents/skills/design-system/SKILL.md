@@ -119,6 +119,9 @@ values per app.
 - **A row** has the name on the left in weight 500, details below it or beside it in 12px
   `--muted-foreground`, and status, numbers, and actions on the right. Give rows an icon only if it
   tells them apart, and without a tile or circle behind it.
+- **Cards with a logo**, such as links to websites or apps: the left end of the card is filled with
+  `--tint` from edge to edge, 44px wide, with the 20px logo in its middle. The tint is see-through, so
+  the end changes with the card when hovered. The card does not get higher for it: 44px with one line.
 - **Headers and toolbars** lie on the page without a surface or line of their own. A header that stays
   in place while scrolling is filled with `--background`.
 - **A form** is one `--card` panel, at most 640px wide, with 24px of padding: the title, the fields,
