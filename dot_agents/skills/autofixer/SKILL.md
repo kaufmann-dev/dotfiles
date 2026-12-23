@@ -49,9 +49,9 @@ user already approved it in this task. Leave such a finding unresolved, continue
 do not depend on it, and put it in the report.
 
 Missing tools or permissions, verification, fresh subagents, the user's scope, the stop conditions,
-and stricter budgets from the user or harness still limit what you may do. If a fix cannot be done safely for another reason, leave the finding unresolved and
-continue only with safe findings that do not depend on it. The final outcome is then `Blocked`, never
-`Converged`.
+and stricter budgets from the user or harness still limit what you may do. If a
+fix cannot be done safely for another reason, leave the finding unresolved and continue only with
+safe findings that do not depend on it. The final outcome is then `Blocked`, never `Converged`.
 
 ## The loop
 

@@ -1,6 +1,6 @@
 interface:
   display_name: "Autofixer"
-  short_description: "Audit and fix in a loop, asking only before irreversible actions"
+  short_description: "Audit and fix in a loop, staying inside the repository"
   default_prompt: "Use $autofixer to audit and repair this codebase without touching anything outside the repository."
 
 policy:
