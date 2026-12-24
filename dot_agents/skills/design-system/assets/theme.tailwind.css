@@ -19,6 +19,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-strong: var(--primary-strong);
   --color-primary-ink: var(--primary-ink);
+  --color-primary-line: var(--primary-line);
   --color-primary-soft: var(--primary-soft);
   --color-primary-soft-foreground: var(--primary-soft-foreground);
   --color-primary-soft-strong: var(--primary-soft-strong);

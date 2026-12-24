@@ -50,9 +50,9 @@ the copied files only when the user asks for the current version of the theme.
   do:
   - Buttons and toggles are lower than 40px and not fully round. The `outline` button goes away: use
     `secondary`, and add a `soft` one with `bg-primary-soft text-primary-soft-foreground`.
-  - Links, progress bars, and accent icons use `primary` instead of `primary-ink`, the hovered primary
-    button uses `bg-primary/90` instead of `bg-primary-strong`, and the thumb of a switch that is on
-    has another color than `primary-foreground`.
+  - Links use `primary` instead of `primary-ink`, progress bars and accent icons use it instead of
+    `primary-line`, the hovered primary button uses `bg-primary/90` instead of `bg-primary-strong`, and
+    the thumb of a switch that is on has another color than `primary-foreground`.
   - Inputs and selects are outlined instead of filled with `bg-input`.
   - Cards, dialogs, sheets, and drawers have a border, and the last three use `popover` instead of
     `card`. Overlays have their own color and blur instead of `bg-overlay backdrop-blur-overlay`.
@@ -105,12 +105,17 @@ fallback and not a choice.
 The accent also tints the grays and sets the dark background. It comes in these versions:
 
 - **`--primary`** is a fill with something on it, which always has the color `--primary-foreground`:
-  the label and icon of a button, the check in a checkbox, the thumb of a switch. That color is light
-  or dark depending on the accent and the theme, so never write white, black, or `--background` there.
-- **`--primary-ink`** is the accent on the page itself: links, icons, focus, and progress. Never use
-  `--primary` for these, because yellow or teal cannot be read on white.
+  the label and icon of a button, the check in a checkbox, the thumb of a switch, the letter under a
+  block cursor. That color is light or dark depending on the accent and the theme, so never write
+  white, black, or `--background` there.
+- **`--primary-ink`** is the accent as text on the page itself, such as links.
+- **`--primary-line`** is the accent as icon or line there: icons, focus, progress, and arrows. In light
+  mode it can be brighter than text may be. Never use `--primary` for text, icons, or lines, because
+  yellow or teal is hard to see on white. Only a shape with an outline in `--primary-line`, such as a
+  folder icon, may be filled with it.
 - **`--primary-strong`** is `--primary` when hovered. Do not use opacity or a mix for that.
-- **`--primary-soft`** is a faint fill, with `--primary-soft-foreground` on it.
+- **`--primary-soft`** is a pale fill, with `--primary-soft-foreground` on it. It stands out on
+  `--background` and on `--card`.
 
 ## Rules
 
@@ -250,5 +255,6 @@ The accent also tints the grays and sets the dark background. It comes in these 
 ## Change the design system itself
 
 When the user wants another value or rule for all apps, change it in this skill's source, not in an
-app. Keep a contrast of at least 4.5:1 for text on every surface it is used on, in both themes. Then
-name the projects that still have the old copy, if you know them, and update them only when asked.
+app. Keep a contrast of at least 4.5:1 for text on every surface it is used on, and 3:1 for
+`--primary-line`, in both themes and with every accent. Then name the projects that still have the old
+copy, if you know them, and update them only when asked.
