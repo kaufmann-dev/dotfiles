@@ -124,7 +124,8 @@ The accent also tints the grays and sets the dark background. It comes in these 
 
 - **Fill, do not outline.** Things are set apart by space and by filled shapes. Lines are left for
   tables, the edge of menus and other floating layers, a short divider between groups of icon buttons,
-  and the edge of a middle part that scrolls.
+  and the edge of a middle part that scrolls. That last one is 2px, reaches neither under the content nor
+  under the scrollbar, and shows only while something is hidden behind it.
 - **Never frame a group.** Items stand directly on the page below their heading, without a shared
   border or background around them. There are two ways to set them apart:
   - **Cards**, if every item is a thing of its own, as on a dashboard: each is filled with `--card`,
