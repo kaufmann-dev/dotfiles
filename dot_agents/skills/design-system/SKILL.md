@@ -116,9 +116,7 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - Small icons that carry meaning on their own, such as sort arrows, are too faint in a pale accent. They
   use `--foreground`.
 - **`--primary-strong`** is `--primary` when hovered. Do not use opacity or a mix for that.
-- **`--primary-soft`** is a pale fill, with `--primary-soft-foreground` on it. In light mode it is
-  transparent and takes on the surface below. Where content scrolls beneath it, such as in a fixed table
-  column, lay it over the color of that surface.
+- **`--primary-soft`** is a pale, transparent fill, with `--primary-soft-foreground` on it.
 
 ## Rules
 
@@ -181,17 +179,25 @@ The accent also tints the grays and sets the dark background. It comes in these 
   series apart. Every state has one hue for its text, icons, dots, and tags: green 160, amber 78, red
   25, and blue 260, all about equally strong. Other colors of the app keep away from these hues, so
   that a pink heart, for example, does not look like an error.
-- `--accent` and `--muted` are gray surfaces, as in shadcn, not the accent color.
+- `--accent` and `--muted` are gray fills, as in shadcn, not the accent color.
 - Take every color from a variable. If the app needs another one, define it in the app's stylesheet
-  for both themes. Tags of a category take any hue: `oklch(var(--tag-tone) 290)` with the text in
-  `oklch(var(--tag-text-tone) 290)`. A card that is marked, such as a favorite, is `--card` with about
+  for both themes. Tags of a category take any hue: `oklch(var(--tag-tone) 290 / var(--tag-opacity))` with
+  the text in `oklch(var(--tag-text-tone) 290)`. A card that is marked, such as a favorite, is `--card` with about
   6% of the color mixed in, not outlined in it.
 
 ### Surfaces and shapes
 
-- Everything is flat: no shadows, gradients, or glows. The grays are steps, and what lies on a surface
-  is at least one step further: `--background`, `--card`, `--muted`, `--accent`. Menus and other small
-  floating layers are `--popover` with a 1px `--border`.
+- Everything is flat: no shadows, gradients, or glows. **Surfaces are solid:** `--background`, `--card`,
+  `--sidebar`, and `--popover`, which menus and other small floating layers have, with a 1px `--border`.
+- **What lies on a surface is transparent:** `--muted`, `--secondary`, `--input`, `--accent`,
+  `--primary-soft`, `--selected`, and the tag colors. So it is as visible on a card, a sidebar, or a
+  hovered row as on the page, and needs no stronger color there. A color of the app that is used this
+  way is transparent too.
+- Fills add up, so text on a gray fill inside a hovered row is `--foreground`, not
+  `--muted-foreground`, which is too faint there.
+- Never use a transparent fill alone where something shows through that should not, such as in a fixed
+  table column, in a message that floats over content, or on autofilled fields. Lay it over the color of
+  the surface: `background: linear-gradient(var(--muted), var(--muted)), var(--card)`.
 - Dialogs lie on `--overlay`, blurred with `--overlay-blur`. Nothing else is blurred.
 - **Fully round:** buttons, icon buttons, toggles, tabs, the main search field, switches, and avatars.
   **`--radius`:** other fields, rows, and menu entries. **`--radius-card`:** cards and
@@ -226,15 +232,14 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - **Destructive button:** `--destructive-tag` with `--destructive-tag-foreground`. Fill it with
   `--destructive` only in the final confirmation. If every row has one, it is an icon in
   `--muted-foreground` until hovered.
-- **Fields:** filled with `--input`, or `--accent` in menus and other `--popover` layers, without a
-  border and with a label above. An invalid one has a 1px `--destructive` border. No number arrows.
+- **Fields:** filled with `--input`, without a border and with a label above. An invalid one has a 1px `--destructive` border. No number arrows.
 - **Checkboxes, radio buttons, and switches:** when off, draw them with `--muted-foreground`, since
   a gray fill is too faint to find them. When on, fill them with `--primary`, and
   draw the check, dot, or thumb in `--primary-foreground`.
 - **Toggles:** `--muted-foreground`, and when pressed `--foreground` on `--muted`.
 - **Tabs:** a row of labels without a shared line or box. The open one is filled with `--primary-soft`.
-- **Hover:** `--muted` for rows, cards that are links, and icon buttons, `--accent` for gray buttons,
-  buttons on a hovered row, and entries of menus, `--primary-soft-strong` for soft buttons, and
+- **Hover:** `--muted` for rows, cards that are links, and icon buttons, `--accent` for gray buttons
+  and entries of menus, `--primary-soft-strong` for soft buttons, and
   `--primary-strong` for the primary one.
 - **Open entry of a navigation:** `--muted`, with its name in weight 600. **Selected items:**
   `--selected`, plus a check or weight.
