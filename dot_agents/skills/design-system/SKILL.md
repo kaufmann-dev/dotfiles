@@ -193,8 +193,8 @@ The accent also tints the grays and sets the dark background. It comes in these 
   hovered row as on the page, and needs no stronger color there. A color of the app that is used this
   way is transparent too.
 - `--card`, `--muted`, and `--accent` are one tint in three strengths: the darker a gray is, the more
-  color it has. With equal color, the darker ones look dull next to a card. Never add another gray close
-  to these.
+  color it has. With equal color, the darker ones look dull next to a card. The same goes for `--border`
+  in light mode. Never add another gray close to these.
 - Fills add up, so text on a gray fill inside a hovered row is `--foreground`, not
   `--muted-foreground`, which is too faint there.
 - Never use a transparent fill alone where something shows through that should not, such as in a fixed
