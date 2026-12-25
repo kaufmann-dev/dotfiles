@@ -194,7 +194,8 @@ The accent also tints the grays and sets the dark background. It comes in these 
   way is transparent too.
 - All fills and lines have the same tint, in both themes: the further a gray is from white, or from black
   in the dark theme, the more color it has. With equal color, the stronger ones look dull next to a card.
-  Only text stays almost without color. Never add another gray close to these.
+  Only text stays almost without color. Never add another gray close to these. Do not give the dark grays
+  less color than they have: rounding to whole color steps would then tint each of them differently.
 - Fills add up, so text on a gray fill inside a hovered row is `--foreground`, not
   `--muted-foreground`, which is too faint there.
 - Never use a transparent fill alone where something shows through that should not, such as in a fixed
