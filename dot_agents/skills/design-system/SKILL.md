@@ -198,6 +198,9 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - Never use a transparent fill alone where something shows through that should not, such as in a fixed
   table column, in a message that floats over content, or on autofilled fields. Lay it over the color of
   the surface: `background: linear-gradient(var(--muted), var(--muted)), var(--card)`.
+- **A surface that is hovered or selected itself**, such as a card that is a link, gets the fill the
+  same way, as a `background-image` over its own color. As its `background-color`, the fill would
+  replace that color, and the card would hardly change.
 - Dialogs lie on `--overlay`, blurred with `--overlay-blur`. Nothing else is blurred.
 - **Fully round:** buttons, icon buttons, toggles, tabs, the main search field, switches, and avatars.
   **`--radius`:** other fields, rows, and menu entries. **`--radius-card`:** cards and
@@ -238,8 +241,8 @@ The accent also tints the grays and sets the dark background. It comes in these 
   draw the check, dot, or thumb in `--primary-foreground`.
 - **Toggles:** `--muted-foreground`, and when pressed `--foreground` on `--muted`.
 - **Tabs:** a row of labels without a shared line or box. The open one is filled with `--primary-soft`.
-- **Hover:** `--muted` for rows, cards that are links, and icon buttons, `--accent` for gray buttons
-  and entries of menus, `--primary-soft-strong` for soft buttons, and
+- **Hover:** `--muted` for rows, icon buttons, and cards that are links, which keep `--card` below it,
+  `--accent` for gray buttons and entries of menus, `--primary-soft-strong` for soft buttons, and
   `--primary-strong` for the primary one.
 - **Open entry of a navigation:** `--muted`, with its name in weight 600. **Selected items:**
   `--selected`, plus a check or weight.
