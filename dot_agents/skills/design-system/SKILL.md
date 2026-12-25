@@ -116,8 +116,9 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - Small icons that carry meaning on their own, such as sort arrows, are too faint in a pale accent. They
   use `--foreground`.
 - **`--primary-strong`** is `--primary` when hovered. Do not use opacity or a mix for that.
-- **`--primary-soft`** is a pale fill, with `--primary-soft-foreground` on it. It stands out on
-  `--background` and on `--card`.
+- **`--primary-soft`** is a pale fill, with `--primary-soft-foreground` on it. In light mode it is
+  transparent and takes on the surface below. Where content scrolls beneath it, such as in a fixed table
+  column, lay it over the color of that surface.
 
 ## Rules
 
