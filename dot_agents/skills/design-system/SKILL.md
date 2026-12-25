@@ -111,8 +111,10 @@ The accent also tints the grays and sets the dark background. It comes in these 
   closed shape, such as folders, in the same color as their outline.
 - **`--primary-ink`** is the accent as text on the page itself, such as links. Use it for nothing else:
   in light mode it is darker, and looks like another color on icons and lines.
-- Lines and icons that carry meaning on their own, such as the focus ring and sort arrows, are too faint
-  in a pale accent. They use `--ring` or `--foreground`.
+- **`--ring`** is the accent as an outline: focus, and the edge of a selected table cell. In light mode it
+  is `--primary` itself. Never make it gray, black, or a darker version of the accent.
+- Small icons that carry meaning on their own, such as sort arrows, are too faint in a pale accent. They
+  use `--foreground`.
 - **`--primary-strong`** is `--primary` when hovered. Do not use opacity or a mix for that.
 - **`--primary-soft`** is a pale fill, with `--primary-soft-foreground` on it. It stands out on
   `--background` and on `--card`.
@@ -167,7 +169,7 @@ The accent also tints the grays and sets the dark background. It comes in these 
 ### Color
 
 - The interface is gray with one [accent](#accent). It marks the main action and what you can
-  follow or have switched on: the primary button, links, checked controls, progress, and the
+  follow or have switched on: the primary button, links, focus, checked controls, progress, and the
   icons of things that open, such as folders. Its soft version, `--primary-soft`, fills the actions
   beside the main one, the open tab, and selected things. The accent never decorates, but if a screen
   shows none of it, check whether its links and active controls are marked.
@@ -255,6 +257,6 @@ The accent also tints the grays and sets the dark background. It comes in these 
 ## Change the design system itself
 
 When the user wants another value or rule for all apps, change it in this skill's source, not in an
-app. Keep a contrast of at least 4.5:1 for text on every surface it is used on, and 3:1 for
-`--ring`, in both themes and with every accent. Then name the projects that still have the old copy, if
-you know them, and update them only when asked.
+app. Keep a contrast of at least 4.5:1 for text on every surface it is used on, in both themes and with
+every accent. Then name the projects that still have the old copy, if you know them, and update them
+only when asked.
