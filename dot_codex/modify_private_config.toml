@@ -1,4 +1,11 @@
 {{- /* chezmoi:modify-template */ -}}
 #:schema https://developers.openai.com/codex/config-schema.json
 
-{{ includeTemplate "merge-config.tmpl" (dict "current" .chezmoi.stdin "managed" (includeTemplate "codex-config.toml" . | fromToml) "key" "mcp_servers" "format" "toml") }}
+{{- /* Codex keeps its own settings, such as the theme, in [tui], so only the managed ones are replaced. */ -}}
+{{- $managed := includeTemplate "codex-config.toml" . | fromToml -}}
+{{- $current := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $current = fromToml .chezmoi.stdin -}}
+{{- end -}}
+{{- $_ := set $managed "tui" (merge $managed.tui (get $current "tui" | default dict)) }}
+{{ includeTemplate "merge-config.tmpl" (dict "current" .chezmoi.stdin "managed" $managed "key" "mcp_servers" "format" "toml") }}
