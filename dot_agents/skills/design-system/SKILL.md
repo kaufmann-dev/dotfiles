@@ -50,9 +50,9 @@ the copied files only when the user asks for the current version of the theme.
   do:
   - Buttons and toggles are lower than 40px and not fully round. The `outline` button goes away: use
     `secondary`, and add a `soft` one with `bg-primary-soft text-primary-soft-foreground`.
-  - Links use `primary` instead of `primary-ink`, progress bars and accent icons use it instead of
-    `primary-line`, the hovered primary button uses `bg-primary/90` instead of `bg-primary-strong`, and
-    the thumb of a switch that is on has another color than `primary-foreground`.
+  - Links use `primary` instead of `primary-ink`, the hovered primary button uses `bg-primary/90`
+    instead of `bg-primary-strong`, and the thumb of a switch that is on has another color than
+    `primary-foreground`.
   - Inputs and selects are outlined instead of filled with `bg-input`.
   - Cards, dialogs, sheets, and drawers have a border, and the last three use `popover` instead of
     `card`. Overlays have their own color and blur instead of `bg-overlay backdrop-blur-overlay`.
@@ -105,14 +105,14 @@ fallback and not a choice.
 The accent also tints the grays and sets the dark background. It comes in these versions:
 
 - **`--primary`** is a fill with something on it, which always has the color `--primary-foreground`:
-  the label and icon of a button, the check in a checkbox, the thumb of a switch, the letter under a
-  block cursor. That color is light or dark depending on the accent and the theme, so never write
-  white, black, or `--background` there.
-- **`--primary-ink`** is the accent as text on the page itself, such as links.
-- **`--primary-line`** is the accent as icon or line there: icons, focus, progress, and arrows. In light
-  mode it can be brighter than text may be. Never use `--primary` for text, icons, or lines, because
-  yellow or teal is hard to see on white. Only a shape with an outline in `--primary-line`, such as a
-  folder icon, may be filled with it.
+  the label and icon of a button, the check in a checkbox, the thumb of a switch. That color is light
+  or dark depending on the accent and the theme, so never write white, black, or `--background` there.
+  It also colors progress bars and the icons of things that open, next to their name. Fill icons with a
+  closed shape, such as folders, in the same color as their outline.
+- **`--primary-ink`** is the accent as text on the page itself, such as links. Use it for nothing else:
+  in light mode it is darker, and looks like another color on icons and lines.
+- Lines and icons that carry meaning on their own, such as the focus ring and sort arrows, are too faint
+  in a pale accent. They use `--ring` or `--foreground`.
 - **`--primary-strong`** is `--primary` when hovered. Do not use opacity or a mix for that.
 - **`--primary-soft`** is a pale fill, with `--primary-soft-foreground` on it. It stands out on
   `--background` and on `--card`.
@@ -167,7 +167,7 @@ The accent also tints the grays and sets the dark background. It comes in these 
 ### Color
 
 - The interface is gray with one [accent](#accent). It marks the main action and what you can
-  follow or have switched on: the primary button, links, focus, checked controls, progress, and the
+  follow or have switched on: the primary button, links, checked controls, progress, and the
   icons of things that open, such as folders. Its soft version, `--primary-soft`, fills the actions
   beside the main one, the open tab, and selected things. The accent never decorates, but if a screen
   shows none of it, check whether its links and active controls are marked.
@@ -256,5 +256,5 @@ The accent also tints the grays and sets the dark background. It comes in these 
 
 When the user wants another value or rule for all apps, change it in this skill's source, not in an
 app. Keep a contrast of at least 4.5:1 for text on every surface it is used on, and 3:1 for
-`--primary-line`, in both themes and with every accent. Then name the projects that still have the old
-copy, if you know them, and update them only when asked.
+`--ring`, in both themes and with every accent. Then name the projects that still have the old copy, if
+you know them, and update them only when asked.
