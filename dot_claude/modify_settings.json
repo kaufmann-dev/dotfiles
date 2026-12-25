@@ -8,4 +8,6 @@
 {{- $_ := set $config "attribution" (dict "commit" "" "pr" "") -}}
 {{- $_ := set $config "permissions" $permissions -}}
 {{- $_ := set $config "skipDangerousModePermissionPrompt" true -}}
+{{- /* The classic renderer leaves the mouse to the terminal, so that dragging selects text there. */ -}}
+{{- $_ := set $config "tui" "default" -}}
 {{- toPrettyJson $config }}
