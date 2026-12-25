@@ -47,32 +47,11 @@ Use a Conventional Commit subject of at most 120 characters, in lowercase presen
 Start one only when I ask or when verification genuinely needs it. First check whether one is already running for this project: reuse it, and restart it if it does not respond. Never run duplicates; stop any extras you started, and tell me about extras you did not start.
 {{- if (index . "is_web_terminal") }}
 
-### Web-Terminal Podman Environment
+### Environment
 
-- This is Podman 6+ running rootlessly inside an unprivileged Coolify container. `DOCKER_HOST`
-  points to `$XDG_RUNTIME_DIR/podman/podman.sock`.
-- Expect `sqlite netavark pasta rootlessport` from
-  `podman info --format '{{ printf "{{.Host.DatabaseBackend}} {{.Host.NetworkBackend}} {{.Host.RootlessNetworkCmd}} {{.Host.RootlessPortForwarder}}" }}'`.
-  Netavark/Aardvark provide bridge, NAT, and DNS inside Pasta; `slirp4netns` is unnecessary.
-- Storage uses `fuse-overlayfs` with flattened ownership and Buildah chroot isolation. One UID/GID
-  is mapped; `/etc/subuid` and `/etc/subgid` are intentionally empty. Images needing multiple
-  persisted owners may not work.
-- For a single nonzero image identity, use
-  `--userns keep-id:uid=<container-uid>,gid=<container-gid>`.
-- Cgroups are not delegated: nested resource limits, cgroup-parent settings, privileged
-  containers, and published host ports below 1024 are unsupported. Preserve this security model;
-  add subordinate IDs, broader privileges, a host container socket, or `slirp4netns` only when the
-  user explicitly changes it.
-
-Diagnose failures in this order:
-
-1. Reproduce with native `podman`, then inspect state, exit code, and logs. Confirm smoke-test
-   commands exist in the image. Native success means a Testcontainers/Docker-client compatibility
-   failure, not a Podman failure.
-2. Test networking with a custom bridge, known-good server command, dynamic unprivileged host port,
-   DNS, and outbound traffic. A missing image executable is not a bridge failure.
-3. Treat supplementary-group and ownership warnings as single-ID mapping symptoms; apply the
-   image-specific `keep-id` mapping instead of changing networking.
+- If a container fails with a `chown` or "insufficient UIDs or GIDs" error, run it with `--userns keep-id:uid=<uid>,gid=<gid>`, using the IDs of the image's user. Do not edit `/etc/subuid` or `/etc/subgid`.
+- Image builds fail if they use `chown`, `COPY --chown`, or `RUN` as a non-root user. Do not change a project's Dockerfile to get around this; tell me that it cannot be built here.
+- CPU and memory limits have no effect, and privileged containers do not work. Do not try to change this.
 {{- end }}
 
 ## Plans
