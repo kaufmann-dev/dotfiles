@@ -111,8 +111,8 @@ The accent also tints the grays and sets the dark background. It comes in these 
   closed shape, such as folders, in the same color as their outline.
 - **`--primary-ink`** is the accent as text on the page itself, such as links. Use it for nothing else:
   in light mode it is darker, and looks like another color on icons and lines.
-- **`--ring`** is the accent as an outline: focus, and the edge of a selected table cell. In light mode it
-  is `--primary` itself. Never make it gray, black, or a darker version of the accent.
+- **`--ring`** is the accent as an outline: focus, and the edge of a selected table cell. It is
+  `--primary` itself in both themes. Never make it gray, black, or a lighter or darker version of it.
 - Small icons that carry meaning on their own, such as sort arrows, are too faint in a pale accent. They
   use `--foreground`.
 - **`--primary-strong`** is `--primary` when hovered. Do not use opacity or a mix for that.
