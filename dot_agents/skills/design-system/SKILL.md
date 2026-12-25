@@ -23,13 +23,14 @@ brand's main color.
    its own, remove it.
 5. **Load the fonts** from the app itself, not from a font service: Inter and JetBrains Mono, for
    example from `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono`.
-6. **Rebuild every screen** according to the rules below. Keep the app's features and wording, but not
-   its layout: new colors on old cards, sizes, and spacing do not give this look. Start with
-   [Layout](#layout). Remove the old theme, its variables, and its hard-coded colors, so that only one
-   look remains.
+6. **Rebuild every screen** according to the rules below. Think deeply about every screen and component
+   before you change it: what it is for, and how the rules serve it best in this app. Keep the app's
+   features and wording, but not its layout: new colors on old cards, sizes, and spacing do not give
+   this look. Start with [Layout](#layout). Remove the old theme, its variables, and its hard-coded
+   colors, so that only one look remains.
 7. **Look at every screen** in a browser, in light and dark, at desktop and phone width. Check that
    edges line up from section to section, and that hover, focus, and selection are visible on every
-   surface.
+   surface. If something looks wrong or is hard to see, fix it, and tell the user if a rule caused it.
 8. **Update the project's instructions.** Remove what describes the old look. If there is an
    `AGENTS.md`, add:
 
