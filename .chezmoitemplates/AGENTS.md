@@ -48,6 +48,7 @@ Start one only when I ask or when verification genuinely needs it. First check w
 {{- if (index . "is_web_terminal") }}
 
 - I cannot open `localhost` here. Run servers only for your own checks, and show me screenshots or a published page instead.
+- To show me a file, such as a screenshot, give me the plain link `https://terminal.kaufmann.dev/api/files/content/<absolute path without the leading slash>` instead of only its path. It opens images, PDFs, audio, video, and text files from any folder. Add `?view=markdown` for Markdown files. HTML files show only their source.
 - If a container fails with "insufficient UIDs or GIDs", or with "Invalid argument" when it changes a file owner or switches user, run it with `--userns keep-id:uid=<uid>,gid=<gid>`, using the IDs of the image's user. If it then fails to bind a port below 1024, add `--cap-add NET_BIND_SERVICE`. Do not edit `/etc/subuid` or `/etc/subgid`.
 - Images that need several users at the same time do not work. Use a different image.
 - With Testcontainers, set `keep-id` as `UsernsMode` in the container's host config.
