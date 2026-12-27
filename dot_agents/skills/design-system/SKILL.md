@@ -226,6 +226,8 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - Numbers that change or stand in columns use `font-variant-numeric: tabular-nums`.
 - Use Lucide icons, 16px in controls and 18px in icon-only buttons, in the color of the text next to
   them. Do not draw icons by hand or use emoji as icons.
+- Graphics that change with the theme are inline SVGs using `currentColor`, never an `<img>`: Safari
+  does not reliably apply dark mode inside images.
 
 ### Controls
 
