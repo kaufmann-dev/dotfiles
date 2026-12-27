@@ -28,6 +28,8 @@ After completing file changes in a Git repository, commit them on the current br
 
 Use a Conventional Commit subject of at most 120 characters, in lowercase present tense without a trailing period, such as `feat(scope): add thing`.
 
+Never add AI attribution, such as `Co-Authored-By`.
+
 ## Tools
 
 - Use `podman` instead of `docker` for all container operations.
