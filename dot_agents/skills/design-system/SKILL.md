@@ -58,6 +58,8 @@ the copied files only when the user asks for the current version of the theme.
   - Cards, dialogs, sheets, and drawers have a border, and the last three use `popover` instead of
     `card`. Overlays have their own color and blur instead of `bg-overlay backdrop-blur-overlay`.
   - Badges use faint tints instead of the tag colors, and tabs sit in a gray box.
+  - Table rows draw their own lines and hover. Remove both from the table's parts, also
+    `hover:bg-transparent` on single rows, and give the `<table>` the class `data-table`.
 - **Tailwind CSS 4 without shadcn:** use the generated utilities, such as `bg-card`,
   `text-muted-foreground`, and `border-border`, instead of palette colors like `bg-zinc-900`.
 - **Tailwind CSS 3:** import `theme.css` and map the same names in the Tailwind config. The colors are
@@ -191,7 +193,7 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - Everything is flat: no shadows, gradients, or glows. **Surfaces are solid:** `--background`, `--card`,
   `--sidebar`, and `--popover`, which menus and other small floating layers have, with a 1px `--border`.
 - **What lies on a surface is transparent:** `--muted`, `--secondary`, `--input`, `--accent`,
-  `--primary-soft`, `--selected`, and the tag colors. So it is as visible on a card, a sidebar, or a
+  `--primary-soft`, `--selected`, `--border-soft`, and the tag colors. So it is as visible on a card, a sidebar, or a
   hovered row as on the page, and needs no stronger color there. A color of the app that is used this
   way is transparent too.
 - All fills and lines have the same tint, in both themes: the further a gray is from white, or from black
@@ -258,7 +260,12 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - **Tags and statuses:** a 12px label in weight 500 on its tag color, such as `--success-tag` with
   `--success-tag-foreground`, or in `--foreground` on `--muted` if it is neutral.
 - **Tables:** 32px rows, 12px headings in weight 600, and `--border-soft` between the cells. Numbers
-  are aligned right.
+  are aligned right. A hovered row is filled from edge to edge, but not a heading row or a row of a single
+  wide cell. Its lines stay visible, equally strong on all sides. With Tailwind CSS the class `data-table`
+  from `theme.tailwind.css` does this. Elsewhere, copy how it does it: `border-collapse: separate`, lines
+  only on the right and bottom of cells, and `--border-soft-strong` for the line above a hovered row.
+- **Hovered cells**, such as days in a calendar, use `background-clip: padding-box`, so that the fill
+  covers none of their lines and all sides look alike.
 - **Empty lists and drop areas:** a dashed border on `--background`, with one sentence on what to do.
 - Without a component library, use native controls and style all they allow, including autofill and the
   opened list of a select (`appearance: base-select`, on devices with a mouse). Give every select its
