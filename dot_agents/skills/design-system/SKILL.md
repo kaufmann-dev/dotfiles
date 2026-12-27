@@ -260,8 +260,9 @@ The accent also tints the grays and sets the dark background. It comes in these 
 - **Tables:** 32px rows, 12px headings in weight 600, and `--border-soft` between the cells. Numbers
   are aligned right.
 - **Empty lists and drop areas:** a dashed border on `--background`, with one sentence on what to do.
-- Without a component library, use native controls and style all they allow, including the opened
-  list of a select (`appearance: base-select`, on devices with a mouse) and autofill.
+- Without a component library, use native controls and style all they allow, including autofill and the
+  opened list of a select (`appearance: base-select`, on devices with a mouse). Give every select its
+  own arrow, as far from the edge as the text on the other side.
 
 ### Restraint
 
