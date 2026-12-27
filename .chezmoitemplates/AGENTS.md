@@ -44,7 +44,7 @@ Use a Conventional Commit subject of at most 120 characters, in lowercase presen
 
 ## Development Servers and Containers
 
-Start one only when I ask or when verification genuinely needs it. First check whether one is already running for this project: reuse it, and restart it if it does not respond. Never run duplicates; stop any extras you started, and tell me about extras you did not start.
+Start one only when I ask or when verification genuinely needs it, and name containers `<project>-<purpose>`. First check whether one is already running for this project: reuse it, and restart it if it does not respond. Never run duplicates; stop any extras you started, and tell me about extras you did not start.
 {{- if (index . "is_web_terminal") }}
 
 - I cannot open `localhost`. To show me something, copy the file to `$WEB_TERMINAL_PREVIEWS` under a new, descriptive name such as `editing-a-site.png`, and tell me it is in Previews. Copy only what I should look at. Images, video, audio, PDFs, Markdown, JSONL tables, text, and self-contained HTML work. HTML cannot load other files, use the network, or use browser storage.
