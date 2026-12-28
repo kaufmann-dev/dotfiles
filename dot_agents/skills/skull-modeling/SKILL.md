@@ -19,8 +19,8 @@ it. This page is the overview. Read it, then only the chapter for your task.
 | Cut and move the jaws, design an implant or a plate           | [moving-and-fitting.md](references/moving-and-fitting.md) |
 | Look up JSON formats, sweep names, scan kinds, or error codes | [maskctl-reference.md](references/maskctl-reference.md)   |
 
-A new skull goes through them in this order: labelmap, repair, teeth, finishing. Printing, jaw surgery, and
-implants each start from the finished labelmap, on a branch of their own.
+A new skull goes through them in this order: labelmap, repair, teeth, finishing. Printing and jaw surgery
+each start from the finished labelmap, on a branch of their own. Implants start from the STL files that are printed.
 
 ## Start Here
 

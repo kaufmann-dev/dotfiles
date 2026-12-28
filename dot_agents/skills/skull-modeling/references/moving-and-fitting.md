@@ -1,7 +1,7 @@
 # Move Jaws, Design Fitting Parts
 
 Contents: [Principle](#principle) · [Head directions](#head-directions) · [Cut and move](#cut-and-move) ·
-[Upper jaw](#upper-jaw-le-fort-i) · [Lower jaw](#lower-jaw-sagittal-split) · [Implants](#implants-and-plates)
+[Upper jaw](#upper-jaw-le-fort-i) · [Lower jaw](#lower-jaw-sagittal-split) · [Implants](#implants) · [Plates](#plates-and-simple-parts)
 
 For models and science projects only. This is not surgical planning, and nothing made here goes into a body.
 
@@ -75,10 +75,60 @@ The real cut splits the ramus lengthwise: level above the mandibular foramen ins
 edge, upright on the outside near the second molar. For a model, the simplest cut that shows the movement is
 enough. Ask how true it should be.
 
-## Implants and Plates
+## Implants
 
-Build the part on the bone at its original position. The underside then follows the bone by itself, and the
-part moves with the piece it sits on.
+Tried for the jaw angles and for the lower orbital rim with the cheekbone. Design against the **STL of the bone that
+is printed**, not against the labelmap: smoothing the mesh moves the surface by more than the gap. A script with the
+design numbers in tables at the top works better than sculpting, because every wish ("2 mm less at the angle") is one
+number.
+
+**Measure first:** widths at the jaw angles and the cheek arches, height of the lower border on both sides, jaw angle,
+chin width, positions of the nerve openings. Ask which areas the owner wants to change, and leave the others alone.
+
+**Shape:** an implant is the smoothed bone, pushed outwards, minus the bone and the gap.
+
+```python
+# bone: signed distance to the mesh on a 0.3 mm grid, negative inside. move: mm per voxel (x, y, z).
+base = gaussian_filter(bone, 2.4 / H)                      # hides muscle marks; 1.0 for a thin rim
+swept = minimum.reduce([sample(base, position - t * move) for t in linspace(0, 1, 7)])
+f = minimum(swept, bone - (GAP + EDGE))                    # at least EDGE thick, so that the outline is clean
+f = maximum(f, -distance_inside_outline)                   # smooth maximum, about 1 mm
+f = maximum(f, GAP - bone)                                 # f < 0 is the implant
+```
+
+- Unroll the bone: way along the jaw border (or angle around a vertical axis behind the cheek) against height. Draw the
+  outline there, and give the push as a smooth curve along the way, rising from the outline inwards.
+- Smoothing costs 1 to 2 mm of the push. Measure the result on the mesh and raise the numbers until it fits the plan.
+- Let the thickness of a jaw angle grow down to the corner. Full thickness high on the ramus looks boxy from the front.
+- Plan the new lower border as one height for both sides. Mirroring one implant copies the unevenness of the bone.
+- Keep only the outer side of the cheekbone. The sweep also fills its inside, and then the piece cannot be put on.
+- Smooth the finished mesh a little (Taubin). It removes grid marks and needle-thin triangles that later cross.
+
+| Place                | Usual in mm                         | Extreme |
+| -------------------- | ----------------------------------- | ------- |
+| Jaw angle, sideways  | 4-8 per side                        | 3-25    |
+| Jaw angle, downwards | 2-6                                 | 12-15   |
+| Jaw body             | 2-5                                 | 7       |
+| Chin                 | 4-10 forwards, 3-6 down, 33-37 wide | 12      |
+| Orbital rim          | 2-5 up, 2-4 forwards                | 5       |
+| Cheekbone            | 3-6.5                               | 6.5     |
+| Cheek arch           | 1-5, thinning out backwards         | 8       |
+| Outline              | 0.5-1, for a printer 0.8-1          | -       |
+| Gap to the bone      | 0.3 for a printed model             | 0.2     |
+
+The numbers come from surgeons' pages, papers, and patients' plans. They show what is common, not what is good.
+Typical faults there: jaw as wide as the cheek arches (stay at least 5 mm narrower), chin wider than 40, sharp corners,
+sudden edges, volume in the hollow below the cheekbone, no lip over the orbital rim.
+
+**Check** with the finished meshes: one closed shell, smallest gap at least 0.2 mm, at least 5 mm to the mental and
+infraorbital foramen, and a straight way off the bone on which nothing touches. Hard pieces that wrap around the jaw
+have to be split. A stand that holds the jaw at the angles is in the way: rest the jaw on the chin and on its inner
+sides, and check that its centre of gravity lies between the rests.
+
+## Plates and Simple Parts
+
+For a part that is designed in the labelmap. Tested with a simple shape only. Build the part on the bone at its
+original position. The underside then follows the bone by itself, and the part moves with the piece it sits on.
 
 ```bash
 # A finer copy of the region. World positions stay the same.
@@ -107,8 +157,6 @@ maskctl -w part.work mesh implant.stl --labels implant --transform move.json --j
 - **Which surface?** Fit the part to the version that is printed. The print branch and the finished skull
   differ, and `mesh` smooths both sides a little: a gap of 0.14 mm between the labels became 0.03 mm between
   the surfaces. Plan 0.3 to 0.5 mm for a normal printer.
-- **Shape:** edges taper onto the bone, no undercuts that stop it from sliding on, holes for screws only as
-  decoration. Keep nerve openings (mental, infraorbital) free with a margin.
 - **Other side:** `scan symmetry` gives the mirror plane. Build the part again with mirrored coordinates,
   because the bone differs.
 - **A plate across a cut** needs the moved position of both pieces. Build it on a temporary `export --pose`
