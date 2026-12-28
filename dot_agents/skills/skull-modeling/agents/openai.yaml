@@ -1,0 +1,7 @@
+interface:
+  display_name: "Skull Modeling"
+  short_description: "Turn CT scans into a finished, printable skull model"
+  default_prompt: "Use $skull-modeling to work on this skull model with segctl and maskctl."
+
+policy:
+  allow_implicit_invocation: true

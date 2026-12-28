@@ -86,6 +86,7 @@ Skills deploy to `~/.agents/skills/`. Skills marked `No` under Auto-invoke requi
 | `readme-md`            | Create and fix short, scannable READMEs; move technical detail to AGENTS.md or cut it         | Yes         |
 | `revisit`              | Rework a project built by a weaker model to the standard of the current one                   | No          |
 | `scaffold-web`         | Create a new web app with my design system, OIDC auth, compliance links, Coolify, and docs    | No          |
+| `skull-modeling`       | Turn head CTs into finished, printable skull models with `segctl` and `maskctl`               | Yes         |
 | `synthetic-student`    | Simulate student quiz attempts as an HTML report with a play-along timer and key corrections  | No          |
 | `ui-cleanup`           | Clean up duplicated and inconsistent frontend UI when explicitly requested                    | No          |
 | `ui-design-principles` | Apply UI guardrails to any app, whatever its look, and preserve the design it has             | Yes         |
