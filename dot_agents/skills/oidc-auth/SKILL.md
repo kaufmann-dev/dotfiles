@@ -30,7 +30,7 @@ administrator must apply.
   whether provider admission must be restricted or the application must add per-user authorization
   and isolation.
 - After OIDC login, use the chosen library's server-side session with an HttpOnly cookie. Sessions
-  expire seven days after login and are never extended; require login afterwards. Do not request
+  expire 30 days after login, the only limit: never extend them and add no idle timeout. Do not request
   `offline_access` or use provider tokens as the application session.
 - Logout must end the local session and use OIDC RP-Initiated Logout, even when it ends
   provider-wide SSO. If the library does not do this natively, redirect to the discovered
@@ -54,7 +54,7 @@ the provider's `discoveryUrl`. PKCE is on by default and the default token authe
 `client_secret_post`; do not override either. Disable email/password sign-in. Start sign-in from
 the login screen with `authClient.signIn.social({ provider: providerId, callbackURL })`, passing
 the validated return destination as `callbackURL`; no generic OAuth client plugin is needed. Set
-`session: { expiresIn: 60 * 60 * 24 * 7, disableSessionRefresh: true }`. The callback path is
+`session: { expiresIn: 60 * 60 * 24 * 30, disableSessionRefresh: true }`. The callback path is
 `/api/auth/callback/<providerId>`. `authClient.signOut({ callbackURL })` performs
 provider logout through the discovered `end_session_endpoint`.
 
