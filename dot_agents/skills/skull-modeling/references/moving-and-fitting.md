@@ -3,7 +3,7 @@
 Contents: [Principle](#principle) · [Head directions](#head-directions) · [Cut and move](#cut-and-move) ·
 [Movement](#choose-the-movement) · [Asymmetry](#straighten-an-uneven-jaw) · [Upper jaw](#upper-jaw-le-fort-i) ·
 [Lower jaw](#lower-jaw-sagittal-split) · [Hold the pieces](#hold-the-pieces) · [Implants](#implants) ·
-[Plates](#plates-and-simple-parts)
+[Labelmap parts](#parts-designed-in-the-labelmap) · [Report](#report)
 
 For models and science projects only. This is not surgical planning, and nothing made here goes into a body.
 
@@ -114,7 +114,7 @@ orbits and cheekbones), because a plane through the whole skull already contains
 - **One correction for both jaws** (turn, level, shift) keeps the bite. Levelling presses the raised side into the
   skull, so lower both jaws by a few tenths and check the distance.
 - **What it cannot fix:** a lower border that is uneven while the teeth are level, and the jaw angles, which stay with
-  the ramus. A thin implant on the higher side can fill the border down to the mirrored other side.
+  the ramus. Let the jaw implants even them out. A separate small piece for the chin edge is hard to align.
 - Report what remains at each place, also where levelling the front made the back slightly worse.
 
 ## Upper Jaw (Le Fort I)
@@ -160,10 +160,23 @@ relative to the scan, not to the jaw, so its numbers have to include the movemen
 
 ## Hold the Pieces
 
-From papers, not tried yet. Upper jaw: four L-shaped plates, two at the edge of the nose opening and two at the cheek
-buttress; two plates alone were far weaker on plastic skulls. Lower jaw: one plate per side across the outer cut up to
-10 mm, more beyond that. Real plates are 0.5 to 1 mm thick, printed ones have to be thicker. Design plates and screw
-holes on the moved pieces.
+Built and checked on a real skull; not yet printed. **Upper jaw:** four L-shaped plates, two beside the nose
+opening and two below the cheekbones. Two alone were far weaker on plastic skulls. **Lower jaw:** one plate
+per side across the outer cut, high enough to stay clear of a jaw implant. From 10 mm on, two plates or long
+screws held best in a computer model, so an implant that also crosses the cut helps. Real plates are 0.6 to 1
+mm thick. Print them at about 1.5 mm, 4 mm wide, with rings of 6 mm around the holes. Nobody has tested how
+much printed ones hold.
+
+- **Choose the screws from a map first.** Look at the bone square to the plate and draw the thickness of the first wall,
+  the cut, the implants, and the nerve openings. Good bone lies in the rim of the nose opening and in the buttress
+  below the cheekbone; the wall between them is thin.
+- **Check every screw** 5 mm deep along its axis: at least 1.5 mm of bone, and at least 1.5 mm to every root. When it is
+  too close, map the distance around it. Moving it down does not help beside a long root.
+- **Shape:** turn the moved bone so that the view runs along one grid axis. Count everything behind the first bone as
+  bone, or the plate grows into the sinus. Close the steps with a 4 mm ball, take a layer of even thickness on top, and
+  trim it to a strip with rings. The plate then bends softly over a step and leaves the gap behind it empty.
+- Design one side, mirror the numbers, and build the other side on its own bone.
+- Build the implants first and keep the plates 0.6 mm away from them.
 
 Jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to the result. The
 bone has a gap and a step at the outer cut, and a piece shaped on it copies the step and locks. Shape it on the two
@@ -180,8 +193,9 @@ Tried for the jaw angles, the lower orbital rim with the cheekbone, and one side
 gap. A script with the design numbers in tables at the top works better than sculpting, because every wish ("2 mm less
 at the angle") is one number.
 
-**Measure first:** widths at the jaw angles and the cheek arches, height of the lower border on both sides, jaw angle,
-chin width, positions of the nerve openings. Ask which areas the owner wants to change, and leave the others alone.
+**Measure first:** widths at the jaw angles and the cheek arches, height of the lower border on both sides,
+jaw angle, chin width, slope of the lower border against the Frankfort plane, positions of the nerve openings.
+Ask which areas the owner wants to change, and leave the others alone.
 
 **Shape:** an implant is the smoothed bone, pushed outwards, minus the bone and the gap.
 
@@ -202,11 +216,20 @@ f = maximum(f, GAP - bone)                                 # f < 0 is the implan
   bulge.
 - Let the thickness of a jaw angle grow down to the corner. Full thickness high on the ramus looks boxy from the
   front.
-- Plan the new lower border as one height for both sides. Mirroring one implant copies the unevenness of the bone.
+- **Symmetry:** join the bone with its own mirror image, add the wanted corner, and use this one target shape for both
+  sides. Each implant fills up to it, so the two differ in thickness and the jaw becomes even. Mirroring one implant
+  copies the unevenness of the bone. Print left minus right along the lower border, the back edge, and the outer face.
+- Continue the curve that the bone already has. If the ramus flares outwards above the corner, let the implant flare on.
+- Draw the lower edge as one even line from the corner to the front end, also across a cut or a dip in the bone. Use one
+  long piece per side instead of two short ones.
+- A lower corner also flattens the slope of the lower border. Report the new slope.
 - After a large jaw advancement, the orbital rim and the cheekbone fall behind. Make those pieces stronger to match, 7
   to 9 mm, and thin them out at the nose so that they do not end in a step.
 - Large is fine, sharp is not. Large pieces look natural when the edges run out into the bone over 10 mm or more.
   Remove ridges as well as creases: close the shape with a ball, then open it with a smaller one.
+- **No walls:** an edge can look thin from the front and still end in a step of several millimetres inside the orbit.
+  Limit the thickness by the distance to the bare bone, about 0.6 mm per mm, and check it in cross-sections.
+- Long thin ends beside the nose and on the cheek arch make a piece hard to fit. End it earlier.
 - Do not smooth thin bone, such as the rim beside the nose, by more than 1 mm before pushing. It vanishes, and the
   piece ends abruptly there. Smooth the finished surface instead.
 - A jaw angle looks natural with a slim tip up the back edge, full thickness only along the lower edge and the corner,
@@ -238,7 +261,7 @@ infraorbital foramen, and a straight way off the bone on which nothing touches. 
 have to be split. A stand that holds the jaw at the angles is in the way: rest the jaw on the chin and on its inner
 sides, and check that its centre of gravity lies between the rests.
 
-## Plates and Simple Parts
+## Parts Designed in the Labelmap
 
 For a part that is designed in the labelmap. Tested with a simple shape only. Build the part on the bone at its
 original position. The underside then follows the bone by itself, and the part moves with the piece it sits on.
@@ -272,7 +295,14 @@ maskctl -w part.work mesh implant.stl --labels implant --transform move.json --j
   the surfaces. Plan 0.3 to 0.5 mm for a normal printer.
 - **Other side:** `scan symmetry` gives the mirror plane. Build the part again with mirrored coordinates,
   because the bone differs.
-- **A plate across a cut** needs the moved position of both pieces. Build it on a temporary `export --pose`
-  copy and write it without a transform.
+- **A plate across a cut** is better built on the finished STL files, see [Hold the Pieces](#hold-the-pieces).
 - Show it on the skull from the front, the side, and obliquely, and give the smallest gap and the thinnest
   place in the report.
+
+## Report
+
+A PDF of the plan has to make sense to someone who was not there. Describe the plan only. Leave out names of
+versions, the owner's pictures, earlier attempts, open tasks, and anything about printing, unless the owner
+asks for it. Do not add a line about what it is for; ask. Explain special terms and points, name the source of
+numbers from papers, and keep the limits of the plan. Take measurements from the finished meshes, and check
+that no picture cuts off the skull by accident.

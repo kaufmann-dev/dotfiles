@@ -1,6 +1,6 @@
 ---
 name: skull-modeling
-description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, and implants that fit. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, or a labelmap of a skull, jaw, or teeth.
+description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, plates, and implants that fit. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, or a labelmap of a skull, jaw, or teeth.
 ---
 
 # Skull Modeling
