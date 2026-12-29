@@ -1,9 +1,9 @@
 # Print Version, STL Files, Stand
 
-## Two Models, Two Branches
+## Two Models, Two Folders
 
-The finished labelmap stays accurate. A print version is a simplified copy on a branch of its own
-(`maskctl branch create print --from BRANCH`), and its simplifications never go back. Ask what the owner
+The finished labelmap stays accurate. A print version is a simplified copy in a folder of its own, with its own
+history (`maskctl init copy.nii.gz` there), and its simplifications never go back. Ask what the owner
 wants: an exact copy with open sinuses and canals, or a sturdy print. For a sturdy print this was accepted:
 
 - **Outside: exactly the finished model.** Styloid processes, thin plates under the skull, and all edges stay.
@@ -21,7 +21,7 @@ wants: an exact copy with open sinuses and canals, or a sturdy print. For a stur
 
 Traps: a step that dropped tiny spikes also removed a paper-thin piece of the orbit roof, so rebuild from
 before such a step instead of patching. Filling left bone-labelled crumbs between teeth: run `scan contacts`
-and look at slices. Saved checks for canals fail on this branch on purpose.
+and look at slices. Saved checks for canals fail on this copy on purpose.
 
 ## STL Files
 

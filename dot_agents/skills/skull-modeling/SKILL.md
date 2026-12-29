@@ -19,8 +19,9 @@ it. This page is the overview. Read it, then only the chapter for your task.
 | Cut and move the jaws, design an implant or a plate           | [moving-and-fitting.md](references/moving-and-fitting.md) |
 | Look up JSON formats, sweep names, scan kinds, or error codes | [maskctl-reference.md](references/maskctl-reference.md)   |
 
-A new skull goes through them in this order: labelmap, repair, teeth, finishing. Printing and jaw surgery
-each start from the finished labelmap, on a branch of their own. Implants start from the STL files that are printed.
+A new skull goes through them in this order: labelmap, repair, teeth, finishing. Printing starts
+from the finished labelmap. Jaw surgery and implants start from the finished STL files, in a folder of their own that
+only reads the base.
 
 ## Start Here
 
@@ -104,6 +105,7 @@ values.
 | Clean-up of small islands removed real, thin bone                   | List them with `scan islands` and look before you drop anything                 |
 | A check passed although the canal was closed                        | Force the way with `--via`, and test the check on a version that is wrong       |
 | The numbers improved and the model looked worse                     | Judge teeth and surfaces by close-up renders. The owner prefers a crafted look  |
+| An average said "level", and the owner saw a slant                  | Compare left and right place by place, and report what is left over             |
 | The report said "done", and the owner found the defect              | Look from front, back, both sides, below, and inside before you report          |
 
 When the owner sends a screenshot with marked spots, find every one of them in voxel coordinates and answer

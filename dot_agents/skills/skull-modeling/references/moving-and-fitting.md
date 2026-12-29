@@ -1,8 +1,9 @@
 # Move Jaws, Design Fitting Parts
 
 Contents: [Principle](#principle) · [Head directions](#head-directions) · [Cut and move](#cut-and-move) ·
-[Movement](#choose-the-movement) · [Upper jaw](#upper-jaw-le-fort-i) · [Lower jaw](#lower-jaw-sagittal-split) ·
-[Hold the pieces](#hold-the-pieces) · [Implants](#implants) · [Plates](#plates-and-simple-parts)
+[Movement](#choose-the-movement) · [Asymmetry](#straighten-an-uneven-jaw) · [Upper jaw](#upper-jaw-le-fort-i) ·
+[Lower jaw](#lower-jaw-sagittal-split) · [Hold the pieces](#hold-the-pieces) · [Implants](#implants) ·
+[Plates](#plates-and-simple-parts)
 
 For models and science projects only. This is not surgical planning, and nothing made here goes into a body.
 
@@ -10,8 +11,12 @@ For models and science projects only. This is not surgical planning, and nothing
 
 Bone is never resampled. The labelmap stays where it is, a cut only changes labels, and a **pose** saves the
 movement as a few numbers. `render`, `scan contacts`, and `mesh` apply it when they run. A change from 4 to 5
-mm starts from the original position, so errors do not add up. Work on a branch of its own. The finished skull
-stays whole.
+mm starts from the original position, so errors do not add up. The finished skull stays whole.
+
+**Two ways.** For a quick look at a movement, use the labelmap and poses as below. For the final pieces, cut the
+finished STL files with a script that holds the movement and the cuts as numbers at the top, in a folder of its own.
+The surface stays as it was, and another variant is a copy of the folder. Ask which STL is the base: the full-detail
+one is accurate but delicate to print, the printing one is solid.
 
 `export --pose` does resample. Use it only for temporary copies.
 
@@ -62,14 +67,19 @@ Ask for the goal first: which profile the owner wants, whether a forward chin is
 picture. Averages only describe what is common. They are not a reason to talk the owner out of a goal.
 
 Then measure, in the head frame, on slices and tooth heights: how far the upper jaw (point A), the lower jaw (B), and
-the chin lie in front of or behind an upright line through the nasion, the slope of the tooth plane from the incisors to
-the first molars, the midlines, and height differences between left and right. Without a clear goal, show two or three
-variants next to the current state, from the side with the upright line and from the front, and let the owner choose.
+the chin lie in front of or behind an upright line through the nasion, the slope of the tooth plane from the incisors
+to the first molars, the midlines, and height differences between left and right. Without a clear goal, show two or
+three variants next to the current state, from the side with the upright line and from the front, and let the owner
+choose.
 
 **From a plan picture:** fit the skin outline of the CT to the photo of the current state (scale, turn, shift), which
 gives mm per pixel. Then read how far the outline moves at the base of the nose, the lips, and the chin. Equal shifts
 mean a straight movement, different ones a tilt. A lower edge that stays level means nothing moves down. Skin follows
 the bone only partly, so the bone has to move at least as far. Say so when a plan needs more than the table below.
+Photos with a different head position make the chin value unreliable by several millimetres.
+
+**Moving the upper jaw down (downgrafting)** makes the face longer and shows more teeth. Check the height of the lower
+face and how far the upper front teeth reach below the lip line before you suggest it.
 
 | Planned movement                 | Usual in mm     | Extreme |
 | -------------------------------- | --------------- | ------- |
@@ -82,11 +92,30 @@ the bone only partly, so the bone has to move at least as far. Say so when a pla
 
 From eleven planning tables and papers. They are plans, and real results fall short of them. What to watch for:
 
+- The extremes are not hard limits. About 10 mm for both jaws is common against sleep apnea. Beyond that, bone grafts
+  and stronger plates are usual, and the bone slips back more easily.
 - One jaw has no single number. With a tilt, every point moves differently, so name the point with each value.
 - "Clockwise" and "counterclockwise" are often mixed up. Say which end goes up or down.
-- **Front up, back down** pushes the chin forwards by about 0.6 mm per degree and flattens the lower border. It suits a
-  weak chin and a steep tooth plane. **Front down** does the opposite: less chin, steeper border.
+- **Front up, back down** pushes the chin forwards by about 0.6 mm per degree and flattens the lower border. It suits
+  a weak chin and a steep tooth plane. **Front down** does the opposite: less chin, steeper border.
 - A chin value in a plan contains the jaw movement, the tilt, and the chin cut. Do not add the cut again.
+
+## Straighten an Uneven Jaw
+
+Ask whether the surgery should also correct asymmetry. Then measure against the **upper face** (mirror plane of the
+orbits and cheekbones), because a plane through the whole skull already contains the uneven jaw.
+
+- **Measure three things:** middle of the front teeth and of the chin, direction of the tooth row, and height left
+  against right.
+- **Compare heights place by place:** each pair of teeth, and the lower border every few millimetres. One slope fitted
+  over the whole tooth row hides a slant that exists only in front.
+- **Bone or teeth?** Compare crown tips, root tips, nose floor, and palate. If the roots and the bone slant too, it is
+  the jaw. If only the crowns do, it is the teeth, and moving the jaw is the wrong answer.
+- **One correction for both jaws** (turn, level, shift) keeps the bite. Levelling presses the raised side into the
+  skull, so lower both jaws by a few tenths and check the distance.
+- **What it cannot fix:** a lower border that is uneven while the teeth are level, and the jaw angles, which stay with
+  the ramus. A thin implant on the higher side can fill the border down to the mirrored other side.
+- Report what remains at each place, also where levelling the front made the back slightly worse.
 
 ## Upper Jaw (Le Fort I)
 
@@ -103,27 +132,31 @@ line than planes in `select`:
 - Check that every piece is one piece, and that it holds the whole palate.
 
 Moving only the upper jaw makes the teeth overlap. The lower jaw has to follow. When the back of the jaw moves
-down, a wedge opens at the back of the cut. The other way it pushes bone into bone, which has to be trimmed.
+down, a wedge opens at the back of the cut. The other way it pushes bone into bone, which has to be trimmed. A
+movement straight forward leaves a step in front, and a wedge at the side where the cut slopes, which opens the sinus.
 
 ## Lower Jaw (Sagittal Split)
 
-Cut and moved on a real skull; not yet printed. Three pieces: the front part with the teeth and the nerve canal, and two
-ramus pieces with the joint and the jaw angle. The ramus pieces stay in place. Give the front part **the same pose** as
-the upper jaw, best as one piece of the pose, and the bite stays as it was. A separate chin piece moves relative to the
-scan, not to the jaw, so its numbers have to include the movement of the jaw.
+Cut and moved on a real skull; not yet printed. Three pieces: the front part with the teeth and the nerve canal, and
+two ramus pieces with the joint and the jaw angle. The ramus pieces stay in place. Give the front part **the same
+pose** as the upper jaw, best as one piece of the pose, and the bite stays as it was. A separate chin piece moves
+relative to the scan, not to the jaw, so its numbers have to include the movement of the jaw.
 
 - **Inner cut:** level, just above the lingula, at most 7 mm above the opening of the nerve canal. It ends 5 to 6 mm
   behind the lingula. From there the edge runs down and forwards, so that the jaw angle stays with the ramus.
-- **Outer cut:** upright at the second molar, right through the lower border.
+- **Outer cut:** upright at the second molar, right through the lower border. The border behind it stays with the
+  ramus.
 - **Between them:** a smooth surface about 3.5 mm inside the outer face, at most half the thickness. Fit a low-order
-  surface to the outer face, without the rounded lower border. Voxels of the teeth and next to them go to the front
-  part.
-- The ramus gets wider to the back, so the front part pushes into the outer plates when it moves forwards: about 2 mm
-  deep for 5 mm. Turn the ramus pieces outwards a little around the joint, by a few degrees, and trim the rest from
-  the inner face of the plates.
-- For printing, make the same cuts in the finished STL files: intersect the mesh with a closed cutting body and take the
-  difference for the other side. The outer surface stays as it was printed. Trim the ramus with the front part grown by
-  0.25 mm. Cut root tips flush with the split, or they stick out of it.
+  surface to the outer face, and bend it inwards over the last 3 to 9 mm above the lower edge. Without the bend, the
+  split comes out on the outer side above the border. Check with rays from outside where it comes out.
+- **Wisdom teeth** keep moving after the scan. Ask whether they still lie there before a cut goes around them.
+- **Overlap:** the ramus gets wider to the back, so the front part pushes into the outer plates when it moves
+  forwards. Turn the ramus pieces outwards around the joint by 2 to 3 degrees, until nothing comes through the outer
+  wall. Surgeons grind down the spots that still press. In a model, ask first: whole pieces that lie inside each other
+  show the conflict better, but have to be printed as one part. Never remove bone without showing it.
+- **Gap:** the outer gap that the movement leaves stays empty, so that bone could grow in.
+- In the STL files, intersect the mesh with a closed cutting body and take the difference for the other side. Cut root
+  tips flush with the split, or they stick out of it.
 
 ## Hold the Pieces
 
@@ -132,17 +165,20 @@ buttress; two plates alone were far weaker on plastic skulls. Lower jaw: one pla
 10 mm, more beyond that. Real plates are 0.5 to 1 mm thick, printed ones have to be thicker. Design plates and screw
 holes on the moved pieces.
 
-Jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to the result. The bone
-has a gap and a step at the outer cut, and a piece shaped on it copies the step and locks. Shape it on the two real
-pieces together with a stretched copy of the uncut jaw, whose movement fades from one side of the cut to the other over
-10 mm. Such an implant also works as a plate, with two screws on each side of the cut.
+Jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to the result. The
+bone has a gap and a step at the outer cut, and a piece shaped on it copies the step and locks. Shape it on the two
+real pieces together with a stretched copy of the uncut jaw, whose movement fades from one side of the cut to the
+other over 10 mm. Such an implant also works as a plate, with two or three screws on each side of the cut. It bridges
+the gap only low down, with a dip in its upper edge, and must not reach into it. In real surgery, jaw angle implants
+usually follow 6 to 12 months later, on the healed bone. After every change to the cuts or the movement, build the
+implants again.
 
 ## Implants
 
-Tried for the jaw angles and for the lower orbital rim with the cheekbone. Design against the **STL of the bone that
-is printed**, not against the labelmap: smoothing the mesh moves the surface by more than the gap. A script with the
-design numbers in tables at the top works better than sculpting, because every wish ("2 mm less at the angle") is one
-number.
+Tried for the jaw angles, the lower orbital rim with the cheekbone, and one side of the chin edge. Design against the
+**STL of the bone that is printed**, not against the labelmap: smoothing the mesh moves the surface by more than the
+gap. A script with the design numbers in tables at the top works better than sculpting, because every wish ("2 mm less
+at the angle") is one number.
 
 **Measure first:** widths at the jaw angles and the cheek arches, height of the lower border on both sides, jaw angle,
 chin width, positions of the nerve openings. Ask which areas the owner wants to change, and leave the others alone.
@@ -154,19 +190,27 @@ chin width, positions of the nerve openings. Ask which areas the owner wants to 
 base = gaussian_filter(bone, 2.4 / H)                      # hides muscle marks; 1.0 for a thin rim
 swept = minimum.reduce([sample(base, position - t * move) for t in linspace(0, 1, 7)])
 f = minimum(swept, bone - (GAP + EDGE))                    # at least EDGE thick, so that the outline is clean
-f = maximum(f, -distance_inside_outline)                   # smooth maximum, about 1 mm
+f = minimum(f, closing(f, ball))                           # fills creases; ball 15 to 30 mm
+f = maximum(f, -distance_inside_outline)                   # smooth maximum, 0.7 mm; softer frays the edge
 f = maximum(f, GAP - bone)                                 # f < 0 is the implant
 ```
 
-- Unroll the bone: way along the jaw border (or angle around a vertical axis behind the cheek) against height. Draw the
-  outline there, and give the push as a smooth curve along the way, rising from the outline inwards.
+- Unroll the bone: way along the jaw border (or angle around a vertical axis behind the cheek) against height. Draw
+  the outline there, and give the push as a smooth curve along the way, rising from the outline inwards.
 - Smoothing costs 1 to 2 mm of the push. Measure the result on the mesh and raise the numbers until it fits the plan.
 - Start narrow at the jaw angle, with 3 to 4 mm per side, and widen on request. 6 mm is usual and still looked like a
   bulge.
-- Let the thickness of a jaw angle grow down to the corner. Full thickness high on the ramus looks boxy from the front.
+- Let the thickness of a jaw angle grow down to the corner. Full thickness high on the ramus looks boxy from the
+  front.
 - Plan the new lower border as one height for both sides. Mirroring one implant copies the unevenness of the bone.
-- After a large jaw advancement, the orbital rim and the cheekbone fall behind. Make those pieces stronger to match, 7 to
-  8 mm, and thin them out at the nose so that they do not end in a step.
+- After a large jaw advancement, the orbital rim and the cheekbone fall behind. Make those pieces stronger to match, 7
+  to 9 mm, and thin them out at the nose so that they do not end in a step.
+- Large is fine, sharp is not. Large pieces look natural when the edges run out into the bone over 10 mm or more.
+  Remove ridges as well as creases: close the shape with a ball, then open it with a smaller one.
+- Do not smooth thin bone, such as the rim beside the nose, by more than 1 mm before pushing. It vanishes, and the
+  piece ends abruptly there. Smooth the finished surface instead.
+- A jaw angle looks natural with a slim tip up the back edge, full thickness only along the lower edge and the corner,
+  and a lower edge that runs evenly into the chin.
 - Keep only the outer side of the cheekbone. The sweep also fills its inside, and then the piece cannot be put on.
 - Smooth the finished mesh a little (Taubin). It removes grid marks and needle-thin triangles that later cross.
 
@@ -187,7 +231,7 @@ Typical faults there: jaw as wide as the cheek arches (stay at least 5 mm narrow
 sudden edges, volume in the hollow below the cheekbone, no lip over the orbital rim.
 
 **Show** the bone alone, the old version, and the new one next to each other from the front. The side view hides too
-much width.
+much width. Look from behind and below yourself: a crease on the inner back edge shows in no other view.
 
 **Check** with the finished meshes: one closed shell, smallest gap at least 0.2 mm, at least 5 mm to the mental and
 infraorbital foramen, and a straight way off the bone on which nothing touches. Hard pieces that wrap around the jaw
@@ -223,7 +267,7 @@ maskctl -b surgery pose show plan_a --piece upper -o move.json --json
 maskctl -w part.work mesh implant.stl --labels implant --transform move.json --json
 ```
 
-- **Which surface?** Fit the part to the version that is printed. The print branch and the finished skull
+- **Which surface?** Fit the part to the version that is printed. The printing version and the finished skull
   differ, and `mesh` smooths both sides a little: a gap of 0.14 mm between the labels became 0.03 mm between
   the surfaces. Plan 0.3 to 0.5 mm for a normal printer.
 - **Other side:** `scan symmetry` gives the mirror plane. Build the part again with mirrored coordinates,
