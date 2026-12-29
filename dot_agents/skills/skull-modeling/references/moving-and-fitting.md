@@ -58,11 +58,18 @@ maskctl -b surgery mesh upper.stl --labels upper_jaw,teeth_upper --pose plan_a -
 
 ## Choose the Movement
 
-Measure first, in the head frame, on slices and tooth heights: how far the upper jaw (point A), the lower jaw (B), and
+Ask for the goal first: which profile the owner wants, whether a forward chin is welcome, and whether there is a plan
+picture. Averages only describe what is common. They are not a reason to talk the owner out of a goal.
+
+Then measure, in the head frame, on slices and tooth heights: how far the upper jaw (point A), the lower jaw (B), and
 the chin lie in front of or behind an upright line through the nasion, the slope of the tooth plane from the incisors to
-the first molars, the midlines, and height differences between left and right. The movement follows from these numbers,
-not from what is popular. Show two or three variants next to the current state, from the side with the upright line and
-from the front, and let the owner choose.
+the first molars, the midlines, and height differences between left and right. Without a clear goal, show two or three
+variants next to the current state, from the side with the upright line and from the front, and let the owner choose.
+
+**From a plan picture:** fit the skin outline of the CT to the photo of the current state (scale, turn, shift), which
+gives mm per pixel. Then read how far the outline moves at the base of the nose, the lips, and the chin. Equal shifts
+mean a straight movement, different ones a tilt. A lower edge that stays level means nothing moves down. Skin follows
+the bone only partly, so the bone has to move at least as far. Say so when a plan needs more than the table below.
 
 | Planned movement                 | Usual in mm     | Extreme |
 | -------------------------------- | --------------- | ------- |
@@ -112,7 +119,11 @@ scan, not to the jaw, so its numbers have to include the movement of the jaw.
   surface to the outer face, without the rounded lower border. Voxels of the teeth and next to them go to the front
   part.
 - The ramus gets wider to the back, so the front part pushes into the outer plates when it moves forwards: about 2 mm
-  deep for 5 mm. Trim the inner face of the plates, or turn the ramus pieces outwards a little around the joint.
+  deep for 5 mm. Turn the ramus pieces outwards a little around the joint, by a few degrees, and trim the rest from
+  the inner face of the plates.
+- For printing, make the same cuts in the finished STL files: intersect the mesh with a closed cutting body and take the
+  difference for the other side. The outer surface stays as it was printed. Trim the ramus with the front part grown by
+  0.25 mm. Cut root tips flush with the split, or they stick out of it.
 
 ## Hold the Pieces
 
@@ -121,7 +132,10 @@ buttress; two plates alone were far weaker on plastic skulls. Lower jaw: one pla
 10 mm, more beyond that. Real plates are 0.5 to 1 mm thick, printed ones have to be thicker. Design plates and screw
 holes on the moved pieces.
 
-Jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to the result.
+Jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to the result. The bone
+has a gap and a step at the outer cut, and a piece shaped on it copies the step and locks. Shape it on the two real
+pieces together with a stretched copy of the uncut jaw, whose movement fades from one side of the cut to the other over
+10 mm. Such an implant also works as a plate, with two screws on each side of the cut.
 
 ## Implants
 
@@ -151,6 +165,8 @@ f = maximum(f, GAP - bone)                                 # f < 0 is the implan
   bulge.
 - Let the thickness of a jaw angle grow down to the corner. Full thickness high on the ramus looks boxy from the front.
 - Plan the new lower border as one height for both sides. Mirroring one implant copies the unevenness of the bone.
+- After a large jaw advancement, the orbital rim and the cheekbone fall behind. Make those pieces stronger to match, 7 to
+  8 mm, and thin them out at the nose so that they do not end in a step.
 - Keep only the outer side of the cheekbone. The sweep also fills its inside, and then the piece cannot be put on.
 - Smooth the finished mesh a little (Taubin). It removes grid marks and needle-thin triangles that later cross.
 
