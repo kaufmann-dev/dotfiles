@@ -1,7 +1,8 @@
 # Move Jaws, Design Fitting Parts
 
 Contents: [Principle](#principle) · [Head directions](#head-directions) · [Cut and move](#cut-and-move) ·
-[Upper jaw](#upper-jaw-le-fort-i) · [Lower jaw](#lower-jaw-sagittal-split) · [Implants](#implants) · [Plates](#plates-and-simple-parts)
+[Movement](#choose-the-movement) · [Upper jaw](#upper-jaw-le-fort-i) · [Lower jaw](#lower-jaw-sagittal-split) ·
+[Hold the pieces](#hold-the-pieces) · [Implants](#implants) · [Plates](#plates-and-simple-parts)
 
 For models and science projects only. This is not surgical planning, and nothing made here goes into a body.
 
@@ -33,6 +34,7 @@ about half a degree, because no face is symmetric. Set the frame before the pose
 ## Cut and Move
 
 ```bash
+maskctl branch create surgery --from FINISHED --json                                           # without -b
 maskctl -b surgery select cut --label skull --halfspace X Y Z 0 0 -1 --json                    # below a level
 maskctl -b surgery select cut --mode intersect --halfspace X Y Z 0 -1 0 --json                 # and in front of a plane
 maskctl -b surgery labels create upper_jaw --id 8 --json
@@ -54,26 +56,72 @@ maskctl -b surgery mesh upper.stl --labels upper_jaw,teeth_upper --pose plan_a -
   graft.
 - Another variant is `pose copy plan_a plan_b`, not another labelmap. Write one STL per piece.
 
+## Choose the Movement
+
+Measure first, in the head frame, on slices and tooth heights: how far the upper jaw (point A), the lower jaw (B), and
+the chin lie in front of or behind an upright line through the nasion, the slope of the tooth plane from the incisors to
+the first molars, the midlines, and height differences between left and right. The movement follows from these numbers,
+not from what is popular. Show two or three variants next to the current state, from the side with the upright line and
+from the front, and let the owner choose.
+
+| Planned movement                 | Usual in mm     | Extreme |
+| -------------------------------- | --------------- | ------- |
+| Upper incisor edge forwards      | 4-8             | 9       |
+| Upper incisor edge up or down    | 0-3             | 3.6     |
+| Back of the palate down          | 4-7 with a tilt | 7.3     |
+| Lower incisor edge forwards      | 3-10            | 12.6    |
+| Separate chin cut forwards       | 4-6.5           | 10      |
+| Tilt with the front up (flatter) | 1-10 degrees    | 10      |
+
+From eleven planning tables and papers. They are plans, and real results fall short of them. What to watch for:
+
+- One jaw has no single number. With a tilt, every point moves differently, so name the point with each value.
+- "Clockwise" and "counterclockwise" are often mixed up. Say which end goes up or down.
+- **Front up, back down** pushes the chin forwards by about 0.6 mm per degree and flattens the lower border. It suits a
+  weak chin and a steep tooth plane. **Front down** does the opposite: less chin, steeper border.
+- A chin value in a plan contains the jaw movement, the tilt, and the chin cut. Do not add the cut again.
+
 ## Upper Jaw (Le Fort I)
 
-Tried on a real skull. The cut runs level above the root tips, about 5 mm or more above those of the canines,
-from the edge of the nose opening back to the gap between the upper jaw and the pterygoid plates. The plates
-stay with the skull. Two planes are enough: one level, one upright in front of the plates. Check in slices
-that no root is cut and that the piece holds the whole palate.
+Tried on a real skull. A script that computes the cut as a height per position, followed by `import`, gives a better
+line than planes in `select`:
+
+- **Height:** from the edge of the nose opening, about 20 mm above the bone edge at the canine, falling slightly to the
+  back. Stay above the nose floor, at least 5 mm above the canine root and 2 mm above every other root. Upper wisdom
+  teeth reach highest.
+- **Sides:** let the line fall by about 0.65 mm per mm from 25 mm beside the middle. A level cut slices off the lower
+  edge of the cheekbones.
+- **Back:** between the upper jaw and the pterygoid plates, which stay with the skull. The gap runs obliquely: further
+  back at the height of the wisdom tooth than at the palate.
+- Check that every piece is one piece, and that it holds the whole palate.
 
 Moving only the upper jaw makes the teeth overlap. The lower jaw has to follow. When the back of the jaw moves
-down (front up), a wedge opens at the back of the cut. The other way it pushes bone into bone.
+down, a wedge opens at the back of the cut. The other way it pushes bone into bone, which has to be trimmed.
 
 ## Lower Jaw (Sagittal Split)
 
-Not tried yet. Plan: three labels, the part with the teeth and two rear parts with the joints. The rear parts
-stay in place, so that the joints stay in their sockets. Give the part with the teeth **exactly the same pose
-numbers and pivot** as the upper jaw, and the bite stays as it was. A separate chin piece moves relative to
-the scan, not to the jaw, so its numbers have to include the movement of the jaw.
+Cut and moved on a real skull; not yet printed. Three pieces: the front part with the teeth and the nerve canal, and two
+ramus pieces with the joint and the jaw angle. The ramus pieces stay in place. Give the front part **the same pose** as
+the upper jaw, best as one piece of the pose, and the bite stays as it was. A separate chin piece moves relative to the
+scan, not to the jaw, so its numbers have to include the movement of the jaw.
 
-The real cut splits the ramus lengthwise: level above the mandibular foramen inside, down along the front
-edge, upright on the outside near the second molar. For a model, the simplest cut that shows the movement is
-enough. Ask how true it should be.
+- **Inner cut:** level, just above the lingula, at most 7 mm above the opening of the nerve canal. It ends 5 to 6 mm
+  behind the lingula. From there the edge runs down and forwards, so that the jaw angle stays with the ramus.
+- **Outer cut:** upright at the second molar, right through the lower border.
+- **Between them:** a smooth surface about 3.5 mm inside the outer face, at most half the thickness. Fit a low-order
+  surface to the outer face, without the rounded lower border. Voxels of the teeth and next to them go to the front
+  part.
+- The ramus gets wider to the back, so the front part pushes into the outer plates when it moves forwards: about 2 mm
+  deep for 5 mm. Trim the inner face of the plates, or turn the ramus pieces outwards a little around the joint.
+
+## Hold the Pieces
+
+From papers, not tried yet. Upper jaw: four L-shaped plates, two at the edge of the nose opening and two at the cheek
+buttress; two plates alone were far weaker on plastic skulls. Lower jaw: one plate per side across the outer cut up to
+10 mm, more beyond that. Real plates are 0.5 to 1 mm thick, printed ones have to be thicker. Design plates and screw
+holes on the moved pieces.
+
+Jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to the result.
 
 ## Implants
 
@@ -99,6 +147,8 @@ f = maximum(f, GAP - bone)                                 # f < 0 is the implan
 - Unroll the bone: way along the jaw border (or angle around a vertical axis behind the cheek) against height. Draw the
   outline there, and give the push as a smooth curve along the way, rising from the outline inwards.
 - Smoothing costs 1 to 2 mm of the push. Measure the result on the mesh and raise the numbers until it fits the plan.
+- Start narrow at the jaw angle, with 3 to 4 mm per side, and widen on request. 6 mm is usual and still looked like a
+  bulge.
 - Let the thickness of a jaw angle grow down to the corner. Full thickness high on the ramus looks boxy from the front.
 - Plan the new lower border as one height for both sides. Mirroring one implant copies the unevenness of the bone.
 - Keep only the outer side of the cheekbone. The sweep also fills its inside, and then the piece cannot be put on.
@@ -119,6 +169,9 @@ f = maximum(f, GAP - bone)                                 # f < 0 is the implan
 The numbers come from surgeons' pages, papers, and patients' plans. They show what is common, not what is good.
 Typical faults there: jaw as wide as the cheek arches (stay at least 5 mm narrower), chin wider than 40, sharp corners,
 sudden edges, volume in the hollow below the cheekbone, no lip over the orbital rim.
+
+**Show** the bone alone, the old version, and the new one next to each other from the front. The side view hides too
+much width.
 
 **Check** with the finished meshes: one closed shell, smallest gap at least 0.2 mm, at least 5 mm to the mental and
 infraorbital foramen, and a straight way off the bone on which nothing touches. Hard pieces that wrap around the jaw
