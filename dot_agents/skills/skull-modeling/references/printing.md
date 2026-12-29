@@ -51,8 +51,10 @@ If the model's repository has a build script for the stand, use it. For a new on
   sideways, 0.15 mm in height). So they fit without undercuts.
 - A rear post carries the skull like the first neck vertebra: a collar under the joint surfaces around the
   base opening, and a plug in the opening. A front post supports the hard palate from inside the jaw arch. The
-  jaw rests at the chin and on two slim posts against its inner sides, which keeps the jaw angles free. The chin
-  alone is not enough: the centre of gravity of the jaw lies behind it.
+  jaw rests at the chin and on two slim posts under the inner half of its lower edge, close to the jaw angles,
+  which keeps the outer side free. The chin alone is not enough: the centre of gravity of the jaw lies behind it.
+  Posts just behind that point hold, but the jaw sits loosely. Leave 20 mm or more. With implants at the jaw angles,
+  the posts have to move forward again, against the inner sides.
 - Set the jaw about 1.2 mm lower than scanned, because teeth in contact would carry the weight.
 - No overhang steeper than 45 degrees, so that it prints without supports. A small chamfer at the bottom edge.
 
