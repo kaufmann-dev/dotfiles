@@ -26,6 +26,16 @@ only reads the base. The airway starts from the CT, because the labelmap has no 
 
 ## Start Here
 
+`segctl`, `maskctl`, and `TotalSegmentator` have to be on the `PATH`, and `uv` for the scripts. If one is missing, tell
+the owner what to install, and do not work around it:
+
+```bash
+cargo install --git https://github.com/kaufmann-dev/maskctl     # needs Rust
+cargo install --git https://github.com/kaufmann-dev/segctl
+```
+
+TotalSegmentator: <https://github.com/wasserth/TotalSegmentator#installation>. It is only needed for a new labelmap.
+
 1. Read `AGENTS.md` next to the labelmap. It holds what is true for this person only: labels, branches, real
    asymmetries, earlier surgery, decisions of the owner. It wins over this skill. If it is missing, ask about
    surgery, fractures, and missing teeth, and create it. Add such facts there, never to this skill, which is

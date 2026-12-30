@@ -30,6 +30,14 @@ maskctl -b print mesh skull.stl --labels skull,teeth_upper --close-slits --json
 maskctl -b print mesh mandible.stl --labels mandible,teeth_lower --close-slits --json
 ```
 
+- **For the cleanest surface,** use `scripts/skull_mesh.py` of this skill. Its rims are smoother than those of `mesh`, and
+  the files already lie in the head frame, see [Head Directions](moving-and-fitting.md#head-directions). It takes about
+  4 minutes for a skull. The amounts of smoothing were tuned for voxels of 0.4 mm. `--printable` closes the slits between
+  teeth.
+  ```bash
+  uv run PATH_OF_THIS_SKILL/scripts/skull_mesh.py --workspace .maskwork --branch BRANCH --out meshes \
+    --part skull=3,7 --part mandible=1,2
+  ```
 - Compare `pieces`, `cavities`, and `through_holes` with what you expect. A solid skull has one piece, no
   cavities, and only two large through-holes, under the cheekbones, plus small gaps between teeth.
 - `--smooth auto` smooths broad bone more than teeth and thin parts. Thin rims can show slight steps. Look at

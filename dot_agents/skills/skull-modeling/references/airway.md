@@ -1,43 +1,65 @@
 # Airway
 
-Contents: [Before](#before-measured-in-the-ct) · [Measure](#measure) · [Compare](#compare-with-standard-values) ·
+Contents: [Make it](#make-it) · [The plan](#the-plan) · [Check](#check-it) · [Compare](#compare-with-standard-values) ·
 [After](#after-a-jaw-surgery-estimated) · [Show](#show) · [Say](#say-what-it-is)
 
-Tried on one real skull. The airway comes from the **CT**, never from the labelmap, which has no soft tissue. Before a
-surgery it is a measurement, after a surgery an estimate: keep the two words apart everywhere. Work with a script in a
-folder of its own that writes `before.stl`, `after.stl`, and the numbers.
+Tried on one real skull. The airway comes from the **CT**, because a labelmap has no soft tissue. Before a surgery it is
+a measurement, after a surgery an estimate: keep the two words apart everywhere.
 
-## Before: Measured in the CT
+## Make It
 
-1. **How far does the scan reach?** Look at a slice through the middle. A head scan may end at the palate or the hyoid
-   bone. Below that nothing is known. Note from the DICOM field `PatientPosition` whether the person lay down.
-2. **Resample** the CT into the head frame at 0.5 mm. Air is everything below -450 HU, halfway between air and soft
-   tissue. Try -300 and -600 too: the area should change by less than about 10 percent.
-3. **Close the nostrils:** drop the outside air that a ball of 5.5 mm radius can reach. The ball does not fit into a
-   nostril.
-4. **Take off the sinuses:** labels 5 and 6, then the ethmoid cells and the sphenoid sinus with a line (y, z) drawn by
-   hand along the roof of the nose. No threshold separates them, because they are open to the nose.
-5. **Keep the piece** that contains a point in the throat, and draw its outline over CT slices in all directions.
+A labelmap straight from `segctl` is good enough. The script needs its sinus labels 5 and 6, and the head frame: set the
+three landmarks and `frame set` first, see [Head Directions](moving-and-fitting.md#head-directions).
 
-## Measure
-
-The breath passes only one channel. Beside it lie pockets that are mostly dead ends: niches beside the soft palate, and
-the hollows in front of and beside the epiglottis. Counted along, they almost doubled the narrowest place and hid it.
-
-```python
-# air: boolean grid [x, y, z], y to the back. Per column from the back wall forwards to the first tissue ...
-behind = air[:, ::-1]
-begun = maximum.accumulate(behind, 1)
-behind = (behind & ~maximum.accumulate(begun & ~behind, 1))[:, ::-1]
-# ... then on every level only the piece that is joined to the middle.
+```bash
+S=PATH_OF_THIS_SKILL/scripts
+segctl scan export a /tmp/ct.nii.gz --json
+uv run $S/skull_mesh.py --workspace .maskwork --out meshes                # bones for the picture
+uv run $S/airway.py look --ct /tmp/ct.nii.gz --out airway                  # to write the plan
+uv run $S/airway.py look --ct /tmp/ct.nii.gz --out airway --plan plan.json # draws the plan: is it right?
+uv run $S/airway.py run --ct /tmp/ct.nii.gz --out airway --plan plan.json  # about a minute
 ```
 
-- **Area, depth, and width** at every level, from the hard palate to the hyoid bone. A throat can be wide but flat: the
-  area is normal, and from the side it looks narrow. The area alone then contradicts what the owner sees.
-- **Start below the floor of the nose,** or the top levels count part of it.
+Add `--workspace` and `--branch` if they are not `.maskwork` and `main`. The labels have to lie on this CT. After a merge of two scans, that is the `--primary` one. Many head
+scans end at the palate or the hyoid bone, and below that nothing is known; the script says how far the scan reaches.
+
+## The Plan
+
+Read the numbers off `look.png`. It shows the CT from the side in mm: y grows to the back, z up, 0 between the ear canals.
+
+```json
+{
+  "middle": 0,
+  "throat": [0, -20, -50],
+  "palate_end": -45,
+  "heights": {"palate": -28, "tongue": -50, "epiglottis": -70, "hyoid": -90},
+  "roof": [[-100, 30], [-80, 15], [-60, 10], [-40, 5], [-25, -5], [16, -5]],
+  "pieces": [{"stl": "meshes/skull.stl", "labels": [3, 7]}, {"stl": "meshes/mandible.stl", "labels": [1, 2]}]
+}
+```
+
+- **`middle`:** x of the middle of the face, usually within 2 mm of 0. **`throat`:** a point (x, y, z) in the air behind the tongue.
+- **`palate_end`:** y of the back edge of the hard palate.
+- **`heights`:** where each part begins: just below the floor of the nose (or the top levels count part of it), the lower
+  end of the soft palate, the tip of the epiglottis, and the hyoid bone.
+- **`roof`:** a line of (y, z) points below the ethmoid cells and the sphenoid sinus. No threshold separates them, because
+  they are open to the nose. Look at the two pictures beside the middle.
+- **`pieces`:** the bones in their old position, with paths from the plan file. A piece that moves also gets `"matrix"`:
+  4 x 4 numbers, or a file from `maskctl pose show PLAN --piece NAME -o FILE`. STL files from `maskctl mesh` lie in the
+  frame of the scan: then add `"frame": "scan"` to the plan.
+
+## Check It
+
+The breath passes only one channel. Beside it lie pockets that are mostly dead ends: niches beside the soft palate, and
+the hollows in front of and beside the epiglottis. Counted along, they can almost double the narrowest place and hide it.
+The script leaves them out of the area, but not out of the volume: say so.
+
+- **`overlay.png` first:** blue is the channel, orange the pockets. Both have to follow the air in the CT, and blue has to
+  be the way that the breath takes. An open mouth would join the mouth to the airway; this was not tried.
+- **Threshold:** change `AIR` from -450 to -300 and -600. The area should change by less than about 10 percent.
+- **Area, depth, and width belong together.** A throat can be wide but flat: the area is normal, and from the side it looks
+  narrow. The area alone then contradicts what the owner sees.
 - **Name the narrowest level and where it lies.** It can be behind the epiglottis, not only behind the tongue.
-- **Check the result on the raw voxels** of that slice, without the mesh, and once with cuts square to the channel.
-- **Volume:** say whether it contains the pockets.
 
 ## Compare with Standard Values
 
@@ -58,38 +80,29 @@ two are one and two standard deviations above the healthy average.
 
 ## After a Jaw Surgery: Estimated
 
-Soft tissue follows the bone only in part. This model runs in seconds:
+As soon as a piece in the plan has a matrix, `run` also writes `after.stl`. Soft tissue follows the bone only in part. The
+model is an elastic block of 2 mm cubes with the airway as a hollow in it. Skull, neck spine, and the back of the neck
+hold it, the moved bone pulls it along, and a weak spring lets it sink back.
 
-- **Block** of 2 mm cubes around the face and throat, tissue as an elastic solid (Poisson's ratio 0.45), air at a
-  thousandth of the stiffness. Cubes of 1.5 mm gave nearly the same result.
-- **Held in place:** skull, neck spine, back of the neck. The back wall of the throat lies on the spine.
-- **Moved:** every cut piece of bone, exactly as in the surgery script. Find the piece of a voxel by the nearest surface
-  of the cut meshes, moved back.
-- **Below the scan,** repeat the last slice for 40 mm, so that the cut edge does not hold the tongue.
-- **Sinking back:** a weak spring at every point, `stiffness * (cube / L)²`. Without it the gain is about twice what
-  patients have. `L` = 13 mm matched them, 9 and 25 mm serve as the range.
-- **At the bone cut in the nose** the tissue shears by the whole movement and the surface folds. Smooth the
-  displacement there by about 4 mm.
-- Move the points of `before.stl` with the result. Then both cover the same stretch of the airway.
+**`SETTLE` decides the result. Set it by patients, not by the wish for a wide airway.** 56 patients (PMC8529957) gained
+7.7 cm³ in volume and 109 mm² at the narrowest place, with 3.3 mm of advancement in the upper and 9.4 mm in the lower jaw.
+The spread was as large as the gain. In 20 others (PubMed 22695237), part of it was lost within 6 months. 13 mm matched
+the volume on one skull; without the spring, the gain was about twice as large. Always give the range, `less` to `more` in
+`airway.json`.
 
-**Set the spring by patients, not by the wish for a wide airway.** 56 patients (PMC8529957) gained 7.7 cm³ in volume and
-109 mm² at the narrowest place, with 3.3 mm of advancement in the upper and 9.4 mm in the lower jaw. The spread was as
-large as the gain. In 20 others (PubMed 22695237), part of it was lost within 6 months.
-
-**Check:** one closed piece without crossing faces, the back wall stays, and a looser spring gives a wider airway. Some
-air may lie in bone already before the surgery, because labelmaps draw the thin bones of the nose too thick. So compare
-this volume before and after instead of asking for zero.
+The labelmap draws the thin bones of the nose too thick, so some air lies in bone already before the surgery. The script
+therefore compares this volume before and after.
 
 ## Show
 
-- **Side view with the skull cut in half** at the middle of the face. Give the back faces one flat, darker color: the
-  cut then looks like solid bone, without closing the mesh.
-- **Bones neutral, only the channel colored** by its area. Nose grey, pockets pale. Build channel and pockets as separate
-  surfaces; two that lie on each other flicker into a pattern.
+`airway.png` shows the halved skull with the channel in color, `levels.png` cross-sections, and `heights.png` the area over
+the height. For pictures of your own:
+
+- **Bones neutral, only the channel colored** by its area. Nose grey, pockets pale.
 - **Same scale for before and after,** with a color bar that names the limits, and a line to the narrowest place.
-- **Curve of the area over the height,** with the range of the estimate as a pale band.
-- **Cross-sections** at three levels, before and after on top of each other. Seen from below with the face at the top,
-  the patient's left is on the right. This is easily mirrored.
+- **Cut bone:** give the back faces one flat, darker color. The cut then looks solid without closing the mesh.
+- **Two surfaces that lie on each other flicker** into a pattern. Build channel and pockets separately.
+- **Cross-sections seen from below,** face at the top: the patient's left is on the right. This is easily mirrored.
 
 ## Say What It Is
 

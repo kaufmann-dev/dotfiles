@@ -15,6 +15,8 @@ mm starts from the original position, so errors do not add up. The finished skul
 
 **Two ways.** For a quick look at a movement, use the labelmap and poses as below. For the final pieces, cut the
 finished STL files with a script that holds the movement and the cuts as numbers at the top, in a folder of its own.
+`scripts/skull_mesh.py` of this skill makes these files, see [printing.md](printing.md#stl-files), and has functions to
+import for saving and checking the pieces: `to_mesh`, `write`, `crossing`, `shells`.
 The surface stays as it was, and another variant is a copy of the folder. Ask which STL is the base: the full-detail
 one is accurate but delicate to print, the printing one is solid.
 
