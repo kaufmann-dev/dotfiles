@@ -301,6 +301,8 @@ maskctl -w part.work mesh implant.stl --labels implant --transform move.json --j
 
 ## Report
 
+Moving the jaws also changes the airway. To show it before and after, see [airway.md](airway.md).
+
 A PDF of the plan has to make sense to someone who was not there. Describe the plan only. Leave out names of
 versions, the owner's pictures, earlier attempts, open tasks, and anything about printing, unless the owner
 asks for it. Do not add a line about what it is for; ask. Explain special terms and points, name the source of

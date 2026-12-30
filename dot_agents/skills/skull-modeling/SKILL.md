@@ -1,6 +1,6 @@
 ---
 name: skull-modeling
-description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, plates, and implants that fit. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, or a labelmap of a skull, jaw, or teeth.
+description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, plates, implants that fit, and the airway before and after a jaw surgery. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, a labelmap of a skull, jaw, or teeth, or the airway in a head CT.
 ---
 
 # Skull Modeling
@@ -17,11 +17,12 @@ it. This page is the overview. Read it, then only the chapter for your task.
 | Remove steps and seams, smooth, give it the final look        | [finishing.md](references/finishing.md)                   |
 | Make a version to print, STL files, or a stand                | [printing.md](references/printing.md)                     |
 | Cut and move the jaws, design an implant or a plate           | [moving-and-fitting.md](references/moving-and-fitting.md) |
+| Measure or show the airway, also after a jaw surgery          | [airway.md](references/airway.md)                         |
 | Look up JSON formats, sweep names, scan kinds, or error codes | [maskctl-reference.md](references/maskctl-reference.md)   |
 
 A new skull goes through them in this order: labelmap, repair, teeth, finishing. Printing starts
 from the finished labelmap. Jaw surgery and implants start from the finished STL files, in a folder of their own that
-only reads the base.
+only reads the base. The airway starts from the CT, because the labelmap has no soft tissue.
 
 ## Start Here
 
@@ -106,6 +107,7 @@ values.
 | A check passed although the canal was closed                        | Force the way with `--via`, and test the check on a version that is wrong       |
 | The numbers improved and the model looked worse                     | Judge teeth and surfaces by close-up renders. The owner prefers a crafted look  |
 | An average said "level", and the owner saw a slant                  | Compare left and right place by place, and report what is left over             |
+| A total looked normal and hid the one bad spot                      | Report the worst place too. When the owner doubts a number, measure again       |
 | The report said "done", and the owner found the defect              | Look from front, back, both sides, below, and inside before you report          |
 
 When the owner sends a screenshot with marked spots, find every one of them in voxel coordinates and answer
