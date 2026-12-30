@@ -25,23 +25,19 @@ from types import SimpleNamespace
 import matplotlib
 import meshlib.mrmeshnumpy as mn
 import meshlib.mrmeshpy as mm
-import nibabel as nib
 import numpy as np
 import pyvista as pv
-from numba import njit, prange
 from scipy import ndimage as ndi
-from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 
-from skull_mesh import crossing, head, labelmap, move, shells, step, to_mesh, write
+from skull_mesh import crossing, head, shells, step, to_mesh, write
+from tissue import COARSE, FINE, Scan, carried, check_place, load_pieces, solve, spine, touched
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 SINUSES = (5, 6)  # labels of segctl
 
-FINE = 0.5  # mm, grid of the scan
-COARSE = 4  # fine steps per step of the tissue model, so 2 mm
 AIR = -450  # Hounsfield units; everything below is air
 SIDE, FRONT, BACK, HIGH, DEEPEST = 76, -134, 16, 34, -130  # mm, the block of tissue, for an adult head
 NECK = 40  # mm of neck added below the scan, so that its end does not hold the tongue
@@ -88,44 +84,20 @@ def read_plan(path):
     return plan
 
 
-def load_pieces(plan, to_head):
-    """Points of every piece before and after the movement, and its faces."""
-    scan = vars(plan).get("frame", "head") == "scan"
-    for piece in plan.pieces:
-        mesh = pv.read(plan.folder / piece.stl).clean()
-        matrix = vars(piece).get("matrix", np.eye(4))
-        if isinstance(matrix, str):  # a file from `maskctl pose show -o`
-            matrix = json.loads((plan.folder / matrix).read_text())
-        matrix = np.array(matrix, float)
-        piece.points, piece.faces = np.asarray(mesh.points, float), mesh.faces.reshape(-1, 4)[:, 1:]
-        if scan:
-            piece.points, matrix = move(to_head, piece.points), to_head @ matrix @ np.linalg.inv(to_head)
-        piece.moves = not np.allclose(matrix, np.eye(4))
-        piece.goal = lambda points, matrix=matrix: move(matrix, points)
-    return any(piece.moves for piece in plan.pieces)
-
-
 def scan(args, middle, throat):
     """The CT and the labels on the fine grid of the head frame, the three axes, and the way into the head frame."""
     to_head = head(args.workspace, args.branch)
-    image, (labels, affine) = nib.load(args.ct), labelmap(args.workspace, args.branch)
-    values, from_head = np.asarray(image.dataobj, np.float32), np.linalg.inv(to_head)
-
-    def at(points, matrix):
-        return np.moveaxis(move(np.linalg.inv(matrix) @ from_head, points), -1, 0)
-
+    both = Scan(args.ct, args.workspace, args.branch, to_head)
     z = np.arange(DEEPEST, 0, FINE)  # how far down does the scan cover the throat?
     corners = np.array([(middle + i, throat[1] + j) for i in (-30, 30) for j in (-30, 20)])
     column = np.concatenate([np.repeat(corners[:, None], len(z), 1), np.tile(z[None, :, None], (4, 1, 1))], -1)
-    seen = np.isfinite(ndi.map_coordinates(values, at(column, image.affine), order=1, cval=np.nan)).all(0)
+    seen = np.isfinite(both.ct(column)).all(0)
     if not seen.any():
         raise SystemExit("the scan does not show the throat. Is this the CT of this workspace?")
     low = z[seen.argmax()] + FINE
     axes = [np.arange(a, b + FINE / 2, FINE)
             for a, b in ((middle - SIDE, middle + SIDE), (FRONT, BACK), (low, HIGH))]
-    points = np.stack(np.meshgrid(*axes, indexing="ij"), -1)
-    ct = ndi.map_coordinates(values, at(points, image.affine), order=1, cval=np.nan)
-    return ct, ndi.map_coordinates(labels, at(points, affine), order=0), axes, to_head
+    return *both.block(axes), axes, to_head
 
 
 def find_airway(ct, labels, axes, plan):
@@ -161,97 +133,14 @@ def surface(ct, airway, axes):
 
 # ---------------------------------------------------------------- soft tissue
 
-def stiffness(poisson):
-    """24 x 24 matrix of a cube with stiffness 1; its change of volume counts at the middle only, or it would lock."""
-    corner = 2.0 * np.array([(i, j, k) for i in (0, 1) for j in (0, 1) for k in (0, 1)]) - 1
-
-    def gradient(at):
-        parts = (1 + corner * at) / 2
-        return np.stack([corner[:, c] * np.delete(parts, c, 1).prod(1) for c in range(3)], 1)
-
-    shear, bulk = 1 / (2 * (1 + poisson)), poisson / ((1 + poisson) * (1 - 2 * poisson))
-    matrix = np.zeros((8, 3, 8, 3))
-    for at in corner / 3**0.5:
-        g = gradient(at)
-        matrix += shear / 8 * (np.einsum("ab,ij->aibj", g @ g.T, np.eye(3)) + np.einsum("aj,bi->aibj", g, g))
-    g = gradient(np.zeros(3))
-    return (matrix + bulk * np.einsum("ai,bj->aibj", g, g)).reshape(24, 24).astype(np.float32)
-
-
-@njit(parallel=True, fastmath=True)
-def forces(u, stiff, matrix, out):
-    out[:] = 0
-    nx, ny, nz = stiff.shape
-    for odd in range(2):  # neighbouring slabs write to the same nodes
-        for half in prange((nx - odd + 1) // 2):
-            i = 2 * half + odd
-            v, f = np.empty(24, np.float32), np.empty(24, np.float32)
-            for j in range(ny):
-                for k in range(nz):
-                    for n in range(24):
-                        v[n] = u[i + (n // 12), j + (n // 6) % 2, k + (n // 3) % 2, n % 3] * stiff[i, j, k]
-                    f[:] = 0
-                    for q in range(24):
-                        for p in range(24):
-                            f[p] += matrix[q, p] * v[q]
-                    for n in range(24):
-                        out[i + (n // 12), j + (n // 6) % 2, k + (n // 3) % 2, n % 3] += f[n]
-
-
-def solve(stiff, held, target, settle):
-    """Displacement of every node: target where held, elsewhere at rest. Conjugate gradients."""
-    matrix = stiffness(SPRINGY)
-    free = (~held)[..., None].astype(np.float32)
-    share = np.zeros(held.shape, np.float32)  # stiffness of the cubes around each node
-    for i, j, k in np.ndindex(2, 2, 2):
-        share[i: i + stiff.shape[0], j: j + stiff.shape[1], k: k + stiff.shape[2]] += stiff / 8
-    spring = share[..., None] * np.float32((COARSE * FINE / settle) ** 2)
-    scale = free / (8 * matrix[0, 0] * share[..., None] + spring)
-    u, a = np.where(held[..., None], target, 0).astype(np.float32), np.empty((*held.shape, 3), np.float32)
-    forces(u, stiff, matrix, a)
-    r = -a * free
-    z = r * scale
-    p, rz = z.copy(), float(np.vdot(r, z))
-    first = rz
-    for _ in range(2000):
-        forces(p, stiff, matrix, a)
-        a = (a + spring * p) * free
-        step = np.float32(rz / float(np.vdot(p, a)))
-        u += step * p
-        r -= step * a
-        z = r * scale
-        rz, old = float(np.vdot(r, z)), rz
-        if rz < 1e-7 * first:
-            return u
-        p = z + np.float32(rz / old) * p
-    raise SystemExit("the tissue model did not settle")
-
-
 def tissue(ct, labels, axes, plan):
     """Coarse grid with the stiffness of its cubes, the nodes held by bone, and where those go."""
-    x, y, z = axes
-    spine = (ct > 250) & (labels == 0)
-    spine &= (np.abs(x - plan.middle)[:, None, None] < 38) & (y > plan.throat[1])[None, :, None] & (z < -18)
-    spine = ndi.binary_opening(spine)
     bone = np.isin(labels, [n for piece in plan.pieces for n in piece.labels])
-    some = (slice(None, None, COARSE),) * 3
-
-    def touched(mask):
-        return ndi.maximum_filter(mask.view(np.uint8), COARSE + 1)[some] > 0
-
     nodes = np.stack(np.meshgrid(*(a[::COARSE] for a in axes), indexing="ij"), -1)
     nearest = ndi.distance_transform_edt(~bone, return_distances=False, return_indices=True)
-    label = labels[tuple(nearest)][some]
-    held, target = touched(bone), np.zeros(nodes.shape)
-    closest = np.full(held.shape, np.inf)
-    for piece in plan.pieces:  # a node belongs to the closest piece that has its label
-        here = held & np.isin(label, piece.labels)
-        points = nodes[here]
-        far = cKDTree(piece.points[::3]).query(points)[0]
-        mine = far < closest[here]
-        here[here] = mine
-        closest[here], target[here] = far[mine], piece.goal(points[mine]) - points[mine]
-    neck = touched(spine)
+    held = touched(bone)
+    target, _ = carried(nodes, held, labels[tuple(nearest)][(slice(None, None, COARSE),) * 3], plan.pieces)
+    neck = touched(spine(ct, labels, axes, plan))
     target[neck] = 0
     held |= neck
     solid = np.nan_to_num(ct, nan=-1000) > AIR
@@ -583,7 +472,9 @@ def main():
         return
     if axes[2][0] > plan.bottom:
         sys.exit(f"the scan ends above the lowest height of the plan, {plan.bottom}")
-    moves = load_pieces(plan, to_head)
+    moves = load_pieces(plan, plan.folder, to_head)
+    if plan.pieces:
+        check_place(labels, axes, plan.pieces)
     mask = find_airway(ct, labels, axes, plan)
     points, faces = surface(ct, mask, axes)
     write(args.out / "before.stl", points, faces, SOFT_ERROR)
@@ -593,7 +484,7 @@ def main():
     if moves:
         block = tissue(ct, labels, axes, plan)
         for name, settle in SETTLE.items():
-            goal = follow(points, solve(*block, settle), axes, plan)
+            goal = follow(points, solve(*block, settle, SPRINGY), axes, plan)
             if name == "after":
                 write(args.out / "after.stl", goal, faces, SOFT_ERROR)
                 meshes[name] = mm.loadMesh(str(args.out / "after.stl"))

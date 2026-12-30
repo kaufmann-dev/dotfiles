@@ -259,8 +259,17 @@ f = maximum(f, GAP - bone)                                 # f < 0 is the implan
 - Draw the lower edge as one even line from the corner to the front end, also across a cut or a dip in the bone. Use one
   long piece per side instead of two short ones.
 - A lower corner also flattens the slope of the lower border. Report the new slope.
-- After a large jaw advancement, the orbital rim and the cheekbone fall behind. Make those pieces stronger to match, 7
-  to 9 mm, and thin them out at the nose so that they do not end in a step.
+- After a large jaw advancement, the orbital rim and the cheekbone fall behind, and the area below the eyes looks flat.
+  Do not answer that with thickness alone: 8 to 9 mm with most volume at the rim looked fine on the bone and made a ridge
+  below the eye on the face. 5 to 6 mm with the volume on the cheekbone looked strong and natural.
+- **The ridge of the cheekbone runs high and almost level** towards the ear. Measure its height on the bare bone, angle by
+  angle, and keep the ridge of the implant within 2 to 3 mm of it. Shaped from the middle between an upper and a lower
+  outline, it sinks at the side, and the cheek looks heavy. Let the thickness rise quickly from the upper edge and fall
+  slowly over 15 to 25 mm downwards.
+- Next to the outer rim of the orbit, run the upper edge some millimetres up that rim and let it fade out. If it stops
+  below, it ends in a ledge.
+- **Draw the implant in the color of the bone,** next to the bare bone. Where you still see it, it is not natural yet.
+- **Judge it on the face too,** see [face.md](face.md#judge-implants-on-the-face).
 - Large is fine, sharp is not. Large pieces look natural when the edges run out into the bone over 10 mm or more.
   Remove ridges as well as creases: close the shape with a ball, then open it with a smaller one.
 - **No walls:** an edge can look thin from the front and still end in a step of several millimetres inside the orbit.
@@ -337,7 +346,8 @@ maskctl -w part.work mesh implant.stl --labels implant --transform move.json --j
 
 ## Report
 
-Moving the jaws also changes the airway. To show it before and after, see [airway.md](airway.md).
+Moving the jaws also changes the face and the airway. To show them before and after, see [face.md](face.md) and
+[airway.md](airway.md).
 
 A PDF of the plan has to make sense to someone who was not there. Describe the plan only. Leave out names of
 versions, the owner's pictures, earlier attempts, open tasks, and anything about printing, unless the owner

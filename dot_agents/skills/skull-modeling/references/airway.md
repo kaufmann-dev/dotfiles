@@ -46,7 +46,7 @@ Read the numbers off `look.png`. It shows the CT from the side in mm: y grows to
   they are open to the nose. Look at the two pictures beside the middle.
 - **`pieces`:** the bones in their old position, with paths from the plan file. A piece that moves also gets `"matrix"`:
   4 x 4 numbers, or a file from `maskctl pose show PLAN --piece NAME -o FILE`. STL files from `maskctl mesh` lie in the
-  frame of the scan: then add `"frame": "scan"` to the plan.
+  frame of the scan: then add `"frame": "scan"` to the plan. The script stops if the pieces lie beside the bone.
 
 ## Check It
 

@@ -1,6 +1,6 @@
 ---
 name: skull-modeling
-description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, plates, screws, nerves, implants that fit, and the airway before and after a jaw surgery. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, a labelmap of a skull, jaw, or teeth, or the airway in a head CT.
+description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, plates, screws, nerves, implants that fit, and the face and the airway before and after a jaw surgery. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, a labelmap of a skull, jaw, or teeth, or the face or airway in a head CT.
 ---
 
 # Skull Modeling
@@ -18,11 +18,12 @@ it. This page is the overview. Read it, then only the chapter for your task.
 | Make a version to print, STL files, or a stand                           | [printing.md](references/printing.md)                     |
 | Cut and move the jaws, design implants, plates, and screws, trace nerves | [moving-and-fitting.md](references/moving-and-fitting.md) |
 | Measure or show the airway, also after a jaw surgery                     | [airway.md](references/airway.md)                         |
+| Show the face before and after a jaw surgery or implants                 | [face.md](references/face.md)                             |
 | Look up JSON formats, sweep names, scan kinds, or error codes            | [maskctl-reference.md](references/maskctl-reference.md)   |
 
 A new skull goes through them in this order: labelmap, repair, teeth, finishing. Printing starts
 from the finished labelmap. Jaw surgery and implants start from the finished STL files, in a folder of their own that
-only reads the base. The airway starts from the CT, because the labelmap has no soft tissue.
+only reads the base. Face and airway start from the CT, because the labelmap has no soft tissue.
 
 ## Start Here
 
@@ -119,6 +120,7 @@ values.
 | An average said "level", and the owner saw a slant                  | Compare left and right place by place, and report what is left over             |
 | A total looked normal and hid the one bad spot                      | Report the worst place too. When the owner doubts a number, measure again       |
 | Every check passed, and a part stuck out where no check looked      | Look at each part from the inside too, and in a cross-section along its axis    |
+| An implant looked right on the bone and odd on the face             | Judge it under the skin, see [face.md](references/face.md)                      |
 | The report said "done", and the owner found the defect              | Look from front, back, both sides, below, and inside before you report          |
 
 When the owner sends a screenshot with marked spots, find every one of them in voxel coordinates and answer
