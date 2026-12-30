@@ -2,8 +2,8 @@
 
 Contents: [Principle](#principle) · [Head directions](#head-directions) · [Cut and move](#cut-and-move) ·
 [Movement](#choose-the-movement) · [Asymmetry](#straighten-an-uneven-jaw) · [Upper jaw](#upper-jaw-le-fort-i) ·
-[Lower jaw](#lower-jaw-sagittal-split) · [Hold the pieces](#hold-the-pieces) · [Implants](#implants) ·
-[Labelmap parts](#parts-designed-in-the-labelmap) · [Report](#report)
+[Lower jaw](#lower-jaw-sagittal-split) · [Hold the pieces](#hold-the-pieces) · [Screws](#screws) · [Nerves](#nerves) ·
+[Implants](#implants) · [Labelmap parts](#parts-designed-in-the-labelmap) · [Report](#report)
 
 For models and science projects only. This is not surgical planning, and nothing made here goes into a body.
 
@@ -162,31 +162,57 @@ relative to the scan, not to the jaw, so its numbers have to include the movemen
 
 ## Hold the Pieces
 
-Built and checked on a real skull; not yet printed. **Upper jaw:** four L-shaped plates, two beside the nose
-opening and two below the cheekbones. Two alone were far weaker on plastic skulls. **Lower jaw:** one plate
-per side across the outer cut, high enough to stay clear of a jaw implant. From 10 mm on, two plates or long
-screws held best in a computer model, so an implant that also crosses the cut helps. Real plates are 0.6 to 1
-mm thick. Print them at about 1.5 mm, 4 mm wide, with rings of 6 mm around the holes. Nobody has tested how
-much printed ones hold.
+Built and checked on a real skull; not yet printed. Ask which look the owner wants, best with pictures. Modern plates are
+made to measure:
 
-- **Choose the screws from a map first.** Look at the bone square to the plate and draw the thickness of the first wall,
-  the cut, the implants, and the nerve openings. Good bone lies in the rim of the nose opening and in the buttress
-  below the cheekbone; the wall between them is thin.
-- **Check every screw** 5 mm deep along its axis: at least 1.5 mm of bone, and at least 1.5 mm to every root. When it is
-  too close, map the distance around it. Moving it down does not help beside a long root.
-- **Shape:** turn the moved bone so that the view runs along one grid axis. Count everything behind the first bone as
-  bone, or the plate grows into the sinus. Close the steps with a 4 mm ball, take a layer of even thickness on top, and
-  trim it to a strip with rings. The plate then bends softly over a step and leaves the gap behind it empty.
-- Design one side, mirror the numbers, and build the other side on its own bone.
-- Build the implants first and keep the plates 0.6 mm away from them.
+- **Upper jaw:** one frame. A bar runs below the cut from cheekbone to cheekbone, and four arms go up from it, two beside
+  the nose opening and two to the buttress below the cheekbones. In a computer model with 9 mm forward, such a part gave
+  way much less than small standard plates.
+- **Lower jaw:** a double bar per side across the outer cut, with four screws in each piece, high enough to stay clear of
+  a jaw implant. From 10 mm on, two plates or a grid held better than one plate.
+- **Size:** 0.6 to 1 mm thick, bars about 3 mm wide, rings of 5 to 6 mm around the screws. Printed ones need about 1.5 mm.
+  Nobody has tested how much printed ones hold.
 
-Jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to the result. The
-bone has a gap and a step at the outer cut, and a piece shaped on it copies the step and locks. Shape it on the two
-real pieces together with a stretched copy of the uncut jaw, whose movement fades from one side of the cut to the
-other over 10 mm. Such an implant also works as a plate, with two or three screws on each side of the cut. It bridges
-the gap only low down, with a dip in its upper edge, and must not reach into it. In real surgery, jaw angle implants
-usually follow 6 to 12 months later, on the healed bone. After every change to the cuts or the movement, build the
-implants again.
+Build them in this order:
+
+1. **Trace the nerves,** see [Nerves](#nerves), and build the implants. The plates have to avoid both.
+2. **Draw a map of the bone** square to the plate: thickness of the first wall, the cut, the implants, the nerve openings.
+   Good bone lies in a narrow strip beside the nose opening and in the buttress; the wall between them is thin.
+3. **Shape:** turn the moved bone so that the view runs along one grid axis. Count everything behind the first bone as
+   bone, or the plate grows into the sinus. Close the steps with a 4 mm ball, take a layer of even thickness on top, and
+   trim it to bars with rings. The plate then bends softly over a step and leaves the gap behind it empty.
+4. Design one side, mirror the numbers, and build the other side on its own bone. Stay 0.6 mm away from the implants.
+
+## Screws
+
+For plates and implants alike. Use the same functions for both, and write the screws as parts of their own.
+
+- **The whole ring lies on bone,** not only the hole. Check a disc as wide as the ring. Beside the nose opening, rings
+  stuck out over the edge although every screw had enough bone.
+- **Direction:** square to the smoothed outside. Taken from the raw surface, a thin sinus wall tilts the screw.
+- **Bone:** at least 1.5 mm thick, and at least 1.5 mm from the screw to every root and nerve. Beside a long root, moving
+  the screw down does not help; map the distance around it.
+- **Length:** measure the bone along the axis of each screw and around its shaft, because beside a step only one side of
+  the tip comes out. Go in 5 mm at most, and end at the far side where the bone is thinner. In the thin wall of the
+  sinus, let the tip come out by up to 1 mm, or the thread does not grip. One length for all lets tips stick out on the
+  inside, and too long screws in the upper jaw went along with a swollen sinus lining.
+- **Implants:** put a screw where at least 1 mm of the implant lies under its head, better 1.5 to 3 mm. Thin edges cannot
+  hold a head. Sink the head into thick places, and make the screw longer by the same amount.
+- **Two pieces of bone:** an implant that crosses a cut needs screws on both sides of it.
+- **Look at them** from the inside of the jaw as well, and in a cross-section along the axis of each screw. From outside,
+  neither a tip that sticks out nor an empty place under a head shows. Check that no two screws touch.
+
+## Nerves
+
+A CT shows only the canal, never the nerve, and lines through its middle are good to about 1 mm.
+
+- **Lower jaw:** the `teeth` model of TotalSegmentator finds the canals. Its command can crash without a graphics card.
+  Then cut the CT to the jaw and call `nnUNet_predict_image` directly. Check the line on slices, because the canal is
+  often faint below the molars.
+- **Below the eyes:** read the canal off slices, from the floor of the orbit to its opening below the rim.
+- Save the points before the surgery, and move those of the lower jaw with the front part.
+- The split runs right along the nerve. After a large movement, the rear pieces reach into its way. Say so in the report.
+- Draw the nerves as tubes that shine through the bone. Before and after side by side explains them best.
 
 ## Implants
 
@@ -194,6 +220,14 @@ Tried for the jaw angles, the lower orbital rim with the cheekbone, and one side
 **STL of the bone that is printed**, not against the labelmap: smoothing the mesh moves the surface by more than the
 gap. A script with the design numbers in tables at the top works better than sculpting, because every wish ("2 mm less
 at the angle") is one number.
+
+**Across a jaw cut:** jaw angle implants and the split share the same bone. Move the jaw first, then fit the implants to
+the result. The bone has a gap and a step at the outer cut, and a piece shaped on it copies the step and locks. Shape it
+on the two real pieces together with a stretched copy of the uncut jaw, whose movement fades from one side of the cut to
+the other over 10 mm. With screws on both sides of the cut, such an implant also works as a plate. It bridges the gap
+only low down, with a dip in its upper edge, and must not reach into it. In real surgery, jaw angle implants usually
+follow 6 to 12 months later, on the healed bone. After every change to the cuts or the movement, build the implants
+again.
 
 **Measure first:** widths at the jaw angles and the cheek arches, height of the lower border on both sides,
 jaw angle, chin width, slope of the lower border against the Frankfort plane, positions of the nerve openings.
@@ -310,3 +344,6 @@ versions, the owner's pictures, earlier attempts, open tasks, and anything about
 asks for it. Do not add a line about what it is for; ask. Explain special terms and points, name the source of
 numbers from papers, and keep the limits of the plan. Take measurements from the finished meshes, and check
 that no picture cuts off the skull by accident.
+
+Give each kind of part one color in all pictures. Small parts need a strong contrast to what they sit on: orange screws
+show on dark green implants and on grey plates, blue ones nearly vanish.

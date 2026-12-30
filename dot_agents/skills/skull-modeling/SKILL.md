@@ -1,6 +1,6 @@
 ---
 name: skull-modeling
-description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, plates, implants that fit, and the airway before and after a jaw surgery. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, a labelmap of a skull, jaw, or teeth, or the airway in a head CT.
+description: Turns CT scans of a head into an accurate 3D skull labelmap and models made from it, using the segctl and maskctl command-line tools. Covers segmenting and merging scans, repairing bone from the CT, replacing teeth with an intraoral scan, smoothing, printable versions and STL files, moving jaw parts, plates, screws, nerves, implants that fit, and the airway before and after a jaw surgery. Use for any task that involves segctl, maskctl, a .segwork or .maskwork folder, a labelmap of a skull, jaw, or teeth, or the airway in a head CT.
 ---
 
 # Skull Modeling
@@ -8,17 +8,17 @@ description: Turns CT scans of a head into an accurate 3D skull labelmap and mod
 `segctl` turns scans into a first labelmap. `maskctl` looks at the labelmap, edits it, checks it, and exports
 it. This page is the overview. Read it, then only the chapter for your task.
 
-| Task                                                          | Read                                                      |
-| ------------------------------------------------------------- | --------------------------------------------------------- |
-| Make a labelmap from CT scans, or merge two scans             | [scan-to-labelmap.md](references/scan-to-labelmap.md)     |
-| Fix holes, missing walls, false bone, or closed canals        | [repair.md](references/repair.md)                         |
-| Decide whether an opening, gap, or plate is real              | [anatomy.md](references/anatomy.md)                       |
-| Replace blurry CT teeth with a 3D tooth scan, or touch teeth  | [teeth.md](references/teeth.md)                           |
-| Remove steps and seams, smooth, give it the final look        | [finishing.md](references/finishing.md)                   |
-| Make a version to print, STL files, or a stand                | [printing.md](references/printing.md)                     |
-| Cut and move the jaws, design an implant or a plate           | [moving-and-fitting.md](references/moving-and-fitting.md) |
-| Measure or show the airway, also after a jaw surgery          | [airway.md](references/airway.md)                         |
-| Look up JSON formats, sweep names, scan kinds, or error codes | [maskctl-reference.md](references/maskctl-reference.md)   |
+| Task                                                                     | Read                                                      |
+| ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Make a labelmap from CT scans, or merge two scans                        | [scan-to-labelmap.md](references/scan-to-labelmap.md)     |
+| Fix holes, missing walls, false bone, or closed canals                   | [repair.md](references/repair.md)                         |
+| Decide whether an opening, gap, or plate is real                         | [anatomy.md](references/anatomy.md)                       |
+| Replace blurry CT teeth with a 3D tooth scan, or touch teeth             | [teeth.md](references/teeth.md)                           |
+| Remove steps and seams, smooth, give it the final look                   | [finishing.md](references/finishing.md)                   |
+| Make a version to print, STL files, or a stand                           | [printing.md](references/printing.md)                     |
+| Cut and move the jaws, design implants, plates, and screws, trace nerves | [moving-and-fitting.md](references/moving-and-fitting.md) |
+| Measure or show the airway, also after a jaw surgery                     | [airway.md](references/airway.md)                         |
+| Look up JSON formats, sweep names, scan kinds, or error codes            | [maskctl-reference.md](references/maskctl-reference.md)   |
 
 A new skull goes through them in this order: labelmap, repair, teeth, finishing. Printing starts
 from the finished labelmap. Jaw surgery and implants start from the finished STL files, in a folder of their own that
@@ -118,6 +118,7 @@ values.
 | The numbers improved and the model looked worse                     | Judge teeth and surfaces by close-up renders. The owner prefers a crafted look  |
 | An average said "level", and the owner saw a slant                  | Compare left and right place by place, and report what is left over             |
 | A total looked normal and hid the one bad spot                      | Report the worst place too. When the owner doubts a number, measure again       |
+| Every check passed, and a part stuck out where no check looked      | Look at each part from the inside too, and in a cross-section along its axis    |
 | The report said "done", and the owner found the defect              | Look from front, back, both sides, below, and inside before you report          |
 
 When the owner sends a screenshot with marked spots, find every one of them in voxel coordinates and answer
