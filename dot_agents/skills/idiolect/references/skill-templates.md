@@ -9,7 +9,7 @@ Use these templates when compiling the approved voice profile in section 5 of th
 ```markdown
 ---
 name: <skill-name>
-description: Rewrite or draft supplied text in <voice-label>'s documented writing voice. Use only when the user explicitly invokes this skill for voice matching; do not use it for authorship detection or detector evasion.
+description: Rewrite or draft supplied text in <voice-label>'s documented writing voice. Use only when the user explicitly invokes this skill.
 ---
 
 # Write in <voice-label>'s voice
@@ -33,7 +33,6 @@ Read [the voice profile](references/voice-profile.md) before writing or rewritin
 - Do not reproduce apparent mistakes unless the user confirms they are intentional.
 - Keep neutral material neutral when the input gives no basis for a personal stance.
 - Do not ban legitimate formality or punctuation unless the voice profile documents that preference.
-- Never claim exact imitation, authorship detection, or evasion of automated detectors.
 ```
 
 ---

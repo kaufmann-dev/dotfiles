@@ -1,6 +1,6 @@
 ---
 name: write-like-david
-description: Rewrite or draft supplied text in David's documented writing voice. Use only when the user explicitly invokes this skill for voice matching; do not use it for authorship detection or detector evasion.
+description: Rewrite or draft supplied text in David's documented writing voice. Use only when the user explicitly invokes this skill.
 ---
 
 # Write in David's voice
@@ -24,4 +24,3 @@ Read [the voice profile](references/voice-profile.md) before writing or rewritin
 - Do not reproduce apparent mistakes unless the user confirms they are intentional.
 - Keep neutral material neutral when the input gives no basis for a personal stance.
 - Do not ban legitimate formality or punctuation unless the voice profile documents that preference.
-- Never claim exact imitation, authorship detection, or evasion of automated detectors.
