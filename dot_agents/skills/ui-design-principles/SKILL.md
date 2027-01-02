@@ -36,6 +36,7 @@ Follow the look the project already has. Give a new app a simple look that fits 
 - **Overflow:** when content can exceed its bounds, choose deliberately whether to wrap, truncate, scroll, paginate, or use an overflow menu, based on the content and workflow. Add pagination or virtualization only when the expected amount of data requires it.
 - **Single-line text:** when text must fit a bounded component, truncate it with an ellipsis so that it does not overflow, resize the component, or break the layout. Make sure flex and grid children can shrink. Keep wrapping where showing the complete text is the purpose.
 - **Full-height layouts:** use `dvh` or `svh`, not `vh`, for app shells and other elements that must fit the screen, at every breakpoint. Mobile and tablet browsers compute `100vh` with their toolbars hidden, which pushes the bottom of the layout under the browser chrome. Tablets get desktop breakpoints, so a fix limited to narrow widths misses them.
+- **Home Screen:** give a web app that people open like an app a linked web app manifest with `start_url`, `"display": "standalone"`, and a `scope` that covers all its pages, usually `/`. Without one, iOS can show browser bars inside the installed app when it moves to another path. Serve the manifest without a login. An app that is already installed has to be removed and added again.
 
 ## States and data
 
