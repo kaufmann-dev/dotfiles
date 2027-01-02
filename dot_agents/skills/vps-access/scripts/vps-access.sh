@@ -11,7 +11,7 @@ ever leaving this machine.
 TARGET is user@host or user@host:port (port defaults to 22).
 
 Commands:
-  grant TARGET [--hours N]  Create a fresh ed25519 key pair and print a one-liner
+  grant TARGET [--hours N]  Create a fresh ed25519 key pair and print a command
                             for the user to run on the VPS. The key is authorized
                             with an sshd-enforced expiry (default 24 hours, max 720).
   revoke TARGET             Remove this machine's grant from the VPS (best effort)
@@ -74,10 +74,12 @@ grant() {
     rm -f "$key" "$key.pub"
     ssh-keygen -q -t ed25519 -N "" -C "$marker" -f "$key"
 
-    local expiry expiry_human pubkey
+    local expiry expiry_human key_type key_body key_p1 key_p2
     expiry="$(date -u -d "+${hours} hours" +%Y%m%d%H%MZ)"
     expiry_human="$(date -u -d "+${hours} hours" '+%Y-%m-%d %H:%M')"
-    pubkey="$(< "$key.pub")"
+    read -r key_type key_body _ < "$key.pub"
+    key_p1="${key_body:0:34}"
+    key_p2="${key_body:34}"
 
     cat <<EOF
 Target:  ${user}@${host}:${port}
@@ -85,7 +87,18 @@ Expires: ${expiry_human} UTC
 
 Run this on the VPS as ${user}:
 
-(umask 077 && mkdir -p ~/.ssh && touch ~/.ssh/authorized_keys && sed -i '${marker_pattern}' ~/.ssh/authorized_keys && echo 'expiry-time="${expiry}",no-agent-forwarding,no-X11-forwarding ${pubkey}' >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys && echo "vps-access granted until ${expiry_human} UTC")
+(set -e; umask 077; mkdir -p "\$HOME/.ssh"
+ak="\$HOME/.ssh/authorized_keys"; touch "\$ak"
+sed -i '${marker_pattern}' "\$ak"
+[ ! -s "\$ak" ] || [ -z "\$(tail -c1 "\$ak")" ] || echo >> "\$ak"
+o='expiry-time="${expiry}",'
+o="\${o}no-agent-forwarding,no-X11-forwarding"
+k='${key_p1}'
+k="\${k}${key_p2}"
+m='${marker}'
+printf '%s %s %s %s\n' "\$o" '${key_type}' "\$k" "\$m" >> "\$ak"
+chmod 700 "\$HOME/.ssh"; chmod 600 "\$ak"
+echo "vps-access granted until ${expiry_human} UTC")
 
 Connect command:
 

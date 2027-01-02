@@ -5,9 +5,10 @@ description: Get temporary, auto-expiring SSH access to the user's own Linux ser
 
 # VPS Access
 
-The agent creates the key pair locally and hands the user a one-liner that
-contains only the public key. The user runs it on the VPS. sshd itself enforces
-the expiry (`expiry-time` in `authorized_keys`), so no cleanup job is needed.
+The agent creates the key pair locally and hands the user a short-line command
+that contains only the public key. The user runs it on the VPS. sshd itself
+enforces the expiry (`expiry-time` in `authorized_keys`), so no cleanup job is
+needed.
 
 Script: `bash {skill_path}/scripts/vps-access.sh` (`--help` for details).
 
@@ -18,13 +19,13 @@ Script: `bash {skill_path}/scripts/vps-access.sh` (`--help` for details).
    command below with `true`. If it succeeds, skip to step 5.
 3. Run `bash {skill_path}/scripts/vps-access.sh grant <target>`. Add
    `--hours N` only if the user asks for a different duration (default 24).
-   Show the user the printed one-liner verbatim in a fenced code block. Tell
+   Show the user the printed command verbatim in a fenced code block. Tell
    them to paste it into a shell on the VPS, logged in as that user, and to
    reply once it prints `vps-access granted`.
 4. Verify by running the connect command with `true`. If it fails, check the
    likely causes with the user:
    - VPS OpenSSH is older than 8.2: `expiry-time` is unsupported and the key is rejected
-   - wrong user, or the one-liner was run as a different user
+   - wrong user, or the command was run as a different user
    - firewall or wrong port
    - `PubkeyAuthentication no` in `sshd_config`
 5. Run every remote command through the connect command the script printed:
